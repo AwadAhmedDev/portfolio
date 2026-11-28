@@ -48,7 +48,9 @@
 Juste sous le premier écran, deux cartes pour que chaque visiteur trouve son chemin.
 - Titre : **Vous êtes…**
 - **Recruteur ou entreprise** : Vous cherchez un développeur Full Stack en CDI, en CDD ou pour une mission longue. — bouton **Voir mon profil** → `/a-propos/`
+  - Accès directs *(28/11/2026, parcours symétriques)* : **Télécharger mon CV (PDF, 85 Ko)** → `/cv/awad-cv-fr.pdf` (téléchargement ; affiché seulement si le PDF existe) · **Voir mes compétences** → `/a-propos/#competences` · **Voir mes projets** → `/projets/`
 - **Porteur de projet** : Vous voulez créer ou refaire un site, une boutique ou une application sur mesure. — bouton **Voir l'offre freelance** → bloc freelance de l'accueil (`#freelance`)
+  - Accès directs *(28/11/2026)* : **Voir mes services** → « Ce que je réalise » (`#services`) · **Voir ma méthode de travail** → « Comment je travaille » (`#methode`) · **Me contacter pour un projet** → `/contact/?demande=freelance`
 
 ### 1.2 Projets mis en avant
 - Titre : **Projets clients**
@@ -364,7 +366,7 @@ Sous-titre : **À mes clients comme à mes employeurs.**
   - Je m'intègre dans votre équipe : je lis le code existant et je respecte vos conventions.
   - Je propose des choix d'architecture argumentés (React, Next.js, Node.js, TypeScript).
   - Je développe des fonctionnalités complètes en autonomie, testées avant la mise en ligne.
-  - Bouton : **Me proposer un poste** → `/contact/`
+  - Bouton : **Me proposer un poste** → `/contact/?demande=poste` (« Offre d'emploi » pré-cochée)
 - **02 · Freelance — Porteurs de projet et startups**
   - Un MVP (première version de votre produit) pour tester votre marché rapidement.
   - La refonte d'un site ou d'une application existante.

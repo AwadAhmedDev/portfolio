@@ -14,7 +14,7 @@ import {
   IconeLoupe,
 } from "@/components/ui/icones";
 import { bouton, lienTexte } from "@/components/ui/styles";
-import { liens } from "@/content/site";
+import { cvFrancais, liens } from "@/content/site";
 import { metaPage, SITE_URL } from "@/lib/seo";
 import { detailTests, nbProjetsEnLigne, nbSites100Ordinateur, remplir, totalTestsDistincts } from "@/lib/stats";
 
@@ -110,22 +110,33 @@ export default function Accueil() {
           {a.pourQui.choix.map((c) => (
             <li
               key={c.pour}
-              className="flex flex-col gap-3 rounded-[16px] border border-border bg-card p-6 shadow-carte sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 rounded-[16px] border border-border bg-card p-6 shadow-carte"
             >
-              <div>
-                <h3 className="text-[20px]">{c.pour}</h3>
-                <p className="mt-1 text-muted-foreground">{c.texte}</p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-[20px]">{c.pour}</h3>
+                  <p className="mt-1 text-muted-foreground">{c.texte}</p>
+                </div>
+                {/* Ancre de la même page : lien simple, le Link de Next ne fait pas défiler jusqu'à la section. */}
+                {c.lien.startsWith("#") ? (
+                  <a href={c.lien} className={`${bouton.secondaire} shrink-0 self-start sm:self-center`}>
+                    {c.bouton}
+                  </a>
+                ) : (
+                  <Link href={c.lien} className={`${bouton.secondaire} shrink-0 self-start sm:self-center`}>
+                    {c.bouton}
+                  </Link>
+                )}
               </div>
-              {/* Ancre de la même page : lien simple, le Link de Next ne fait pas défiler jusqu'à la section. */}
-              {c.lien.startsWith("#") ? (
-                <a href={c.lien} className={`${bouton.secondaire} shrink-0 self-start sm:self-center`}>
-                  {c.bouton}
-                </a>
-              ) : (
-                <Link href={c.lien} className={`${bouton.secondaire} shrink-0 self-start sm:self-center`}>
-                  {c.bouton}
-                </Link>
-              )}
+              <ul aria-label={c.accesTitre} className="mt-auto flex flex-wrap gap-x-6 border-t border-border pt-2">
+                {c.acces
+                  .filter((l) => l.lien !== "cv" || cvFrancais())
+                  .map((l) => (
+                    <li key={l.lien}>
+                      <AccesDirect texte={l.texte} lien={l.lien} />
+                    </li>
+                  ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -215,7 +226,9 @@ export default function Accueil() {
             </Link>
           </div>
           <div>
-            <h3 className="text-[22px]">{a.freelance.realisationsTitre}</h3>
+            <h3 id="services" className="scroll-mt-20 text-[22px]">
+              {a.freelance.realisationsTitre}
+            </h3>
             <ul className="mt-4 flex flex-col gap-3">
               {a.freelance.realisations.map((r) => (
                 <li key={r} className="flex items-start gap-3">
@@ -228,7 +241,9 @@ export default function Accueil() {
             </ul>
           </div>
           <div>
-            <h3 className="text-[22px]">{a.freelance.etapesTitre}</h3>
+            <h3 id="methode" className="scroll-mt-20 text-[22px]">
+              {a.freelance.etapesTitre}
+            </h3>
             <ol className="mt-4 flex flex-col gap-4">
               {a.freelance.etapes.map((e, i) => (
                 <li key={e.titre} className="flex gap-3">
@@ -291,6 +306,31 @@ export default function Accueil() {
         </div>
       </section>
     </>
+  );
+}
+
+// Accès direct d'une carte « Vous êtes… » : CV français à télécharger (lien « cv »), ancre de la page ou autre page.
+function AccesDirect({ texte, lien }: { texte: string; lien: string }) {
+  if (lien === "cv") {
+    const cv = cvFrancais();
+    if (!cv) return null; // jamais de lien vers un fichier absent (EF-7)
+    return (
+      <a href={cv.fichier} download hrefLang="fr" type="application/pdf" className={lienTexte}>
+        {texte} (PDF, {cv.taille})
+      </a>
+    );
+  }
+  if (lien.startsWith("#")) {
+    return (
+      <a href={lien} className={lienTexte}>
+        {texte}
+      </a>
+    );
+  }
+  return (
+    <Link href={lien} className={lienTexte}>
+      {texte}
+    </Link>
   );
 }
 

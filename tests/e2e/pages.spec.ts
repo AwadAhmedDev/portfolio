@@ -86,3 +86,44 @@ test("navigation entre les pages sans rechargement", async ({ page }) => {
   await expect(page).toHaveURL(/\/projets\/$/);
   expect(await page.evaluate(() => (window as unknown as Fenetre).marqueur)).toBe(true);
 });
+
+test("accueil : accès directs des deux cartes « Vous êtes… » vers des cibles existantes", async ({ page, request }) => {
+  await page.goto("/");
+  const recruteurs = page.getByRole("list", { name: "Accès directs pour les recruteurs" });
+  const clients = page.getByRole("list", { name: "Accès directs pour les porteurs de projet" });
+  await expect(recruteurs.getByRole("link")).toHaveCount(3);
+  await expect(clients.getByRole("link")).toHaveCount(3);
+
+  // CV français : téléchargement explicite d'un PDF qui existe.
+  const cv = recruteurs.getByRole("link", { name: /^Télécharger mon CV \(PDF, \d+ Ko\)$/ });
+  await expect(cv).toHaveAttribute("download", "");
+  const reponse = await request.get((await cv.getAttribute("href"))!);
+  expect(reponse.status()).toBe(200);
+  expect(reponse.headers()["content-type"]).toContain("application/pdf");
+
+  // Ancres de l'accueil : la cible existe.
+  for (const [nom, cible] of [
+    ["Voir mes services", "#services"],
+    ["Voir ma méthode de travail", "#methode"],
+  ]) {
+    await expect(clients.getByRole("link", { name: nom })).toHaveAttribute("href", cible);
+    await expect(page.locator(cible)).toHaveCount(1);
+  }
+  await expect(clients.getByRole("link", { name: "Me contacter pour un projet" })).toHaveAttribute(
+    "href",
+    "/contact/?demande=freelance",
+  );
+  await expect(recruteurs.getByRole("link", { name: "Voir mes projets" })).toHaveAttribute("href", "/projets/");
+
+  // Compétences : la page À propos contient bien l'ancre.
+  await recruteurs.getByRole("link", { name: "Voir mes compétences" }).click();
+  await expect(page).toHaveURL(/\/a-propos\/#competences$/);
+  await expect(page.locator("#competences")).toHaveCount(1);
+});
+
+test("À propos : « Me proposer un poste » pré-coche « Offre d'emploi »", async ({ page }) => {
+  await page.goto("/a-propos/");
+  await page.getByRole("link", { name: "Me proposer un poste" }).click();
+  await expect(page).toHaveURL(/\/contact\/\?demande=poste$/);
+  await expect(page.getByRole("radio", { name: "Offre d'emploi" })).toBeChecked();
+});

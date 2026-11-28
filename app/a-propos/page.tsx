@@ -111,7 +111,7 @@ export default function APropos() {
         </ul>
       </section>
 
-      <section aria-labelledby="titre-competences" className="revele bg-muted py-16">
+      <section id="competences" aria-labelledby="titre-competences" className="revele scroll-mt-20 bg-muted py-16">
         <div className="conteneur">
           <h2 id="titre-competences" className={titreSection}>
             {a.competencesTitre}

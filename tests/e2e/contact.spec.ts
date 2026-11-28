@@ -78,3 +78,15 @@ test("?demande=freelance choisit « Projet freelance »", async ({ page }) => {
   await ouvrir(page, "/contact/?demande=freelance");
   await expect(page.getByRole("radio", { name: "Projet freelance" })).toBeChecked();
 });
+
+test("?demande=poste choisit « Offre d'emploi »", async ({ page }) => {
+  await ouvrir(page, "/contact/?demande=poste");
+  await expect(page.getByRole("radio", { name: "Offre d'emploi" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Projet freelance" })).not.toBeChecked();
+});
+
+test("?demande avec une valeur inconnue ne coche rien", async ({ page }) => {
+  await ouvrir(page, "/contact/?demande=constructor");
+  for (const nom of ["Offre d'emploi", "Projet freelance", "Autre"])
+    await expect(page.getByRole("radio", { name: nom })).not.toBeChecked();
+});
