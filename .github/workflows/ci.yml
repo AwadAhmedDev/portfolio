@@ -136,6 +136,10 @@ jobs:
       group: deploiement
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    # Pire cas : build ~2 min, attente de la version 10 min, 11 contrôles × 20 s ≈ 4 min. Sans ce plafond, un job bloqué
+    # tourne jusqu'à 6 h : seul un nouveau push sur la même branche l'arrête plus tôt, car il annule l'exécution
+    # précédente (concurrency en tête du fichier, cancel-in-progress: true).
+    timeout-minutes: 20
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       VERSION: ${{ github.sha }}
@@ -176,16 +180,20 @@ jobs:
       - name: Contrôles du site en ligne
         run: |
           set -euo pipefail
-          for i in $(seq 1 60); do # jusqu'à 10 minutes : Hostinger tire parfois la branche avec retard
-            [ "$(curl -s "$SITE_URL/version.txt")" = "$VERSION" ] && break
+          # Chaque appel : 10 s pour se connecter, 20 s en tout. Sans délai, un serveur muet peut bloquer le job (run 46198233586 : plus de 14 min).
+          requete() { curl -sS --connect-timeout 10 --max-time 20 "$@"; }
+          # Code HTTP, ou « erreur réseau » : jamais compté comme un succès.
+          code() { local c; c=$(requete -o /dev/null -w "%{http_code}" "$SITE_URL$1") || { echo "erreur réseau (curl $?)"; return 0; }; echo "$c"; }
+          fin=$((SECONDS + 600)) # jusqu'à 10 minutes : Hostinger tire parfois la branche avec retard
+          until [ "$(requete "$SITE_URL/version.txt" || true)" = "$VERSION" ]; do
+            ((SECONDS < fin)) || { echo "La nouvelle version n'est pas en ligne après 10 minutes"; exit 1; }
             sleep 10
           done
-          test "$(curl -s "$SITE_URL/version.txt")" = "$VERSION" || { echo "La nouvelle version n'est pas en ligne"; exit 1; }
-          code() { curl -s -o /dev/null -w "%{http_code}" "$SITE_URL$1"; }
-          for p in / /projets/ /a-propos/ /contact/ /mentions-legales/; do test "$(code $p)" = 200 || { echo "$p ne répond pas 200"; exit 1; }; done
-          test "$(code /cette-page-nexiste-pas/)" = 404
-          for p in /_app/ContactHandler.php /private/config.php /.htaccess /.git/config; do c=$(code $p); [[ "$c" = 403 || "$c" = 404 ]] || { echo "$p répond $c"; exit 1; }; done
-          curl -sI "$SITE_URL/" | grep -qi "^content-security-policy: frame-ancestors 'none'"
+          for p in / /projets/ /a-propos/ /contact/ /mentions-legales/; do c=$(code "$p"); [ "$c" = 200 ] || { echo "$p répond $c au lieu de 200"; exit 1; }; done
+          c=$(code /cette-page-nexiste-pas/); [ "$c" = 404 ] || { echo "/cette-page-nexiste-pas/ répond $c au lieu de 404"; exit 1; }
+          for p in /_app/ContactHandler.php /private/config.php /.htaccess /.git/config; do c=$(code "$p"); [[ "$c" = 403 || "$c" = 404 ]] || { echo "$p répond $c"; exit 1; }; done
+          entetes=$(requete -I "$SITE_URL/") || { echo "En-têtes de l'accueil illisibles : erreur réseau (curl $?)"; exit 1; }
+          grep -qi "^content-security-policy: frame-ancestors 'none'" <<< "$entetes" || { echo "En-tête CSP absent ou modifié"; exit 1; }
           echo "Version ${VERSION:0:7} en ligne et vérifiée."
 
   lighthouse:
