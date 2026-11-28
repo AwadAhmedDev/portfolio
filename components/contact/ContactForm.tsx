@@ -15,10 +15,15 @@ const m = contact.messages;
 const champ =
   "mt-2 w-full rounded-[10px] border border-input bg-card px-3 text-foreground aria-[invalid=true]:border-2 aria-[invalid=true]:border-destructive read-only:opacity-100";
 
-// « Parlons de votre projet » mène ici avec ?demande=freelance (P4). Lu dans l'adresse, jamais au build.
+// « Parlons de votre projet » mène ici avec ?demande=freelance (P4), « Me proposer un poste » avec ?demande=poste :
+// la demande est pré-cochée. Lu dans l'adresse, jamais au build ; une autre valeur ne coche rien.
+const PRESELECTION = new Map([
+  ["freelance", "Projet freelance"],
+  ["poste", "Offre d'emploi"],
+]);
 const sansAbonnement = () => () => {};
-const vientDuBlocFreelance = () => new URLSearchParams(location.search).get("demande") === "freelance";
-const auBuild = () => false;
+const demandeDeLAdresse = () => PRESELECTION.get(new URLSearchParams(location.search).get("demande") ?? "") ?? "";
+const auBuild = () => "";
 // Durée de remplissage, lue seulement au moment de l'envoi (dans le gestionnaire, jamais au rendu).
 const depuis = (debut: number) => Date.now() - debut;
 
@@ -40,8 +45,8 @@ export function ContactForm() {
   const [etat, setEtat] = useState<Etat>("normal");
   const ouverture = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
-  const freelance = useSyncExternalStore(sansAbonnement, vientDuBlocFreelance, auBuild);
-  const saisie: Saisie = { ...champs, demande: demandeChoisie ?? (freelance ? "Projet freelance" : "") };
+  const demandeAdresse = useSyncExternalStore(sansAbonnement, demandeDeLAdresse, auBuild);
+  const saisie: Saisie = { ...champs, demande: demandeChoisie ?? demandeAdresse };
 
   useEffect(() => {
     ouverture.current = Date.now(); // temps minimum de remplissage contrôlé par le serveur

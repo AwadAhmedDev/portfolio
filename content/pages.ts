@@ -64,6 +64,8 @@ export const accueil = {
     ],
   },
   // « Vous êtes… » (26/11/2026) : juste sous le premier écran, chaque visiteur trouve son chemin.
+  // Parcours symétriques (28/11/2026, P1-1) : 3 accès directs par carte. Lien « cv » : CV français,
+  // affiché seulement si le PDF existe (EF-7), avec sa taille.
   pourQui: {
     titre: "Vous êtes…",
     choix: [
@@ -72,12 +74,24 @@ export const accueil = {
         texte: "Vous cherchez un développeur Full Stack en CDI, en CDD ou pour une mission longue.",
         bouton: "Voir mon profil",
         lien: "/a-propos/",
+        accesTitre: "Accès directs pour les recruteurs",
+        acces: [
+          { texte: "Télécharger mon CV", lien: "cv" },
+          { texte: "Voir mes compétences", lien: "/a-propos/#competences" },
+          { texte: "Voir mes projets", lien: "/projets/" },
+        ],
       },
       {
         pour: "Porteur de projet",
         texte: "Vous voulez créer ou refaire un site, une boutique ou une application sur mesure.",
         bouton: "Voir l'offre freelance",
         lien: "#freelance",
+        accesTitre: "Accès directs pour les porteurs de projet",
+        acces: [
+          { texte: "Voir mes services", lien: "#services" },
+          { texte: "Voir ma méthode de travail", lien: "#methode" },
+          { texte: "Me contacter pour un projet", lien: "/contact/?demande=freelance" },
+        ],
       },
     ],
   },
@@ -215,7 +229,7 @@ export const aPropos = {
         "Je développe des fonctionnalités complètes en autonomie, testées avant la mise en ligne.",
       ],
       bouton: "Me proposer un poste",
-      lien: "/contact/",
+      lien: "/contact/?demande=poste",
     },
     {
       pour: "Porteurs de projet et startups",

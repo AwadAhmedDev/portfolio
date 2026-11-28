@@ -81,7 +81,7 @@
 | 4 | Données et présentation des projets | **Terminé** | 10 captures et 15 écrans du parcours en images, AVIF + WebP |
 | 5 | Études de cas (6 fiches) | **En cours** | Fiches en étude de cas et parcours en images faits ; nouvelle mesure Lighthouse des projets (eMatériel mobile non relevé) |
 | 6 | Page Projets | **En cours** | 2 colonnes à 768 px et 3 à 1 100 px vérifiées ; 360, 1 024 et 1 440 px à noter |
-| 7 | Page À propos | **Bloqué** | Les 3 CV en PDF (photo en place) |
+| 7 | Page À propos | **Terminé** | CV français et anglais en ligne depuis le 28/11/2026 (CV allemand abandonné) ; reste la validation d'Awad |
 | 8 | Page Contact | **En cours** | Un seul critère ouvert : `REMOTE_ADDR` non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès le 28/11/2026) |
 | 9 | Pages institutionnelles | **Terminé** | Adresse de Hostinger revérifiée ; 404 contrôlée en production (vérifié le 27/11/2026) |
 | 10 | SEO | **Terminé** | Canonique, Open Graph, Twitter, JSON-LD, image d'aperçu en ligne ; **indexation bloquée par Hostinger** sur l'adresse provisoire (`robots.txt` remplacé par son CDN) jusqu'à l'achat d'un domaine |
@@ -226,7 +226,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 7 — Page À propos
 
 - **Objectif** : présentation, compétences, façon de travailler, parcours et CV (`contenus.md` §4).
-- **État** : **Bloqué** par les 3 CV (la photo est en place).
+- **État** : **Terminé** : photo et CV français et anglais en place (28/11/2026) ; reste la validation d'Awad.
 - **Fichiers** : `app/a-propos/page.tsx`, `content/pages.ts`, `content/site.ts`, `components/ui/LiensCV.tsx`.
 - **Dépendances** : lots 2 et 4 (liens vers les fiches) ; photo et CV (ressources) ; lot 11.
 - **Tâches**
@@ -240,7 +240,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 - **Critères d'acceptation** : textes identiques à `contenus.md` §4 ; aucune section « langues » (S4) ; aucune expérience non validée ; **chaque lien CV ouvre le bon PDF** (`requirements.md` §9) et annonce sa vraie taille ; le lien français de l'en-tête et du pied de page apparaît.
 - **Tests** : navigateur ; vérification de chaque PDF (contenu, métadonnées) avant publication ; lychee.
 - **Risques** : les métadonnées d'un PDF peuvent contenir un nom complet ou une adresse e-mail : à contrôler avant publication.
-- **Terminé quand** : photo et 3 CV en place et vérifiés, puis validation d'Awad.
+- **Terminé quand** : photo et 2 CV (français et anglais) en place et vérifiés, puis validation d'Awad.
 
 ### Lot 8 — Page Contact
 
@@ -452,7 +452,7 @@ La mise en ligne a eu lieu le **23/11/2026**, avec l'accord d'Awad (RM6). Le tab
 
 | # | Condition | État |
 |---|---|---|
-| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 5, 6, 7, 8, 11, 12 et 13 encore ouverts (§4) |
+| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 5, 6, 8, 11, 12 et 13 encore ouverts (§4) |
 | 2 | CI verte sur le dernier commit (lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E, axe, failles des dépendances) | Oui (commit `24233db`) |
 | 3 | Chaque page sous 153 600 octets de JavaScript, budget inchangé | Oui ; marge de l'accueil : 989 octets |
 | 4 | Aucune violation de CSP ni erreur de console (E2E) | Oui |
