@@ -90,19 +90,19 @@
 | 13 | Tests et audits | **En cours** | CI complète et verte, audits faits le 27/11/2026 ; reste la comparaison budget mesuré / taille transférée |
 | 14 | Déploiement | **En cours** | En ligne et contrôlé ; un seul contrôle ouvert : `REMOTE_ADDR` mesuré directement (voir lot 8) ; `expose_php` désactivé le 28/11/2026 |
 
-### Budget JavaScript mesuré (build local du commit `24233db`, 27/11/2026, gzip niveau 9)
+### Budget JavaScript mesuré (CI, exécution 46196424792, commit `cc851e1`, 28/11/2026, gzip niveau 9)
 
 | Page | Octets | Marge |
 |---|---:|---:|
-| Accueil | 152 611 | 989 |
-| Projets | 148 067 | 5 533 |
-| 6 fiches | 147 390 à 149 986 | ≥ 3 614 |
-| À propos | 148 530 | 5 070 |
-| Contact | 147 683 | 5 917 |
-| Mentions légales | 144 899 | 8 701 |
-| 404 | 143 710 | 9 890 |
+| Accueil | 150 187 | 3 413 |
+| Projets | 146 706 | 6 894 |
+| 6 fiches | 146 614 à 148 494 | ≥ 5 106 |
+| À propos | 147 611 | 5 989 |
+| Contact | 147 881 | 5 719 |
+| Mentions légales | 144 932 | 8 668 |
+| 404 | 143 724 | 9 876 |
 
-Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + Next.js environ 131 652 octets. La marge la plus faible est désormais celle de l'**accueil (989 octets)** : tout ajout sur l'accueil doit d'abord libérer de la place.
+Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + Next.js environ 131 652 octets. La marge la plus faible est désormais celle de l'**accueil (3 413 octets)** : tout ajout sur l'accueil doit d'abord libérer de la place.
 
 ---
 
@@ -411,7 +411,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 2. Lots 2, 6 et 12 : noter les contrôles d'affichage manquants (360, 390, 1 024 et 1 440 px, thème sombre, liens du menu de 48 px).
 3. Lot 13 : comparer une fois le budget mesuré au build avec la taille réellement transférée ; étendre Lighthouse à Projets, À propos et Contact si Awad le souhaite.
 4. Lot 5 : nouvelle mesure Lighthouse des projets présentés, dont les 3 scores mobile d'eMatériel.
-5. Accueil : libérer de la place dans le budget JavaScript (989 octets de marge) avant tout ajout, par exemple les témoignages.
+5. Accueil : libérer de la place dans le budget JavaScript (3 413 octets de marge, 28/11/2026) avant tout ajout, par exemple les témoignages.
 
 **B. En attente de contenus ou de ressources d'Awad** : 3 CV en PDF (lots 2 et 7) ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif).
 
@@ -423,7 +423,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 
 | Risque | Mesure |
 |---|---|
-| Marge du budget JavaScript faible (989 octets sur l'accueil, 27/11/2026) | Mesure à chaque build (le build échoue au-delà) ; libérer de la place avant tout ajout sur l'accueil ; JSON-LD en bloc de données |
+| Marge du budget JavaScript faible (3 413 octets sur l'accueil, 28/11/2026) | Mesure à chaque build (le build échoue au-delà) ; libérer de la place avant tout ajout sur l'accueil ; JSON-LD en bloc de données |
 | CSP par empreintes sensible aux changements de Next.js | Empreintes recalculées à chaque build ; E2E sans violation de CSP |
 | Défaut de l'export statique de Next.js 16 (noms des fichiers de préchargement) | `segments-plats.mjs` après chaque build ; à revoir à chaque mise à jour de Next.js |
 | Textes à deux endroits (`contenus.md` et `content/`) | Règle R8 et tests de contenu |
@@ -454,7 +454,7 @@ La mise en ligne a eu lieu le **23/11/2026**, avec l'accord d'Awad (RM6). Le tab
 |---|---|---|
 | 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 5, 6, 8, 11, 12 et 13 encore ouverts (§4) |
 | 2 | CI verte sur le dernier commit (lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E, axe, failles des dépendances) | Oui (commit `24233db`) |
-| 3 | Chaque page sous 153 600 octets de JavaScript, budget inchangé | Oui ; marge de l'accueil : 989 octets |
+| 3 | Chaque page sous 153 600 octets de JavaScript, budget inchangé | Oui ; marge de l'accueil : 3 413 octets (CI du 28/11/2026, commit `cc851e1`) |
 | 4 | Aucune violation de CSP ni erreur de console (E2E) | Oui |
 | 5 | Aucun emplacement provisoire visible ; CV présents vérifiés, absents sans lien | Oui : aucun lien CV tant que les PDF manquent ; la photo est réelle mais provisoire (412 px) |
 | 6 | Textes identiques à `contenus.md` ; faits validés par Awad ; Lighthouse remesuré et daté ; accord d'I Make My World | En partie : accord obtenu ; nouvelle mesure Lighthouse des projets à faire |
