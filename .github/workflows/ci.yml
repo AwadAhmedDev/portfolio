@@ -136,7 +136,9 @@ jobs:
       group: deploiement
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    # Pire cas : build ~2 min, attente de la version 10 min, 11 contrôles × 20 s ≈ 4 min. Un job bloqué retarde le déploiement suivant.
+    # Pire cas : build ~2 min, attente de la version 10 min, 11 contrôles × 20 s ≈ 4 min. Sans ce plafond, un job bloqué
+    # tourne jusqu'à 6 h : seul un nouveau push sur la même branche l'arrête plus tôt, car il annule l'exécution
+    # précédente (concurrency en tête du fichier, cancel-in-progress: true).
     timeout-minutes: 20
     env:
       SITE_URL: ${{ vars.SITE_URL }}
