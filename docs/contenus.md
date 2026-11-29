@@ -48,7 +48,7 @@
 Juste sous le premier écran, deux cartes pour que chaque visiteur trouve son chemin.
 - Titre : **Vous êtes…**
 - **Recruteur ou entreprise** : Vous cherchez un développeur Full Stack en CDI, en CDD ou pour une mission longue. — bouton **Voir mon profil** → `/a-propos/`
-  - Accès directs *(28/11/2026, parcours symétriques)* : **Télécharger mon CV (PDF, 129 Ko)** → `/cv/awad-cv-fr.pdf` (téléchargement ; affiché seulement si le PDF existe) · **Voir mes compétences** → `/a-propos/#competences` · **Voir mes projets** → `/projets/`
+  - Accès directs *(28/11/2026, parcours symétriques)* : **Télécharger mon CV (PDF, 130 Ko)** → `/cv/awad-cv-fr.pdf` (téléchargement ; affiché seulement si le PDF existe) · **Voir mes compétences** → `/a-propos/#competences` · **Voir mes projets** → `/projets/`
 - **Porteur de projet** : Vous voulez créer ou refaire un site, une boutique ou une application sur mesure. — bouton **Voir l'offre freelance** → bloc freelance de l'accueil (`#freelance`)
   - Accès directs *(28/11/2026)* : **Voir mes services** → « Ce que je réalise » (`#services`) · **Voir ma méthode de travail** → « Comment je travaille » (`#methode`) · **Me contacter pour un projet** → `/contact/?demande=freelance`
 
@@ -179,7 +179,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 
 - **Le projet** : I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.
 - **Badge** : Projet client · **stage chez ACCORTEM** *(confirmé par Awad le 28/11/2026 ; période du stage, février 2026 – mai 2026, confirmée le 29/11/2026 et affichée seulement dans la frise de la page À propos (§4.4) ; « Début » de la fiche reste le premier commit du projet, mars 2026)*
-- **Mon rôle** : seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.
+- **Mon rôle** : seul développeur pour ACCORTEM : conception et développement pendant mon stage (février – mai 2026), puis, en novembre 2026, sécurisation de l'API, tests et mise en ligne.
 - **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur les données de test du site)* :
   1. **1. Le catalogue des projets, filtré** — Recherche et filtre par thématique : le nombre de projets trouvés se met à jour aussitôt.
   2. **2. La fiche d'un projet** — Description, marché, problème, solution et porteur du projet. Tout contenu publié a d'abord été validé par un administrateur.
@@ -405,7 +405,7 @@ Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titr
 
 ### 4.5 CV
 - Texte : **CV disponible en français et en anglais.** (décision d'Awad du 28/11/2026 : pas de CV en allemand)
-- Liens : **CV en français (PDF, 129 Ko)** · **CV en anglais (PDF, 127 Ko)** *(CV refaits et validés par Awad le 29/11/2026, sources dans `cv/`)*. Tous les liens de CV du site (en-tête, pied de page, accueil, À propos, Contact) téléchargent le PDF *(28/11/2026)*.
+- Liens : **CV en français (PDF, 130 Ko)** · **CV en anglais (PDF, 127 Ko)** *(CV refaits et validés par Awad le 29/11/2026, sources dans `cv/`)*. Tous les liens de CV du site (en-tête, pied de page, accueil, À propos, Contact) téléchargent le PDF *(28/11/2026)*.
 - Boutons : **Voir mes projets** (principal, décision C15) · **Me contacter**
 
 ---
