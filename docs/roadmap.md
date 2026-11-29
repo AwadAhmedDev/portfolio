@@ -81,7 +81,7 @@
 | 4 | Données et présentation des projets | **Terminé** | 10 captures et 15 écrans du parcours en images, AVIF + WebP |
 | 5 | Études de cas (6 fiches) | **Terminé** | Fiches, parcours en images et nouvelle mesure Lighthouse faite le 28/11/2026 (médianes de 3 audits, run 46101859993) pour I Make My World, Talo-Same et eMatériel, mobile compris ; RepaTek garde sa mesure du 22/11/2026 (le site a répondu 403 au robot le 28/11) ; reste la validation d'Awad |
 | 6 | Page Projets | **En cours** | 2 colonnes à 768 px et 3 à 1 100 px vérifiées ; 360, 1 024 et 1 440 px à noter |
-| 7 | Page À propos | **Terminé** | CV français et anglais en ligne depuis le 28/11/2026 (CV allemand abandonné) ; reste la validation d'Awad |
+| 7 | Page À propos | **Terminé** | CV français et anglais corrigés et validés par Awad le 29/11/2026, sources modifiables dans `cv/` (CV allemand abandonné) |
 | 8 | Page Contact | **En cours** | Un seul critère ouvert : `REMOTE_ADDR` non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès le 28/11/2026) |
 | 9 | Pages institutionnelles | **Terminé** | Adresse de Hostinger revérifiée ; 404 contrôlée en production (vérifié le 27/11/2026) |
 | 10 | SEO | **Terminé** | Canonique, Open Graph, Twitter, JSON-LD, image d'aperçu en ligne ; **indexation bloquée par Hostinger** sur l'adresse provisoire (`robots.txt` remplacé par son CDN) jusqu'à l'achat d'un domaine |
@@ -238,6 +238,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
   - [x] Liens CV prêts : langue, format, taille, `hreflang` ; **rien n'est affiché tant qu'aucun PDF n'est fourni**.
   - [x] Photo réelle (vérifié le 27/11/2026).
   - [x] 2 CV en PDF dans `public/cv/` (français 85 Ko, anglais 84 Ko), ajoutés le 28/11/2026 : sans e-mail ni téléphone personnels (EF-7), métadonnées sans nom complet ni e-mail. CV allemand abandonné (décision d'Awad du 28/11/2026).
+  - [x] CV refaits le 29/11/2026 (sources d'origine introuvables) : sources HTML/CSS dans `cv/`, PDF générés avec Microsoft Edge (français 129 Ko, anglais 127 Ko, une page A4 chacun, liens cliquables), contenu des PDF du 28/11 repris mot pour mot avec 7 corrections (nom légal, 185 tests, stage chez ACCORTEM et sa période, template, Stripe en mode test, Docker en développement, intitulé) ; validés par Awad.
 - **Critères d'acceptation** : textes identiques à `contenus.md` §4 ; aucune section « langues » (S4) ; aucune expérience non validée ; **chaque lien CV ouvre le bon PDF** (`requirements.md` §9) et annonce sa vraie taille ; le lien français de l'en-tête et du pied de page apparaît.
 - **Tests** : navigateur ; vérification de chaque PDF (contenu, métadonnées) avant publication ; lychee.
 - **Risques** : les métadonnées d'un PDF peuvent contenir un nom complet ou une adresse e-mail : à contrôler avant publication.
@@ -414,7 +415,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 4. ~~Lot 5 : nouvelle mesure Lighthouse des projets présentés, dont les 3 scores mobile d'eMatériel.~~ **Fait le 28/11/2026** (RepaTek : mesure du 22/11, 403 au robot le 28/11).
 5. Accueil : libérer de la place dans le budget JavaScript (3 413 octets de marge, 28/11/2026) avant tout ajout, par exemple les témoignages.
 
-**B. En attente de contenus ou de ressources d'Awad** : sources modifiables des 2 CV (français et anglais) pour les corrections listées dans le rapport du 28/11/2026 ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif). Les 2 CV en PDF sont en ligne depuis le 28/11/2026.
+**B. En attente de contenus ou de ressources d'Awad** : photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif). Les 2 CV sont corrigés et validés depuis le 29/11/2026 (sources dans `cv/`).
 
 **C. Compte ou intervention externe** : nom de domaine (débloque l'indexation par Google, le domaine d'envoi de Resend et la confirmation au visiteur, P8) ; mesure directe de `REMOTE_ADDR` dans PHP si Awad veut une preuve expérimentale (lots 8 et 14).
 
@@ -437,7 +438,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 | Ressource | Fournie par | Lots | État |
 |---|---|---|---|
 | Photo carrée (affichée en rond) | Awad | 3, 7, 11 | En place depuis le 26/11/2026 (412 px) ; version d'au moins 640 px attendue |
-| 2 CV en PDF (français, anglais) | Awad | 2, 7 | **Fournis le 28/11/2026** |
+| 2 CV en PDF (français, anglais) | Awad | 2, 7 | Fournis le 28/11/2026 ; **refaits et validés le 29/11/2026**, sources dans `cv/` |
 | Clé Resend et adresse de réception (dans `private/config.php` uniquement) | Awad | 8, 14 | En place ; envoi réel reçu le 25/11/2026 |
 | Accord pour créer le site Hostinger du portfolio | Awad | 14 | Obtenu le 23/11/2026 |
 | Captures ordinateur et mobile des 5 sites, parcours en images | Claude Code | 4, 5, 11 | Faits (workflow Captures) |
