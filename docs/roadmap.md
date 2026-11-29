@@ -414,7 +414,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 4. ~~Lot 5 : nouvelle mesure Lighthouse des projets présentés, dont les 3 scores mobile d'eMatériel.~~ **Fait le 28/11/2026** (RepaTek : mesure du 22/11, 403 au robot le 28/11).
 5. Accueil : libérer de la place dans le budget JavaScript (3 413 octets de marge, 28/11/2026) avant tout ajout, par exemple les témoignages.
 
-**B. En attente de contenus ou de ressources d'Awad** : sources modifiables des 2 CV (français et anglais) pour les corrections listées dans le rapport du 28/11/2026 ; dates exactes du stage chez ACCORTEM ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif). Les 2 CV en PDF sont en ligne depuis le 28/11/2026.
+**B. En attente de contenus ou de ressources d'Awad** : sources modifiables des 2 CV (français et anglais) pour les corrections listées dans le rapport du 28/11/2026 ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif). Les 2 CV en PDF sont en ligne depuis le 28/11/2026.
 
 **C. Compte ou intervention externe** : nom de domaine (débloque l'indexation par Google, le domaine d'envoi de Resend et la confirmation au visiteur, P8) ; mesure directe de `REMOTE_ADDR` dans PHP si Awad veut une preuve expérimentale (lots 8 et 14).
 
