@@ -178,7 +178,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 **Description** : Plateforme qui réunit créateurs, experts et investisseurs, avec back-office de modération. React, Express, MySQL, 45 tests.
 
 - **Le projet** : I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.
-- **Badge** : Projet client · **stage chez ACCORTEM** *(28/11/2026, confirmé par Awad ; dates du stage non publiées tant qu'elles ne sont pas vérifiées : « Début » reste le premier commit, mars 2026)*
+- **Badge** : Projet client · **stage chez ACCORTEM** *(confirmé par Awad le 28/11/2026 ; période du stage, février 2025 – mai 2026, confirmée le 29/11/2026 et affichée seulement dans la frise de la page À propos (§4.4) ; « Début » de la fiche reste le premier commit du projet, mars 2026)*
 - **Mon rôle** : seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.
 - **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur les données de test du site)* :
   1. **1. Le catalogue des projets, filtré** — Recherche et filtre par thématique : le nombre de projets trouvés se met à jour aussitôt.
@@ -388,9 +388,10 @@ Phrase sous les compétences : **J'utilise ces outils d'IA pour concevoir, relir
 Bandeau final : **Un poste à pourvoir ou un projet à lancer ? Parlons-en.** · bouton **Me contacter**
 
 ### 4.4 Parcours
-Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titre obtenu confirmé par Awad)* :
-- **Formations complémentaires** :
+Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titre obtenu confirmé par Awad ; 29/11/2026 : période du stage confirmée par Awad, mois et années seulement)* :
+- **Formations complémentaires et stage** (par date de début) :
   - 2024 — Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique
+  - février 2025 – mai 2026 — Stage chez ACCORTEM — seul développeur d'I Make My World
   - 2025 — Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co
 - **Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026** · septembre 2025 – avril 2026
 - **Projets** :

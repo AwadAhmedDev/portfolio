@@ -141,9 +141,9 @@ export default function APropos() {
         <h2 id="titre-parcours" className={titreSection}>
           {a.parcoursTitre}
         </h2>
-        {/* Frise chronologique : formations complémentaires, titre professionnel, puis projets datés (premier commit, A5). */}
+        {/* Frise chronologique : formations complémentaires et stage, titre professionnel, puis projets datés (premier commit, A5). */}
         <ol className="relative mt-8 flex flex-col gap-7 border-l-2 border-border pl-7">
-          {a.formationsComplementaires.map((f) => (
+          {a.chronologie.map((f) => (
             <li key={f.titre} className="relative">
               <span aria-hidden="true" className={point} />
               <p className="mono text-[13px] text-muted-foreground">{f.date}</p>

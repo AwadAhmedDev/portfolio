@@ -88,7 +88,14 @@ describe("faits des missions (28/11/2026)", () => {
   });
   it("À propos : titre professionnel obtenu et frise dans l'ordre chronologique", () => {
     expect(pages.aPropos.formation.titre).toContain("obtenu en 2026");
-    expect(pages.aPropos.formationsComplementaires.map((f) => f.date)).toEqual(["2024", "2025"]);
+    expect(pages.aPropos.chronologie.map((f) => f.date)).toEqual(["2024", "février 2025 – mai 2026", "2025"]);
+  });
+  it("stage chez ACCORTEM : mois et années seulement, distinct du début du projet", () => {
+    const stage = pages.aPropos.chronologie.find((f) => f.titre.startsWith("Stage chez ACCORTEM"))!;
+    expect(stage.date).toBe("février 2025 – mai 2026");
+    expect(stage.titre).toContain("seul développeur d'I Make My World");
+    expect(projets.find((x) => x.slug === "i-make-my-world")!.debut).toBe("mars 2026");
+    expect(JSON.stringify([projets, pages])).not.toMatch(/eden|wood forest/i);
   });
 });
 

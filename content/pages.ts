@@ -270,12 +270,15 @@ export const aPropos = {
     titre: "Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026",
     dates: "septembre 2025 – avril 2026",
   },
-  // Formations complémentaires du CV (28/11/2026), dans l'ordre chronologique, avant le titre professionnel.
-  formationsComplementaires: [
+  // Étapes de la frise avant le titre professionnel, dans l'ordre chronologique (date de début) :
+  // formations complémentaires du CV (28/11/2026) et stage chez ACCORTEM (période confirmée par Awad le 29/11/2026,
+  // mois et années seulement ; à ne pas confondre avec le début du projet I Make My World, mars 2026).
+  chronologie: [
     {
       date: "2024",
       titre: "Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique",
     },
+    { date: "février 2025 – mai 2026", titre: "Stage chez ACCORTEM — seul développeur d'I Make My World" },
     { date: "2025", titre: "Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co" },
   ],
   // Parcours daté, relié aux fiches (design.md §2).
