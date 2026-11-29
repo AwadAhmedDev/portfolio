@@ -25,6 +25,10 @@
 ```
 portfolio/
 ├── CLAUDE.md · README.md
+├── cv/                           sources des CV (public, comme tout le dépôt ; jamais servi par le site)
+│   ├── cv-fr.html · cv-en.html   texte des deux CV
+│   ├── cv.css                    mise en page commune (A4, une page)
+│   └── README.md                 commande de génération des PDF (§8.4)
 ├── docs/
 ├── app/
 │   ├── layout.tsx                <html lang="fr">, polices, script du thème, en-tête, pied de page
@@ -56,7 +60,7 @@ portfolio/
 ├── images-source/                originaux des captures et de la photo (jamais publiés, voir §5)
 ├── public/
 │   ├── images/                   images déjà optimisées (AVIF + WebP, plusieurs largeurs)
-│   ├── cv/                       les 3 PDF, quand ils sont fournis
+│   ├── cv/                       awad-cv-fr.pdf et awad-cv-en.pdf, générés depuis cv/ (§8.4)
 │   ├── contact.php               point d'entrée du formulaire (seul fichier PHP appelable)
 │   ├── _app/
 │   │   ├── .htaccess             « Require all denied » : dossier jamais servi
@@ -311,6 +315,23 @@ Sur ton compte, chaque site a un dossier `/home/u707298094/domains/<domaine>/`, 
 - Accès réseau à `fonts.googleapis.com` et `fonts.gstatic.com` pendant le build (§5) ; en local, connexion internet nécessaire.
 - Variable `SITE_URL` (adresse du portfolio) pour les adresses canoniques, le sitemap et l'origine attendue par `contact.php`.
 - Aucun secret n'est nécessaire au build : la clé Resend n'existe que dans `private/config.php`.
+
+### 8.4 Maintenance des CV
+
+Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont générés depuis les sources de `cv/` (CV refaits le 29/11/2026 : les sources d'origine étaient introuvables). Après chaque modification :
+
+1. **Modifier les sources** dans `cv/` (`cv-fr.html` et `cv-en.html` ensemble, pour garder les deux langues cohérentes ; `cv.css` pour la mise en page). `cv/` est exclu de Prettier : un reformatage changerait le rendu.
+2. **Générer les deux PDF** avec Microsoft Edge, sans rien installer : commande dans `cv/README.md`.
+3. **Vérifier les fichiers avant intégration** :
+   - une seule page A4 chacun ;
+   - liens cliquables ;
+   - ni e-mail, ni téléphone, ni adresse postale (EF-7) ;
+   - contenu identique dans les deux langues ;
+   - validation d'Awad.
+   Mettre ensuite à jour la taille affichée dans `content/site.ts` et `contenus.md` §4.5.
+4. **Déployer** : pull request, puis fusion dans `main` avec l'accord d'Awad. Le job `deployer` publie les PDF (§8.2).
+5. **Vider le cache CDN de Hostinger** du site, avec l'accord d'Awad (RM6) : hPanel › Performance › CDN, ou l'opération `hosting_cache_clear` (portée `cdn`). **Le CDN garde les PDF jusqu'à 7 jours** (`Cache-Control: max-age=604800`). Sans ce vidage, certains visiteurs reçoivent l'ancienne version, constaté le 29/11/2026 pour le CV anglais.
+6. **Vérifier les fichiers servis en production**, à l'adresse exacte, sans paramètre : leur empreinte SHA-256 doit être celle des PDF validés (`curl -s <adresse>/cv/awad-cv-fr.pdf | sha256sum`, puis la même chose pour `awad-cv-en.pdf`). Refaire la vérification quelques minutes plus tard : le CDN a plusieurs serveurs relais. Le cache du navigateur d'un visiteur peut aussi garder l'ancienne version jusqu'à 7 jours.
 
 ---
 
