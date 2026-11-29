@@ -171,7 +171,8 @@ export const projets: Projet[] = [
     leProjet:
       "I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.",
     monRole: {
-      texte: "seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.",
+      texte:
+        "seul développeur pour ACCORTEM : conception et développement pendant mon stage (février – mai 2026), puis, en novembre 2026, sécurisation de l'API, tests et mise en ligne.",
     },
     fonctionnalites: [
       "Catalogue des projets filtrable par thématique, annuaire des experts filtrable par domaine, demande d'accompagnement.",
