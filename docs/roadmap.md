@@ -1,6 +1,7 @@
 # Roadmap technique — Portfolio d'Awad (« Awad Dev »)
 
-> Statut : **proposition du 23/11/2026, auditée et corrigée le 23/11/2026 (décisions RM1 à RM6 intégrées), à valider par Awad.** Mise à jour du 28/11/2026 d'après l'audit final du 27/11/2026 et les vérifications ciblées qui ont suivi.
+> Statut : **V1 terminée et déployée le 29/11/2026** (commit en production `01312e7`, PR n° 48 ; clôture validée par Awad). Mise à jour du 29/11/2026. Les vérifications non faites ne sont **pas** déclarées faites : elles sont reportées après la V1 et listées au §4 bis.
+> Historique : proposition du 23/11/2026, auditée et corrigée le 23/11/2026 (décisions RM1 à RM6 intégrées) ; mise à jour du 28/11/2026 d'après l'audit final du 27/11/2026.
 > Rôle : suivre le développement **réel** du portfolio, lot par lot : ce qui est fait, ce qui reste, ce qui bloque, et quand un lot peut être déclaré terminé.
 > Ce document ne remplace aucun document validé : en cas d'écart, `contenus.md` fait foi pour les textes, les maquettes et `design.md` pour la présentation, `architecture.md` pour la technique.
 
@@ -10,7 +11,7 @@
 
 - Portfolio professionnel d'Awad (nom public « Awad Dev », décision du 26/11/2026), développeur Full Stack JavaScript / TypeScript. Site **100 % en français**, statique, hébergé sur Hostinger.
 - Phases 1 à 3 (Product Discovery, Conception, Architecture) **validées le 22/11/2026**. Phase 4 (Développement) **commencée avec l'accord d'Awad**.
-- Code sur `main` (la branche `phase-4-developpement` y a été fusionnée) ; chaque changement passe par une pull request. Site en ligne depuis le 23/11/2026 ; commit en production le 27/11/2026 : `24233db` (`version.txt`).
+- Code sur `main` (la branche `phase-4-developpement` y a été fusionnée) ; chaque changement passe par une pull request. Site en ligne depuis le 23/11/2026 ; commit en production à la clôture de la V1 (29/11/2026) : `01312e7` (`version.txt`).
 - Stack réellement installée :
 
 | Élément | Version | Remarque |
@@ -62,11 +63,12 @@
 | État | Sens |
 |---|---|
 | **Terminé** | Tout le périmètre du lot est en place **et** vérifié ; reste seulement la validation d'Awad |
+| **Terminé pour la V1** | Le lot est livré, vérifié automatiquement et en production ; des contrôles non bloquants restent **non faits** et sont reportés après la V1 (§4 bis), avec leur raison |
 | **En cours** | Une partie est faite et vérifiée ; il reste des tâches |
 | **À faire** | Rien n'est commencé |
 | **Bloqué** | La suite attend une ressource ou une décision qui ne dépend pas de Claude Code |
 
-## 4. Avancement global (mis à jour le 28/11/2026)
+## 4. Avancement global (mis à jour le 29/11/2026, clôture de la V1)
 
 > Le tableau ci-dessous fait foi ; les cases à cocher des lots détaillés (§5) reflètent l'état au 28/11/2026.
 > Décisions ajoutées depuis : logo « A » évidé avec chevron, nom public « Awad Dev » (nom complet seulement dans les mentions légales, décision du 26/11/2026), image d'aperçu fixe, captures et vidéos par workflow, déploiement autorisé par Awad le 23/11/2026.
@@ -76,19 +78,43 @@
 | Lot | Nom | État | Ce qui manque surtout |
 |---|---|---|---|
 | 1 | Fondations techniques | **Terminé** | Prettier configuré (120 caractères, `docs/` exclus) ; `format:check`, lint et types passent (vérifié le 27/11/2026) |
-| 2 | Structure globale | **En cours** | Implémenté ; E2E du menu vert en CI ; à noter : thème sombre à 360 px et zones de 48 px du menu |
+| 2 | Structure globale | **Terminé pour la V1** (contrôles reportés : §4 bis, R1) | Implémenté ; E2E du menu vert en CI ; non noté : thème sombre à 360 px et zones de 48 px du menu |
 | 3 | Page d'accueil | **Terminé** | Photo d'Awad en place (412 px, provisoire) ; une version d'au moins 640 px est attendue |
 | 4 | Données et présentation des projets | **Terminé** | 10 captures et 15 écrans du parcours en images, AVIF + WebP |
 | 5 | Études de cas (6 fiches) | **Terminé** | Fiches, parcours en images et nouvelle mesure Lighthouse faite le 28/11/2026 (médianes de 3 audits, run 46101859993) pour I Make My World, Talo-Same et eMatériel, mobile compris ; RepaTek garde sa mesure du 22/11/2026 (le site a répondu 403 au robot le 28/11) ; reste la validation d'Awad |
-| 6 | Page Projets | **En cours** | 2 colonnes à 768 px et 3 à 1 100 px vérifiées ; 360, 1 024 et 1 440 px à noter |
+| 6 | Page Projets | **Terminé pour la V1** (contrôles reportés : §4 bis, R2) | 2 colonnes à 768 px et 3 à 1 100 px vérifiées ; non noté : 360, 1 024 et 1 440 px |
 | 7 | Page À propos | **Terminé** | CV français et anglais corrigés et validés par Awad le 29/11/2026, sources modifiables dans `cv/` (CV allemand abandonné) |
-| 8 | Page Contact | **En cours** | Un seul critère ouvert : `REMOTE_ADDR` non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès le 28/11/2026) |
+| 8 | Page Contact | **Terminé pour la V1** (contrôles reportés : §4 bis, R3) | Formulaire en ligne, envoi réel reçu ; `REMOTE_ADDR` non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès le 28/11/2026) |
 | 9 | Pages institutionnelles | **Terminé** | Adresse de Hostinger revérifiée ; 404 contrôlée en production (vérifié le 27/11/2026) |
 | 10 | SEO | **Terminé** | Canonique, Open Graph, Twitter, JSON-LD, image d'aperçu en ligne ; **indexation bloquée par Hostinger** sur l'adresse provisoire (`robots.txt` remplacé par son CDN) jusqu'à l'achat d'un domaine |
-| 11 | Images et optimisation | **En cours** | Workflow et `Picture` faits ; photo plus grande ; test « image qui ne charge pas » à faire |
-| 12 | Responsive et accessibilité | **En cours** | axe sur les 11 pages en CI ; zoom 200 %, clavier page par page, NVDA (menu, formulaire) et largeurs dans les deux thèmes à noter |
-| 13 | Tests et audits | **En cours** | CI complète et verte, audits faits le 27/11/2026 ; reste la comparaison budget mesuré / taille transférée |
-| 14 | Déploiement | **En cours** | En ligne et contrôlé ; un seul contrôle ouvert : `REMOTE_ADDR` mesuré directement (voir lot 8) ; `expose_php` désactivé le 28/11/2026 |
+| 11 | Images et optimisation | **Terminé pour la V1** (contrôles reportés : §4 bis, R4 et R5) | Workflow et `Picture` faits ; non faits : photo d'au moins 640 px (attendue d'Awad) et test « image qui ne charge pas » |
+| 12 | Responsive et accessibilité | **Terminé pour la V1** (contrôles reportés : §4 bis, R1, R2 et R6) | axe sans violation sur les 11 pages en CI ; non notés : zoom 200 %, clavier page par page, NVDA (menu, formulaire), largeurs dans les deux thèmes |
+| 13 | Tests et audits | **Terminé pour la V1** (contrôles reportés : §4 bis, R7) | CI complète et verte (dernière : `01312e7`), audits faits le 27/11/2026 ; non faite : comparaison budget mesuré / taille transférée |
+| 14 | Déploiement | **Terminé pour la V1** (contrôles reportés : §4 bis, R3) | En ligne et contrôlé à chaque déploiement (délais des contrôles, PR n° 45) ; `expose_php` désactivé le 28/11/2026 ; non fait : `REMOTE_ADDR` mesuré directement (lot 8) |
+
+### 4 bis. Clôture de la V1 (29/11/2026)
+
+**Critères de clôture de la V1 : remplis.**
+
+- Les 14 lots sont livrés et le site est en production (`01312e7`, `version.txt` contrôlé).
+- La CI de `main` est verte, déploiement et Lighthouse compris : lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E sur 3 navigateurs, axe, failles des dépendances.
+- Chaque page reste sous le budget de 153 600 octets.
+- Lighthouse est à 100 sur l'accueil et sur la fiche RepaTek, ordinateur et mobile (CI du 29/11/2026).
+- Les textes sont identiques à `contenus.md` et les faits des missions ont été confirmés par Awad (28 et 29/11/2026).
+- Les 2 CV ont été corrigés, validés par Awad et vérifiés en production (empreintes SHA-256).
+
+**Vérifications complémentaires reportées après la V1.** Elles ne sont **pas faites**. Aucune ne bloque la V1 : les contrôles automatiques correspondants sont verts.
+
+| # | Vérification | Lots | Statut | Raison du report |
+|---|---|---|---|---|
+| R1 | Thème sombre à 360 px ; zones de 48 px du menu | 2, 12 | Non noté | Contrôle manuel ; E2E du menu et axe verts en CI |
+| R2 | Largeurs 360, 390, 1 024 et 1 440 px dans les deux thèmes | 6, 12 | Non noté | Contrôle manuel ; 768 et 1 100 px vérifiés |
+| R3 | `REMOTE_ADDR` mesuré directement dans PHP | 8, 14 | Non fait | Preuve expérimentale facultative : l'adresse réelle du visiteur est vue dans les journaux d'accès (28/11/2026) |
+| R4 | Photo d'au moins 640 px | 3, 7, 11 | En attente | Ressource à fournir par Awad ; la photo de 412 px est réelle |
+| R5 | Test « image qui ne charge pas » | 11 | Non fait | Contrôle ponctuel ; chaque image a un texte de remplacement |
+| R6 | Zoom 200 %, clavier page par page, NVDA (menu mobile, formulaire) | 12 | Non noté | Contrôles manuels ; axe sans violation et Lighthouse accessibilité à 100 |
+| R7 | Taille de JavaScript transférée comparée une fois à la mesure du build | 13 | Non fait | Mesure ponctuelle ; le budget est contrôlé à chaque build |
+| R8 | Indexation par Google | 10 | Bloquée | Dépend de l'achat d'un nom de domaine (le CDN de Hostinger remplace `robots.txt` sur l'adresse provisoire) |
 
 ### Budget JavaScript mesuré (CI, exécution 46196424792, commit `cc851e1`, 28/11/2026, gzip niveau 9)
 
@@ -130,7 +156,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 2 — Structure globale
 
 - **Objectif** : en-tête, navigation ordinateur et mobile, pied de page, lien d'évitement et styles partagés, communs à toutes les pages.
-- **État** : **En cours** : implémenté ; E2E du menu vert en CI ; contrôles manuels en partie notés.
+- **État** : **Terminé pour la V1** : implémenté ; E2E du menu vert en CI ; contrôles manuels en partie notés, le reste reporté (§4 bis, R1).
 - **Fichiers** : `components/layout/Header.tsx`, `NavLiens.tsx`*, `MobileMenu.tsx`*, `ThemeToggle.tsx`*, `Footer.tsx`, `components/ui/styles.ts`, `components/ui/icones.tsx`, `content/site.ts` (* = composant client).
 - **Dépendances** : lot 1.
 - **Tâches**
@@ -211,7 +237,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 6 — Page Projets
 
 - **Objectif** : les 6 cartes et l'accès aux fiches (`contenus.md` §2).
-- **État** : **En cours** : implémenté ; contrôle des colonnes en partie noté.
+- **État** : **Terminé pour la V1** : implémenté ; contrôle des colonnes en partie noté, le reste reporté (§4 bis, R2).
 - **Fichiers** : `app/projets/page.tsx`, `components/projet/ProjectCard.tsx`.
 - **Dépendances** : lot 4.
 - **Tâches**
@@ -247,7 +273,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 8 — Page Contact
 
 - **Objectif** : le formulaire de `contenus.md` §5, son envoi par PHP + Resend et ses protections (`architecture.md` §6.1).
-- **État** : **En cours** : fonctionnel ; un seul critère de fin ouvert (`REMOTE_ADDR` non mesuré directement).
+- **État** : **Terminé pour la V1** : fonctionnel, envoi réel reçu ; `REMOTE_ADDR` non mesuré directement, reporté (§4 bis, R3).
 - **Fichiers** : `app/contact/page.tsx`, `components/contact/ContactForm.tsx`*, `lib/validation.ts`, `public/contact.php`, `public/_app/ContactHandler.php`, `public/_app/.htaccess`, `tests/unit/validation.test.ts`, `tests/php/contact-handler.test.php`.
 - **Dépendances** : lot 2 ; lot 14 (site Hostinger et `private/config.php`) pour l'envoi réel.
 - **Tâches**
@@ -307,7 +333,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 11 — Images et optimisation
 
 - **Objectif** : `architecture.md` §5 « Images » et `requirements.md` §6.
-- **État** : **En cours** : workflow et `Picture` en place ; restent la photo plus grande et le contrôle « image qui ne charge pas ».
+- **État** : **Terminé pour la V1** : workflow et `Picture` en place ; photo plus grande et contrôle « image qui ne charge pas » reportés (§4 bis, R4 et R5).
 - **Fichiers prévus** : `.github/workflows/images.yml`, `components/Picture.tsx`, `images-source/` (non publié), `public/images/`, déclarations dans `content/`.
 - **Dépendances** : lot 13 (le workflow tourne sur GitHub) ; les originaux : captures (faites par Claude Code), photo (fournie par Awad), source de l'image d'aperçu (lot 10). Le workflow peut être écrit **avant** l'arrivée des originaux. Les lots 3, 4, 5, 7 et 10 dépendent ensuite de ses résultats.
 - **Tâches**
@@ -325,7 +351,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 12 — Responsive et accessibilité
 
 - **Objectif** : `requirements.md` §3 et §4, `design.md` §6 : WCAG 2.2 AA.
-- **État** : **En cours** : contrôles automatiques faits ; contrôles manuels restants.
+- **État** : **Terminé pour la V1** : contrôles automatiques faits ; contrôles manuels non faits, reportés (§4 bis, R1, R2 et R6).
 - **Fichiers** : tous les composants et pages.
 - **Dépendances** : lots 2 à 9 ; lot 11 (images réelles) pour le contrôle final.
 - **Tâches**
@@ -348,7 +374,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 13 — Tests et audits
 
 - **Objectif** : la CI de `architecture.md` §7 et les audits avant la mise en ligne.
-- **État** : **En cours** : CI complète et verte, audits faits le 27/11/2026 ; reste la comparaison budget mesuré / taille transférée.
+- **État** : **Terminé pour la V1** : CI complète et verte, audits faits le 27/11/2026 ; comparaison budget mesuré / taille transférée reportée (§4 bis, R7).
 - **Fichiers** : `tests/unit/*`, `tests/php/*`, `tests/e2e/*`, `.github/workflows/ci.yml`, `scripts/csp-hashes.mjs`, `scripts/js-budget.mjs`, `scripts/segments-plats.mjs`.
 - **Dépendances** : lots 1 à 10 pour les E2E ; lot 14 pour Lighthouse et les contrôles en ligne.
 - **Tâches**
@@ -370,7 +396,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 14 — Déploiement
 
 - **Objectif** : `architecture.md` §8.
-- **État** : **En cours** : site en ligne et contrôlé ; un seul contrôle ouvert (`REMOTE_ADDR` mesuré directement) ; `expose_php` désactivé le 28/11/2026.
+- **État** : **Terminé pour la V1** : site en ligne et contrôlé ; `expose_php` désactivé le 28/11/2026 ; `REMOTE_ADDR` mesuré directement reporté (§4 bis, R3).
 - **Fichiers** : job `deployer` de `.github/workflows/ci.yml`, `README.md` ; sur le serveur : `private/config.php` (jamais dans le dépôt).
 - **Dépendances** : lot 13 (CI verte) ; décision d'Awad sur la création du site.
 - **Tâches**
@@ -406,7 +432,7 @@ Le lot 12 suit tous les autres : ses contrôles finaux se font avec les vraies i
 
 ### Ordre d'exécution recommandé (mis à jour le 28/11/2026)
 
-Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Reste, dans cet ordre :
+Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. **La V1 est terminée le 29/11/2026** : les points ci-dessous sont des vérifications complémentaires ou des évolutions après la V1 (§4 bis).
 
 **A. Réalisable par Claude Code** (chaque intervention présentée avant et validée après) :
 1. ~~Lot 2 : corriger `bouton.secondaire` (`components/ui/styles.ts`), resté sur `bg-background` après le mode clair adouci (boutons secondaires gris-bleu dans les cartes blanches).~~ **Terminé le 28/11/2026** : `bg-card` à la place de `bg-background` (fusion `8cebb95`, PR n° 32) ; rendu contrôlé en local dans les deux thèmes ; en ligne, CI de `main` verte, `version.txt` = `8cebb95` et classe `bg-card` servie.
@@ -450,25 +476,25 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 
 ## 9. Conditions de mise en production
 
-La mise en ligne a eu lieu le **23/11/2026**, avec l'accord d'Awad (RM6). Le tableau ci-dessous donne l'état de chaque condition au 28/11/2026.
+La mise en ligne a eu lieu le **23/11/2026**, avec l'accord d'Awad (RM6). Le tableau ci-dessous donne l'état de chaque condition à la clôture de la V1, le 29/11/2026.
 
 | # | Condition | État |
 |---|---|---|
-| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 6, 8, 11, 12 et 13 encore ouverts (§4) |
-| 2 | CI verte sur le dernier commit (lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E, axe, failles des dépendances) | Oui (commit `24233db`) |
+| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Oui pour la V1** : lots livrés et clôture validée par Awad le 29/11/2026 ; contrôles manuels non notés reportés (§4 bis) |
+| 2 | CI verte sur le dernier commit (lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E, axe, failles des dépendances) | Oui (commit `01312e7`, 29/11/2026) |
 | 3 | Chaque page sous 153 600 octets de JavaScript, budget inchangé | Oui ; marge de l'accueil : 3 413 octets (CI du 28/11/2026, commit `cc851e1`) |
 | 4 | Aucune violation de CSP ni erreur de console (E2E) | Oui |
-| 5 | Aucun emplacement provisoire visible ; CV présents vérifiés, absents sans lien | Oui : les 2 CV (français et anglais) sont en ligne et vérifiés depuis le 28/11/2026 ; la photo est réelle mais provisoire (412 px) |
-| 6 | Textes identiques à `contenus.md` ; faits validés par Awad ; Lighthouse remesuré et daté ; accord d'I Make My World | En partie : accord obtenu, Lighthouse remesuré le 28/11/2026, faits des missions confirmés par Awad le 28/11/2026 ; reste sa validation finale |
+| 5 | Aucun emplacement provisoire visible ; CV présents vérifiés, absents sans lien | Oui : les 2 CV (français et anglais) corrigés, validés et vérifiés en production le 29/11/2026 ; la photo est réelle mais provisoire (412 px, §4 bis R4) |
+| 6 | Textes identiques à `contenus.md` ; faits validés par Awad ; Lighthouse remesuré et daté ; accord d'I Make My World | Oui : accord obtenu, Lighthouse remesuré le 28/11/2026, faits des missions confirmés par Awad les 28 et 29/11/2026, clôture validée |
 | 7 | Aucune adresse e-mail personnelle ni secret dans le dépôt, l'historique, le site, les images ou les PDF ; nom complet | Oui pour les e-mails et les secrets. Nom complet : **sur le site**, seulement dans les mentions légales, où la loi l'exige (décision du 26/11/2026) ; **dans le dépôt**, il reste dans l'auteur des commits de l'historique Git, l'identifiant GitHub `AwadAhmedDev` et six autres documents (§10) |
 | 8 | Adresse de Hostinger revérifiée dans les mentions légales | Oui (28/11/2026) |
-| 9 | Contrôle NVDA + Firefox fait et noté (RM5) | En partie : menu mobile et formulaire non notés |
+| 9 | Contrôle NVDA + Firefox fait et noté (RM5) | En partie : menu mobile et formulaire non notés, reportés après la V1 (§4 bis, R6) |
 | 10 | Accord explicite d'Awad pour créer le site et pour le premier déploiement | Oui (23/11/2026) |
 | 11 | `private/config.php` déposé ; secret `HOSTINGER_API_TOKEN` | `config.php` déposé ; le secret n'est plus nécessaire (déploiement par Git, lot 14) |
 | 12 | Fusion dans `main` par pull request, avec l'accord d'Awad | Oui |
-| 13 | Contrôles de production du lot 14 (HTTPS, en-têtes, 404, adresses interdites, `expose_php`, `REMOTE_ADDR`, envoi réel) | **En partie** : tout est contrôlé sauf `REMOTE_ADDR`, non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès, lot 8) ; `expose_php` désactivé le 28/11/2026 (relecture de la configuration par l'API) |
+| 13 | Contrôles de production du lot 14 (HTTPS, en-têtes, 404, adresses interdites, `expose_php`, `REMOTE_ADDR`, envoi réel) | **En partie** (reporté après la V1, §4 bis R3) : tout est contrôlé sauf `REMOTE_ADDR`, non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès, lot 8) ; `expose_php` désactivé le 28/11/2026 (relecture de la configuration par l'API) |
 | 14 | Lighthouse conforme à `requirements.md` §6 sur l'accueil et une fiche, ordinateur et mobile | Oui (27/11/2026) |
-| 15 | Taille de JavaScript réellement transférée comparée une fois à la mesure du build | **Non** |
+| 15 | Taille de JavaScript réellement transférée comparée une fois à la mesure du build | **Non** : reporté après la V1 (§4 bis, R7) |
 
 ## 10. Écarts constatés entre `architecture.md` et le code (mis à jour le 28/11/2026)
 
