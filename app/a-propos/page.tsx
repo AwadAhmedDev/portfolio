@@ -8,6 +8,7 @@ import { Picture } from "@/components/Picture";
 import { IconeCoche } from "@/components/ui/icones";
 import { bouton, puce } from "@/components/ui/styles";
 import { remplir } from "@/lib/stats";
+import { frise } from "@/lib/frise";
 
 export const metadata: Metadata = metaPage(aPropos.titrePage, aPropos.description, "/a-propos/");
 
@@ -141,42 +142,34 @@ export default function APropos() {
         <h2 id="titre-parcours" className={titreSection}>
           {a.parcoursTitre}
         </h2>
-        {/* Frise chronologique : formations complémentaires et stage, titre professionnel, puis projets datés (premier commit, A5). */}
+        {/* Frise chronologique triée par date de début : formations, titre professionnel, stage et projets datés (premier commit, A5). */}
         <ol className="relative mt-8 flex flex-col gap-7 border-l-2 border-border pl-7">
-          {a.chronologie.map((f) => (
-            <li key={f.titre} className="relative">
-              <span aria-hidden="true" className={point} />
-              <p className="mono text-[13px] text-muted-foreground">{f.date}</p>
-              <p className="mt-1">{f.titre}</p>
-            </li>
-          ))}
-          <li className="relative">
-            <span aria-hidden="true" className={point} />
-            <p className="mono text-[13px] text-muted-foreground">{a.formation.dates}</p>
-            <p className="mt-1 font-semibold">{a.formation.titre}</p>
-          </li>
-          {a.parcours.map((etape) => (
+          {frise().map((etape) => (
             <li key={etape.date} className="relative">
               <span aria-hidden="true" className={point} />
               <p className="mono text-[13px] text-muted-foreground">{etape.date}</p>
-              <p className="mt-1">
-                {etape.projets.map((x, i) => {
-                  const p = projetParSlug(x.slug);
-                  if (!p) throw new Error(`Projet inconnu dans le parcours : ${x.slug}`);
-                  return (
-                    <span key={x.slug}>
-                      {i > 0 && " et "}
-                      <Link
-                        href={`/projets/${p.slug}/`}
-                        className="font-medium text-primary underline underline-offset-4"
-                      >
-                        {p.nom}
-                      </Link>{" "}
-                      ({x.note})
-                    </span>
-                  );
-                })}
-              </p>
+              {etape.genre !== "projets" ? (
+                <p className={etape.genre === "formation" ? "mt-1 font-semibold" : "mt-1"}>{etape.titre}</p>
+              ) : (
+                <p className="mt-1">
+                  {etape.projets.map((x, i) => {
+                    const p = projetParSlug(x.slug);
+                    if (!p) throw new Error(`Projet inconnu dans le parcours : ${x.slug}`);
+                    return (
+                      <span key={x.slug}>
+                        {i > 0 && " et "}
+                        <Link
+                          href={`/projets/${p.slug}/`}
+                          className="font-medium text-primary underline underline-offset-4"
+                        >
+                          {p.nom}
+                        </Link>{" "}
+                        ({x.note})
+                      </span>
+                    );
+                  })}
+                </p>
+              )}
             </li>
           ))}
         </ol>

@@ -269,36 +269,53 @@ export const aPropos = {
   formation: {
     titre: "Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026",
     dates: "septembre 2025 – avril 2026",
+    dateDebut: "2025-09",
   },
-  // Étapes de la frise avant le titre professionnel, dans l'ordre chronologique (date de début) :
-  // formations complémentaires du CV (28/11/2026) et stage chez ACCORTEM (période confirmée par Awad le 29/11/2026,
+  // Étapes de la frise en plus du titre professionnel et des projets, dans l'ordre chronologique (date de début) ;
+  // la page les mêle aux autres étapes en triant par date de début (lib/frise.ts) :
+  // formations complémentaires du CV (28/11/2026) et stage chez ACCORTEM (période février 2026 – mai 2026 confirmée par Awad le 29/11/2026,
   // mois et années seulement ; à ne pas confondre avec le début du projet I Make My World, mars 2026).
   chronologie: [
     {
       date: "2024",
+      dateDebut: "2024-01",
       titre: "Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique",
     },
-    { date: "février 2025 – mai 2026", titre: "Stage chez ACCORTEM — seul développeur d'I Make My World" },
-    { date: "2025", titre: "Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co" },
+    {
+      date: "2025",
+      dateDebut: "2025-01",
+      titre: "Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co",
+    },
+    {
+      date: "février 2026 – mai 2026",
+      dateDebut: "2026-02",
+      titre: "Stage chez ACCORTEM — seul développeur d'I Make My World",
+    },
   ],
   // Parcours daté, relié aux fiches (design.md §2).
   parcours: [
     {
       date: "Décembre 2025",
+      dateDebut: "2025-12",
       projets: [
         { slug: "solidays", note: "formation, en équipe de 3" },
         { slug: "emateriel", note: "formation" },
       ],
     },
-    { date: "Mars 2026", projets: [{ slug: "i-make-my-world", note: "client, stage chez ACCORTEM" }] },
+    {
+      date: "Mars 2026",
+      dateDebut: "2026-03",
+      projets: [{ slug: "i-make-my-world", note: "client, stage chez ACCORTEM" }],
+    },
     {
       date: "Juin 2026",
+      dateDebut: "2026-06",
       projets: [
         { slug: "repatek", note: "client" },
         { slug: "plateforme-editoriale", note: "client" },
       ],
     },
-    { date: "Octobre 2026", projets: [{ slug: "template-nextjs", note: "personnel" }] },
+    { date: "Octobre 2026", dateDebut: "2026-10", projets: [{ slug: "template-nextjs", note: "personnel" }] },
   ],
   cvTexte: "CV disponible en français et en anglais.",
 };

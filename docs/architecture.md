@@ -55,8 +55,11 @@ portfolio/
 │   └── pages.ts                  textes de l'accueil, d'À propos, de Contact, des mentions
 ├── lib/
 │   ├── stats.ts                  total des tests distincts et son détail
-│   ├── seo.ts                    métadonnées, Open Graph, JSON-LD Person
-│   └── format.ts                 dates au format français
+│   ├── seo.ts                    adresse du site (SITE_URL), métadonnées et Open Graph de chaque page
+│   ├── frise.ts                  frise d'À propos, triée par date de début (dateDebut)
+│   ├── validation.ts             règles du formulaire, identiques à celles du script PHP
+│   ├── texte.tsx                 mise en gras des passages entourés de ** dans les textes
+│   └── theme-script.ts           script du thème lancé avant l'affichage (empreinte dans la CSP)
 ├── images-source/                originaux des captures et de la photo (jamais publiés, voir §5)
 ├── public/
 │   ├── images/                   images déjà optimisées (AVIF + WebP, plusieurs largeurs)

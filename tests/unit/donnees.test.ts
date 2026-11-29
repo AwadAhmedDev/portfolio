@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as pages from "@/content/pages";
 import { projets } from "@/content/projets";
 import * as site from "@/content/site";
+import { frise } from "@/lib/frise";
 import {
   detailTests,
   executionsCI,
@@ -88,14 +89,43 @@ describe("faits des missions (28/11/2026)", () => {
   });
   it("À propos : titre professionnel obtenu et frise dans l'ordre chronologique", () => {
     expect(pages.aPropos.formation.titre).toContain("obtenu en 2026");
-    expect(pages.aPropos.chronologie.map((f) => f.date)).toEqual(["2024", "février 2025 – mai 2026", "2025"]);
+    expect(pages.aPropos.chronologie.map((f) => f.date)).toEqual(["2024", "2025", "février 2026 – mai 2026"]);
   });
   it("stage chez ACCORTEM : mois et années seulement, distinct du début du projet", () => {
     const stage = pages.aPropos.chronologie.find((f) => f.titre.startsWith("Stage chez ACCORTEM"))!;
-    expect(stage.date).toBe("février 2025 – mai 2026");
+    expect(stage.date).toBe("février 2026 – mai 2026");
     expect(stage.titre).toContain("seul développeur d'I Make My World");
     expect(projets.find((x) => x.slug === "i-make-my-world")!.debut).toBe("mars 2026");
     expect(JSON.stringify([projets, pages])).not.toMatch(/eden|wood forest/i);
+  });
+  it("frise de la page À propos triée par dateDebut (formation et stage se chevauchent)", () => {
+    const etapes = frise();
+    expect(etapes.map((e) => e.dateDebut)).toEqual([
+      "2024-01",
+      "2025-01",
+      "2025-09",
+      "2025-12",
+      "2026-02",
+      "2026-03",
+      "2026-06",
+      "2026-10",
+    ]);
+    for (const e of etapes) {
+      expect(e.dateDebut).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+      // L'année de dateDebut est celle qui ouvre le texte affiché.
+      expect(e.date).toMatch(new RegExp(`^(\\p{L}+ )?${e.dateDebut.slice(0, 4)}`, "u"));
+    }
+    expect(etapes.find((e) => e.genre === "formation")!.date).toBe("septembre 2025 – avril 2026");
+    expect(etapes.map((e) => e.date)).toEqual([
+      "2024",
+      "2025",
+      "septembre 2025 – avril 2026",
+      "Décembre 2025",
+      "février 2026 – mai 2026",
+      "Mars 2026",
+      "Juin 2026",
+      "Octobre 2026",
+    ]);
   });
 });
 
