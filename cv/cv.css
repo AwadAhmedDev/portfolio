@@ -1,0 +1,200 @@
+/* Mise en page commune des CV (A4, une page) : colonne latérale et contenu principal.
+   Couleur d'accent et gris repris du portfolio (app/globals.css). */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --accent: #1d4ed8;
+  --texte: #0f172a;
+  --doux: #475569;
+  --bord: #d3dbe6;
+  --fond-lateral: #f4f6fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.3;
+  color: var(--texte);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  width: 210mm;
+  height: 297mm;
+  display: grid;
+  grid-template-columns: 61mm 1fr;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Colonne latérale */
+.lateral {
+  background: var(--fond-lateral);
+  border-right: 1px solid var(--bord);
+  padding: 9mm 6mm 8mm 8mm;
+}
+
+.prenom {
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.nom {
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.intitule {
+  margin-top: 2.5mm;
+  font-weight: 600;
+}
+
+.techno {
+  color: var(--doux);
+}
+
+.lateral h2 {
+  margin-top: 4mm;
+  margin-bottom: 1.5mm;
+  font-size: 8.4pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--bord);
+  padding-bottom: 0.8mm;
+}
+
+.lateral ul {
+  list-style: none;
+}
+
+.lateral li + li {
+  margin-top: 0.9mm;
+}
+
+.signe {
+  display: inline-block;
+  width: 4mm;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.competences li + li {
+  margin-top: 1.1mm;
+}
+
+.competences strong,
+.langues strong {
+  font-weight: 600;
+}
+
+.langues li {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Contenu principal */
+.principal {
+  padding: 9mm 9mm 8mm 8mm;
+}
+
+.principal h2 {
+  margin-top: 3.4mm;
+  margin-bottom: 1.8mm;
+  font-size: 9.6pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 0.8mm;
+}
+
+.principal h2:first-child {
+  margin-top: 0;
+}
+
+.accroche {
+  font-weight: 600;
+  margin-bottom: 1mm;
+}
+
+.poste {
+  margin-top: 2.2mm;
+}
+
+.poste:first-of-type {
+  margin-top: 0;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  font-weight: 700;
+  font-size: 9.2pt;
+}
+
+.entete .date {
+  font-weight: 600;
+  color: var(--doux);
+  white-space: nowrap;
+}
+
+.cadre {
+  color: var(--doux);
+  font-style: italic;
+}
+
+.poste ul {
+  margin: 0.8mm 0 0 3.6mm;
+}
+
+.pile,
+.liens {
+  color: var(--doux);
+  font-size: 8.1pt;
+}
+
+.pile strong,
+.liens strong {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.liens a {
+  color: var(--accent);
+}
+
+.formation li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  list-style: none;
+}
+
+.formation li + li {
+  margin-top: 1.2mm;
+}
+
+.formation .date {
+  color: var(--doux);
+  font-weight: 600;
+  white-space: nowrap;
+}

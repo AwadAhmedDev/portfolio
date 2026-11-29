@@ -48,7 +48,7 @@
 Juste sous le premier écran, deux cartes pour que chaque visiteur trouve son chemin.
 - Titre : **Vous êtes…**
 - **Recruteur ou entreprise** : Vous cherchez un développeur Full Stack en CDI, en CDD ou pour une mission longue. — bouton **Voir mon profil** → `/a-propos/`
-  - Accès directs *(28/11/2026, parcours symétriques)* : **Télécharger mon CV (PDF, 85 Ko)** → `/cv/awad-cv-fr.pdf` (téléchargement ; affiché seulement si le PDF existe) · **Voir mes compétences** → `/a-propos/#competences` · **Voir mes projets** → `/projets/`
+  - Accès directs *(28/11/2026, parcours symétriques)* : **Télécharger mon CV (PDF, 129 Ko)** → `/cv/awad-cv-fr.pdf` (téléchargement ; affiché seulement si le PDF existe) · **Voir mes compétences** → `/a-propos/#competences` · **Voir mes projets** → `/projets/`
 - **Porteur de projet** : Vous voulez créer ou refaire un site, une boutique ou une application sur mesure. — bouton **Voir l'offre freelance** → bloc freelance de l'accueil (`#freelance`)
   - Accès directs *(28/11/2026)* : **Voir mes services** → « Ce que je réalise » (`#services`) · **Voir ma méthode de travail** → « Comment je travaille » (`#methode`) · **Me contacter pour un projet** → `/contact/?demande=freelance`
 
@@ -403,7 +403,7 @@ Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titr
 
 ### 4.5 CV
 - Texte : **CV disponible en français et en anglais.** (décision d'Awad du 28/11/2026 : pas de CV en allemand)
-- Liens : **CV en français (PDF, 85 Ko)** · **CV en anglais (PDF, 84 Ko)**. Tous les liens de CV du site (en-tête, pied de page, accueil, À propos, Contact) téléchargent le PDF *(28/11/2026)*.
+- Liens : **CV en français (PDF, 129 Ko)** · **CV en anglais (PDF, 127 Ko)** *(CV refaits et validés par Awad le 29/11/2026, sources dans `cv/`)*. Tous les liens de CV du site (en-tête, pied de page, accueil, À propos, Contact) téléchargent le PDF *(28/11/2026)*.
 - Boutons : **Voir mes projets** (principal, décision C15) · **Me contacter**
 
 ---

@@ -1,5 +1,7 @@
 # Documents validés : jamais reformatés (roadmap RM1)
 docs/
+# Sources des CV validées par Awad : un reformatage pourrait changer le rendu des PDF
+cv/
 CLAUDE.md
 .claude/
 # Fichiers générés
