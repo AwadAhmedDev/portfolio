@@ -26,7 +26,8 @@ Portfolio d'Awad (« Awad Dev »), développeur Full Stack JavaScript / TypeScri
 app/          pages, métadonnées, plan du site
 components/   affichage (en-tête, cartes, formulaire, images)
 content/      textes, projets, images déclarées
-lib/          calculs (total des tests), SEO, validation du formulaire
+cv/           sources HTML des deux CV ; génération des PDF : cv/README.md
+lib/          calculs (total des tests, tri chronologique de la frise), SEO, validation du formulaire
 public/       fichiers servis tels quels, dont contact.php et .htaccess
 scripts/      contrôles après le build (CSP, budget JS) et préparation des images
 tests/        unit/ (Vitest), php/, e2e/ (Playwright)
