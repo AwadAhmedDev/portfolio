@@ -42,7 +42,7 @@ export function Footer() {
             ))}
             {cv && (
               <li>
-                <a href={cv.fichier} className={lien}>
+                <a href={cv.fichier} download className={lien}>
                   CV
                 </a>
               </li>

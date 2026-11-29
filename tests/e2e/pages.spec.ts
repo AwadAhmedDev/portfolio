@@ -127,3 +127,17 @@ test("À propos : « Me proposer un poste » pré-coche « Offre d'emploi »", a
   await expect(page).toHaveURL(/\/contact\/\?demande=poste$/);
   await expect(page.getByRole("radio", { name: "Offre d'emploi" })).toBeChecked();
 });
+
+test("tous les liens de CV téléchargent le PDF", async ({ page }) => {
+  for (const adresse of ["/", "/a-propos/", "/contact/"]) {
+    await page.goto(adresse);
+    const liens = page.locator('a[href^="/cv/"]');
+    expect(await liens.count()).toBeGreaterThan(0);
+    for (const lien of await liens.all()) await expect(lien).toHaveAttribute("download", "");
+  }
+});
+
+test("fiche projet : « Voir le code » nomme le projet pour les lecteurs d'écran", async ({ page }) => {
+  await page.goto("/projets/repatek/");
+  await expect(page.getByRole("link", { name: "Voir le code de RepaTek" })).toHaveCount(2);
+});

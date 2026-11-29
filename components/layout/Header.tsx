@@ -23,7 +23,7 @@ export function Header() {
         <NavLiens />
         <div className="flex items-center gap-2">
           {cv && (
-            <a href={cv.fichier} className={bouton.secondaire} aria-label="CV en français (PDF)">
+            <a href={cv.fichier} download className={bouton.secondaire} aria-label="CV en français (PDF)">
               CV
             </a>
           )}

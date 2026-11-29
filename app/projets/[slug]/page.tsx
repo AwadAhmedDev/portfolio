@@ -283,7 +283,7 @@ function Liens({ p }: { p: Projet }) {
       )}
       {p.code && (
         <a href={p.code} className={bouton.secondaire}>
-          Voir le code
+          Voir le code<span className="sr-only"> de {p.nom}</span>
         </a>
       )}
     </div>

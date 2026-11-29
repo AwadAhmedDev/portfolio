@@ -12,7 +12,7 @@ export function LiensCV({ texte }: { texte: string }) {
       <ul className="mt-2 flex flex-wrap gap-x-6">
         {cvs.map((cv) => (
           <li key={cv.langue}>
-            <a href={cv.fichier} hrefLang={cv.langue} type="application/pdf" className={lienTexte}>
+            <a href={cv.fichier} download hrefLang={cv.langue} type="application/pdf" className={lienTexte}>
               {cv.nom} (PDF, {cv.taille})
             </a>
           </li>

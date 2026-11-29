@@ -79,7 +79,7 @@
 | 2 | Structure globale | **En cours** | Implémenté ; E2E du menu vert en CI ; à noter : thème sombre à 360 px et zones de 48 px du menu |
 | 3 | Page d'accueil | **Terminé** | Photo d'Awad en place (412 px, provisoire) ; une version d'au moins 640 px est attendue |
 | 4 | Données et présentation des projets | **Terminé** | 10 captures et 15 écrans du parcours en images, AVIF + WebP |
-| 5 | Études de cas (6 fiches) | **En cours** | Fiches en étude de cas et parcours en images faits ; nouvelle mesure Lighthouse des projets (eMatériel mobile non relevé) |
+| 5 | Études de cas (6 fiches) | **Terminé** | Fiches, parcours en images et nouvelle mesure Lighthouse faite le 28/11/2026 (médianes de 3 audits, run 46101859993) pour I Make My World, Talo-Same et eMatériel, mobile compris ; RepaTek garde sa mesure du 22/11/2026 (le site a répondu 403 au robot le 28/11) ; reste la validation d'Awad |
 | 6 | Page Projets | **En cours** | 2 colonnes à 768 px et 3 à 1 100 px vérifiées ; 360, 1 024 et 1 440 px à noter |
 | 7 | Page À propos | **Terminé** | CV français et anglais en ligne depuis le 28/11/2026 (CV allemand abandonné) ; reste la validation d'Awad |
 | 8 | Page Contact | **En cours** | Un seul critère ouvert : `REMOTE_ADDR` non mesuré directement dans PHP (adresse du visiteur vue dans les journaux d'accès le 28/11/2026) |
@@ -176,7 +176,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 - **Dépendances** : lot 1 ; lot 11 pour les captures.
 - **Tâches**
   - [x] Type `Projet` et les 6 projets dans l'ordre A2, textes recopiés de `contenus.md`.
-  - [x] Variantes pilotées par les données : pas de code (I Make My World), pas de site (template), mention d'équipe (Solidays), « Non relevé » (eMatériel).
+  - [x] Variantes pilotées par les données : pas de code (I Make My World), pas de site (template), mention d'équipe (Solidays), « Non relevé » quand un score manque (plus aucun depuis la mesure du 28/11/2026).
   - [x] Carte : badge neutre, début, nom, phrase, 5 technologies au plus, liens existants seulement, lien complété du nom du projet pour les lecteurs d'écran.
   - [x] Vignette SVG du template (`design.md` §5.4).
   - [x] Captures ordinateur et mobile des 5 sites en ligne, faites par le workflow Captures, passées par le workflow Images.
@@ -189,7 +189,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 ### Lot 5 — Études de cas (6 fiches)
 
 - **Objectif** : les 6 fiches de `contenus.md` §3, avec un seul gabarit (`architecture.md` §4.1).
-- **État** : **En cours** : fiches en étude de cas, captures et parcours en images en ligne ; reste la nouvelle mesure Lighthouse des projets.
+- **État** : **Terminé** : fiches en étude de cas, captures et parcours en images en ligne ; nouvelle mesure Lighthouse faite le 28/11/2026 (médianes de 3 audits, run 46101859993) pour I Make My World, Talo-Same et eMatériel, mobile compris ; RepaTek garde sa mesure du 22/11/2026 (le site a répondu 403 au robot le 28/11). Reste la validation d'Awad.
 - **Fichiers** : `app/projets/[slug]/page.tsx`, `components/projet/SchemaTemplate.tsx`, `components/projet/TableauLighthouse.tsx`, `content/projets.ts`, `lib/texte.tsx`.
 - **Dépendances** : lots 2 et 4 ; lot 11 pour les captures.
 - **Correspondance avec la demande de roadmap** : les rubriques validées sont **Le projet, Mon rôle, Fonctionnalités, Technologies, Choix techniques, Qualité** (`contenus.md` §3). « Contexte métier » et « problèmes et objectifs » sont couverts par *Le projet*, « périmètre d'intervention » par *Mon rôle*, « architecture technique » par *Technologies* et *Choix techniques* (et le schéma du template), « résultats vérifiables » par *Qualité*. **Aucune rubrique nouvelle n'est créée** : ce serait du contenu non validé.
@@ -200,8 +200,9 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
   - [x] Parcours en images des 5 sites en ligne (3 écrans légendés et une vidéo sans son chacun), en ligne (vérifié le 27/11/2026).
   - [x] Schéma HTML/CSS du template (C9, C11, C12) ; pas de tableau Lighthouse pour le template et Solidays.
   - [x] Captures réelles à la place des emplacements provisoires (lot 4).
-  - [ ] Nouvelle mesure Lighthouse juste avant la mise en ligne (A3), dont les 3 scores mobile d'eMatériel, puis mise à jour de `contenus.md` et `content/` dans le même commit (R8).
+  - [x] Nouvelle mesure Lighthouse (A3), dont les 3 scores mobile d'eMatériel, avec `contenus.md` et `content/` dans le même commit (R8) : fait le 28/11/2026 (commit `16a03ee`) ; RepaTek garde sa mesure du 22/11/2026 (403 au robot le 28/11).
   - [x] Accord du client d'I Make My World sur le texte de sa fiche (accord total confirmé par Awad le 26/11/2026) (`design.md` §9).
+  - [x] Faits des missions harmonisés avec les CV (28/11/2026, confirmés par Awad) : I Make My World réalisé seul pendant un stage chez ACCORTEM, en ligne sur l'hébergement d'Awad pendant la validation du client ; Talo-Same nommé, média réellement utilisé, domaine pas encore acheté par l'éditeur ; responsabilités de RepaTek vérifiées dans son dépôt ; eMatériel : React Server Components et 63 tests d'intégration vérifiés dans son dépôt.
 - **Critères d'acceptation** : textes identiques à `contenus.md` §3 ; chaque score affiché avec sa date ; tableau lisible à 360 px sans défilement ; aucune couleur pour juger un score.
 - **Tests** : Vitest (slugs, variantes) ; navigateur (6 fiches vérifiées sur l'export réel) ; E2E et axe (lot 13).
 - **Risques** : des scores Lighthouse qui changent à la nouvelle mesure modifient aussi le chiffre « 2 sites à 100 / 100 » de l'accueil (test unitaire à mettre à jour en même temps).
@@ -231,7 +232,7 @@ Mesures du 23/11/2026 : le formulaire coûtait 2 842 octets et la base React + N
 - **Dépendances** : lots 2 et 4 (liens vers les fiches) ; photo et CV (ressources) ; lot 11.
 - **Tâches**
   - [x] Présentation (surtitre « À propos » et titre qui dit ce qu'Awad livre), compétences regroupées par domaine (6 groupes), phrase sous les compétences.
-  - [x] « Ce que je garantis » (3 engagements, chacun avec une preuve calculée), « Comment je peux vous aider » (recruteurs, freelance), phrase sur les outils d'IA (D5).
+  - [x] « Ce que je garantis », renommé « Mes engagements » le 28/11/2026 (3 engagements, chacun avec une preuve calculée), « Comment je peux vous aider » (recruteurs, freelance), phrase sur les outils d'IA (D5).
   - [x] Parcours : formation (septembre 2025 – avril 2026) et projets datés, reliés aux fiches.
   - [x] Boutons « Voir mes projets » (C15) et « Me contacter ».
   - [x] Liens CV prêts : langue, format, taille, `hreflang` ; **rien n'est affiché tant qu'aucun PDF n'est fourni**.
@@ -410,10 +411,10 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 1. ~~Lot 2 : corriger `bouton.secondaire` (`components/ui/styles.ts`), resté sur `bg-background` après le mode clair adouci (boutons secondaires gris-bleu dans les cartes blanches).~~ **Terminé le 28/11/2026** : `bg-card` à la place de `bg-background` (fusion `8cebb95`, PR n° 32) ; rendu contrôlé en local dans les deux thèmes ; en ligne, CI de `main` verte, `version.txt` = `8cebb95` et classe `bg-card` servie.
 2. Lots 2, 6 et 12 : noter les contrôles d'affichage manquants (360, 390, 1 024 et 1 440 px, thème sombre, liens du menu de 48 px).
 3. Lot 13 : comparer une fois le budget mesuré au build avec la taille réellement transférée ; étendre Lighthouse à Projets, À propos et Contact si Awad le souhaite.
-4. Lot 5 : nouvelle mesure Lighthouse des projets présentés, dont les 3 scores mobile d'eMatériel.
+4. ~~Lot 5 : nouvelle mesure Lighthouse des projets présentés, dont les 3 scores mobile d'eMatériel.~~ **Fait le 28/11/2026** (RepaTek : mesure du 22/11, 403 au robot le 28/11).
 5. Accueil : libérer de la place dans le budget JavaScript (3 413 octets de marge, 28/11/2026) avant tout ajout, par exemple les témoignages.
 
-**B. En attente de contenus ou de ressources d'Awad** : 3 CV en PDF (lots 2 et 7) ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif).
+**B. En attente de contenus ou de ressources d'Awad** : sources modifiables des 2 CV (français et anglais) pour les corrections listées dans le rapport du 28/11/2026 ; dates exactes du stage chez ACCORTEM ; photo d'au moins 640 px (lots 3, 7 et 11) ; témoignages des clients (facultatif). Les 2 CV en PDF sont en ligne depuis le 28/11/2026.
 
 **C. Compte ou intervention externe** : nom de domaine (débloque l'indexation par Google, le domaine d'envoi de Resend et la confirmation au visiteur, P8) ; mesure directe de `REMOTE_ADDR` dans PHP si Awad veut une preuve expérimentale (lots 8 et 14).
 
@@ -442,7 +443,7 @@ Les lots ont été réalisés et le site est en ligne depuis le 23/11/2026. Rest
 | Captures ordinateur et mobile des 5 sites, parcours en images | Claude Code | 4, 5, 11 | Faits (workflow Captures) |
 | Image d'aperçu Open Graph (RM4) | Claude Code, validée par Awad | 10, 11 | Faite (image fixe, choix d'Awad) |
 | Accord du client d'I Make My World sur sa fiche | Awad | 5 | Obtenu le 26/11/2026 |
-| Nouvelle mesure Lighthouse des 5 sites | Claude Code | 5 | **À faire** |
+| Nouvelle mesure Lighthouse des sites | Claude Code | 5 | Faite le 28/11/2026 pour I Make My World, Talo-Same et eMatériel ; RepaTek : mesure du 22/11/2026 (403 au robot le 28/11) |
 | NVDA et Firefox | Installation avec l'accord d'Awad | 12 | NVDA et Firefox installés ; contrôle du menu mobile et du formulaire à noter |
 | Nom de domaine | Awad (achat) | 10, 14 | **Non acheté** : indexation par Google bloquée sur l'adresse provisoire |
 
@@ -452,12 +453,12 @@ La mise en ligne a eu lieu le **23/11/2026**, avec l'accord d'Awad (RM6). Le tab
 
 | # | Condition | État |
 |---|---|---|
-| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 5, 6, 8, 11, 12 et 13 encore ouverts (§4) |
+| 1 | Lots 1 à 13 terminés et validés par Awad, contrôles notés | **Non** : lots 2, 6, 8, 11, 12 et 13 encore ouverts (§4) |
 | 2 | CI verte sur le dernier commit (lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E, axe, failles des dépendances) | Oui (commit `24233db`) |
 | 3 | Chaque page sous 153 600 octets de JavaScript, budget inchangé | Oui ; marge de l'accueil : 3 413 octets (CI du 28/11/2026, commit `cc851e1`) |
 | 4 | Aucune violation de CSP ni erreur de console (E2E) | Oui |
-| 5 | Aucun emplacement provisoire visible ; CV présents vérifiés, absents sans lien | Oui : aucun lien CV tant que les PDF manquent ; la photo est réelle mais provisoire (412 px) |
-| 6 | Textes identiques à `contenus.md` ; faits validés par Awad ; Lighthouse remesuré et daté ; accord d'I Make My World | En partie : accord obtenu ; nouvelle mesure Lighthouse des projets à faire |
+| 5 | Aucun emplacement provisoire visible ; CV présents vérifiés, absents sans lien | Oui : les 2 CV (français et anglais) sont en ligne et vérifiés depuis le 28/11/2026 ; la photo est réelle mais provisoire (412 px) |
+| 6 | Textes identiques à `contenus.md` ; faits validés par Awad ; Lighthouse remesuré et daté ; accord d'I Make My World | En partie : accord obtenu, Lighthouse remesuré le 28/11/2026, faits des missions confirmés par Awad le 28/11/2026 ; reste sa validation finale |
 | 7 | Aucune adresse e-mail personnelle ni secret dans le dépôt, l'historique, le site, les images ou les PDF ; nom complet | Oui pour les e-mails et les secrets. Nom complet : **sur le site**, seulement dans les mentions légales, où la loi l'exige (décision du 26/11/2026) ; **dans le dépôt**, il reste dans l'auteur des commits de l'historique Git, l'identifiant GitHub `AwadAhmedDev` et six autres documents (§10) |
 | 8 | Adresse de Hostinger revérifiée dans les mentions légales | Oui (28/11/2026) |
 | 9 | Contrôle NVDA + Firefox fait et noté (RM5) | En partie : menu mobile et formulaire non notés |

@@ -37,20 +37,20 @@ export const images: ImageDeclaree[] = [
     nom: "i-make-my-world-etape-experts",
     alt: "I Make My World, annuaire des experts filtré sur le domaine Intelligence Artificielle",
   },
-  { nom: "plateforme-editoriale-ordinateur", alt: "Page d'accueil du site Plateforme éditoriale sur ordinateur" },
-  { nom: "plateforme-editoriale-mobile", alt: "Page d'accueil du site Plateforme éditoriale sur téléphone" },
-  // Parcours de la Plateforme éditoriale (27/11/2026), capturé par le robot sur le site public.
+  { nom: "plateforme-editoriale-ordinateur", alt: "Page d'accueil du site Talo-Same sur ordinateur" },
+  { nom: "plateforme-editoriale-mobile", alt: "Page d'accueil du site Talo-Same sur téléphone" },
+  // Parcours de Talo-Same (27/11/2026), capturé par le robot sur le site public.
   {
     nom: "plateforme-editoriale-etape-pays",
-    alt: "Plateforme éditoriale, page du pays Éthiopie avec les filtres par rubrique, type et date",
+    alt: "Talo-Same, page du pays Éthiopie avec les filtres par rubrique, type et date",
   },
   {
     nom: "plateforme-editoriale-etape-recherche",
-    alt: "Plateforme éditoriale, recherche du mot déplacés avec 6 résultats et les filtres",
+    alt: "Talo-Same, recherche du mot déplacés avec 6 résultats et les filtres",
   },
   {
     nom: "plateforme-editoriale-etape-article",
-    alt: "Plateforme éditoriale, page d'un article avec son titre, son chapeau et sa rubrique",
+    alt: "Talo-Same, page d'un article avec son titre, son chapeau et sa rubrique",
   },
   { nom: "emateriel-ordinateur", alt: "Page d'accueil du site eMatériel sur ordinateur" },
   { nom: "emateriel-mobile", alt: "Page d'accueil du site eMatériel sur téléphone" },

@@ -271,7 +271,7 @@ Les marqueurs **[A1]**… dans le document renvoient à ces décisions.
 | A8 | CV | **Deux PDF : français et anglais**, fournis par Awad (allemand abandonné le 28/11/2026) |
 | A9 | Adresse racine `/` | **Remplacée** : le site est 100 % en français, `/` est directement l'accueil (pas de `/fr/`) |
 | A10 | Traductions | **Remplacée** : pas de traduction du site ; seul le CV existe en anglais |
-| A11 | Mentions légales | **Pas de SIRET pour l'instant** : mentions légales de particulier (nom « Awad Ahmed » et hébergeur Hostinger), à mettre à jour quand Awad aura un SIRET. Aucune adresse postale publiée |
+| A11 | Mentions légales | **Pas de SIRET pour l'instant** : mentions légales de particulier (nom « Awad Ahmed » et hébergeur Hostinger), à mettre à jour quand Awad aura un SIRET. Aucune adresse postale publiée. *28/11/2026 : nom légal « Awad Ahmed » confirmé ; création d'une micro-entreprise en cours, pas encore de SIRET : rien à changer avant l'immatriculation* |
 
 ### Dates de début des projets (premier commit, vérifié le 22/11/2026)
 
