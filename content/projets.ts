@@ -265,7 +265,7 @@ export const projets: Projet[] = [
     description:
       "Talo-Same, média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.",
     leProjet:
-      "Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il est en ligne et son éditeur l'utilise pour rédiger et publier. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.",
+      "Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il a été livré à son éditeur, qui le teste et prend en main son espace d'administration avant le lancement éditorial : il y rédigera ses articles et ajoutera ses images et ses vidéos. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.",
     monRole: {
       texte: "seul développeur, de la conception à la mise en ligne, pour l'éditeur ",
       gras: "Harbi Egueh Aouled",

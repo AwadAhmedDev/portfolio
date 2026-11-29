@@ -178,7 +178,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 **Description** : Plateforme qui réunit créateurs, experts et investisseurs, avec back-office de modération. React, Express, MySQL, 45 tests.
 
 - **Le projet** : I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.
-- **Badge** : Projet client · **stage chez ACCORTEM** *(confirmé par Awad le 28/11/2026 ; période du stage, février 2025 – mai 2026, confirmée le 29/11/2026 et affichée seulement dans la frise de la page À propos (§4.4) ; « Début » de la fiche reste le premier commit du projet, mars 2026)*
+- **Badge** : Projet client · **stage chez ACCORTEM** *(confirmé par Awad le 28/11/2026 ; période du stage, février 2026 – mai 2026, confirmée le 29/11/2026 et affichée seulement dans la frise de la page À propos (§4.4) ; « Début » de la fiche reste le premier commit du projet, mars 2026)*
 - **Mon rôle** : seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.
 - **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur les données de test du site)* :
   1. **1. Le catalogue des projets, filtré** — Recherche et filtre par thématique : le nombre de projets trouvés se met à jour aussitôt.
@@ -214,7 +214,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 **Titre de la page** : Talo-Same — média sur la Corne de l'Afrique · Awad Dev
 **Description** : Talo-Same, média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.
 
-- **Le projet** : Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il est en ligne et son éditeur l'utilise pour rédiger et publier. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.
+- **Le projet** : Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il a été livré à son éditeur, qui le teste et prend en main son espace d'administration avant le lancement éditorial : il y rédigera ses articles et ajoutera ses images et ses vidéos. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.
 - **Mon rôle** : seul développeur, de la conception à la mise en ligne, pour l'éditeur **Harbi Egueh Aouled**. *(28/11/2026 : nom du média et rôle confirmés par Awad, accord de l'éditeur pour être cité)*
 - **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur le site public ; seule action : une recherche)* :
   1. **1. Les articles d'un pays** — Chaque pays et chaque rubrique a sa page, avec des filtres par rubrique, type de contenu et date.
@@ -389,16 +389,18 @@ Bandeau final : **Un poste à pourvoir ou un projet à lancer ? Parlons-en.** ·
 
 ### 4.4 Parcours
 Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titre obtenu confirmé par Awad ; 29/11/2026 : période du stage confirmée par Awad, mois et années seulement)* :
-- **Formations complémentaires et stage** (par date de début) :
+- **Formations complémentaires** (par date de début) :
   - 2024 — Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique
-  - février 2025 – mai 2026 — Stage chez ACCORTEM — seul développeur d'I Make My World
   - 2025 — Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co
 - **Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026** · septembre 2025 – avril 2026
+- **Stage** :
+  - février 2026 – mai 2026 — Stage chez ACCORTEM — seul développeur d'I Make My World
 - **Projets** :
   - Décembre 2025 — Solidays (formation, en équipe de 3) et eMatériel (formation)
   - Mars 2026 — I Make My World (client, stage chez ACCORTEM)
   - Juin 2026 — RepaTek (client) et Talo-Same (client)
   - Octobre 2026 — Template Next.js (personnel)
+- **Ordre d'affichage** *(29/11/2026, demande d'Awad)* : toutes les étapes ci-dessus sont mêlées et triées par leur date de début, donnée à part au format `AAAA-MM` (`dateDebut` dans `content/pages.ts`, jamais affichée ; une année seule est notée en janvier) : 2024 · 2025 · titre professionnel (septembre 2025) · Décembre 2025 · stage (février 2026) · Mars 2026 · Juin 2026 · Octobre 2026. La formation et le stage se chevauchent ; chaque étape garde sa propre période.
 
 
 ### 4.5 CV
