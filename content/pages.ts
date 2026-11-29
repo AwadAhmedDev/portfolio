@@ -192,11 +192,11 @@ export const aPropos = {
   surtitre: "À propos",
   titre: "Je transforme un besoin en application web qui fonctionne.",
   presentation: [
-    "Je suis Awad, Développeur Full Stack JavaScript / TypeScript · React, Next.js, Node.js. Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
+    "Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
     "Mon objectif : allier rigueur technique et vision business. Avant d'écrire du code, je cherche à comprendre ce que le produit doit apporter, puis je livre une solution solide qui répond précisément au besoin.",
-    "Formé chez Simplon.co, j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.",
+    "Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.",
   ],
-  garantiesTitre: "Ce que je garantis",
+  garantiesTitre: "Mes engagements",
   garantiesSousTitre: "À mes clients comme à mes employeurs.",
   garanties: [
     {
@@ -209,7 +209,7 @@ export const aPropos = {
       titre: "Vos objectifs avant la technique",
       texte:
         "Je traduis vos objectifs en fonctionnalités concrètes et je choisis la solution la plus simple qui marche : moins de coûts, une mise en ligne plus rapide, des utilisateurs satisfaits.",
-      preuve: "{seo} de mes sites ont 100/100 en référencement sur l'outil de Google",
+      preuve: "Chaque fiche projet part du besoin du client : contexte, défis et solutions",
     },
     {
       titre: "Fiabilité et transparence",
@@ -261,14 +261,23 @@ export const aPropos = {
     { titre: "Mise en ligne", liste: ["Git et GitHub", "GitHub Actions", "Docker", "Caddy", "Hostinger"] },
     { titre: "Outils d'IA", liste: ["Claude Code", "Claude Design", "ChatGPT"] },
   ],
-  competencesNote: "Je n'affiche que des technologies utilisées dans des projets que vous pouvez consulter.",
+  competencesNote:
+    "Hors outils d'IA, je n'affiche que des technologies utilisées dans des projets que vous pouvez consulter.",
   ia: "J'utilise ces outils d'IA pour concevoir, relire le code et écrire des tests. Je relis, je teste et je reste responsable de tout ce que je livre.",
   parcoursTitre: "Parcours",
   rappel: "Un poste à pourvoir ou un projet à lancer ? Parlons-en.",
   formation: {
-    titre: "Formation « Développeur web et web mobile » — Simplon.co",
+    titre: "Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026",
     dates: "septembre 2025 – avril 2026",
   },
+  // Formations complémentaires du CV (28/11/2026), dans l'ordre chronologique, avant le titre professionnel.
+  formationsComplementaires: [
+    {
+      date: "2024",
+      titre: "Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique",
+    },
+    { date: "2025", titre: "Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co" },
+  ],
   // Parcours daté, relié aux fiches (design.md §2).
   parcours: [
     {
@@ -278,7 +287,7 @@ export const aPropos = {
         { slug: "emateriel", note: "formation" },
       ],
     },
-    { date: "Mars 2026", projets: [{ slug: "i-make-my-world", note: "client" }] },
+    { date: "Mars 2026", projets: [{ slug: "i-make-my-world", note: "client, stage chez ACCORTEM" }] },
     {
       date: "Juin 2026",
       projets: [

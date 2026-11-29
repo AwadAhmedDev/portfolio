@@ -23,7 +23,7 @@ export type Projet = {
   slug: string;
   nom: string;
   badge: Badge;
-  equipe?: string; // complément du badge (Solidays)
+  equipe?: string; // complément du badge : équipe (Solidays) ou cadre de la mission (I Make My World)
   phrase: string; // phrase de la carte et introduction de la fiche
   techCarte: string[]; // 5 au plus
   debut: string; // mois de début (A5)
@@ -67,7 +67,8 @@ export const projets: Projet[] = [
     leProjet:
       "RepaTek est le site d'un service de dépannage informatique à domicile aux Ulis, en Essonne : diagnostic, suppression de virus, passage au SSD, récupération de données. Le client choisit une prestation et un créneau, indique son adresse, et le technicien valide le rendez-vous depuis un back-office.",
     monRole: {
-      texte: "seul développeur, de la conception à la mise en ligne, pour le client ",
+      texte:
+        "seul développeur, de la conception à la mise en ligne (domaine, hébergement, e-mails et référencement local), pour le client ",
       gras: "Aden Dahier Okieh",
       suite: ".",
     },
@@ -140,7 +141,12 @@ export const projets: Projet[] = [
       description:
         "Vidéo sans son : choix d'une prestation, d'un jour et d'un créneau, puis formulaire de coordonnées. La démonstration s'arrête avant l'envoi.",
     },
-    qualite: ["17 tests automatisés, lancés avant chaque déploiement", "Déploiement automatique sur Hostinger"],
+    qualite: [
+      "17 tests automatisés, lancés avant chaque déploiement",
+      "Déploiement automatique sur Hostinger, sur le domaine repatek.fr",
+      "E-mails envoyés depuis le domaine repatek.fr avec Resend",
+      "Référencement local : données structurées (JSON-LD), une page par prestation, plan du site",
+    ],
     tests: { unitaires: 17 },
     lighthouse: {
       mesure: "le 22 novembre 2026",
@@ -152,6 +158,7 @@ export const projets: Projet[] = [
     slug: "i-make-my-world",
     nom: "I Make My World",
     badge: "Projet client",
+    equipe: "stage chez ACCORTEM",
     phrase:
       "Plateforme qui réunit des projets à impact, des experts et des investisseurs, avec un espace de modération.",
     techCarte: ["React", "TypeScript", "Express", "MySQL", "Tailwind CSS"],
@@ -162,8 +169,10 @@ export const projets: Projet[] = [
     description:
       "Plateforme qui réunit créateurs, experts et investisseurs, avec back-office de modération. React, Express, MySQL, 45 tests.",
     leProjet:
-      "I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur.",
-    monRole: { texte: "seul développeur, de la conception à la mise en ligne." },
+      "I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.",
+    monRole: {
+      texte: "seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.",
+    },
     fonctionnalites: [
       "Catalogue des projets filtrable par thématique, annuaire des experts filtrable par domaine, demande d'accompagnement.",
       "Espace membre : profil, changement de mot de passe, suppression du compte.",
@@ -189,7 +198,10 @@ export const projets: Projet[] = [
         titre: "Serveur",
         liste: ["Node.js", "Express 5", "MySQL", "JWT", "bcrypt", "Helmet", "Cloudflare R2", "Resend"],
       },
-      { titre: "Tests et mise en ligne", liste: ["Vitest", "Supertest", "GitHub Actions", "Hostinger"] },
+      {
+        titre: "Tests et mise en ligne",
+        liste: ["Vitest", "Supertest", "Docker (environnement de développement)", "GitHub Actions", "Hostinger"],
+      },
     ],
     choix: [
       { decision: "Une API Express séparée de l'interface", raison: ", avec authentification par jeton (JWT)." },
@@ -230,7 +242,7 @@ export const projets: Projet[] = [
       fichier: "/videos/i-make-my-world-parcours.mp4",
       poster: "/images/i-make-my-world-etape-catalogue-960.webp",
       description:
-        "Vidéo sans son : filtre des projets par catégorie, ouverture d'une fiche, puis annuaire des experts filtré par domaine. Données de démonstration du site.",
+        "Vidéo sans son : filtre des projets par catégorie, ouverture d'une fiche, puis annuaire des experts filtré par domaine. Données de test, pendant la validation du client.",
     },
     qualite: ["45 tests d'intégration (Vitest et Supertest)", "TypeScript strict", "Intégration continue"],
     tests: { integration: 45 },
@@ -242,19 +254,23 @@ export const projets: Projet[] = [
   },
   {
     slug: "plateforme-editoriale",
-    nom: "Plateforme éditoriale",
+    nom: "Talo-Same",
     badge: "Projet client",
     phrase: "Média francophone sur l'actualité et l'analyse de la Corne de l'Afrique, avec son espace de rédaction.",
     techCarte: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Cloudflare R2"],
     debut: "juin 2026",
     site: "https://snowy-floralwhite-giraffe-20.hostingersite.com",
     code: "https://github.com/AwadAhmedDev/plateforme-editoriale",
-    titrePage: "Plateforme éditoriale — média sur la Corne de l'Afrique · Awad Dev",
+    titrePage: "Talo-Same — média sur la Corne de l'Afrique · Awad Dev",
     description:
-      "Média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.",
+      "Talo-Same, média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.",
     leProjet:
-      "Un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Une seule personne administre le site, rédige et publie.",
-    monRole: { texte: "conception et développement du site, pour l'éditeur ", gras: "Harbi Egueh Aouled", suite: "." },
+      "Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il est en ligne et son éditeur l'utilise pour rédiger et publier. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.",
+    monRole: {
+      texte: "seul développeur, de la conception à la mise en ligne, pour l'éditeur ",
+      gras: "Harbi Egueh Aouled",
+      suite: ".",
+    },
     fonctionnalites: [
       "Accueil éditorial : article à la une, actualités, analyses et enquêtes, fil « En continu ».",
       "Pages par rubrique et par pays, liste des articles avec filtres.",
@@ -406,7 +422,7 @@ export const projets: Projet[] = [
     code: "https://github.com/AwadAhmedDev/eMateriel",
     titrePage: "eMatériel — boutique en ligne · Awad Dev",
     description:
-      "Boutique en ligne avec panier, stock et paiement Stripe en mode test. React, Express, MySQL, 63 tests.",
+      "Boutique en ligne avec panier, stock et paiement Stripe en mode test. React, Express, MySQL, 63 tests d'intégration.",
     leProjet:
       "Une boutique en ligne de smartphones, tablettes, ordinateurs et accessoires. Projet de formation Simplon.co, que j'ai ensuite terminé et mis en ligne.",
     monRole: { texte: "projet de formation réalisé seul, puis terminé et mis en ligne." },
@@ -418,7 +434,7 @@ export const projets: Projet[] = [
       "Back-office.",
     ],
     technologies: [
-      "React 19",
+      "React 19 (Server Components)",
       "TypeScript",
       "Vite",
       "Express 5",
@@ -439,7 +455,10 @@ export const projets: Projet[] = [
         decision: "Stripe appelé directement par son API",
         raison: ", sans bibliothèque en plus, et seule une clé de test est acceptée.",
       },
-      { decision: "API testée avec Supertest", raison: " : 63 tests vérifient le serveur à chaque modification." },
+      {
+        decision: "API testée avec Supertest sur une vraie base MySQL",
+        raison: " : 63 tests d'intégration vérifient le serveur à chaque modification.",
+      },
     ],
     defis: [
       "Deux clients peuvent commander le dernier article en stock au même moment.",
@@ -447,7 +466,7 @@ export const projets: Projet[] = [
       "Chaque modification ne doit pas casser le serveur de la boutique.",
     ],
     architecture: [
-      { titre: "Interface", detail: "React 19, TypeScript, Vite" },
+      { titre: "Interface", detail: "React 19 (Server Components), TypeScript, Vite" },
       { titre: "API", detail: "Express 5, validation avec Zod" },
       { titre: "Base de données", detail: "MySQL" },
       { titre: "Services", detail: "Stripe en mode test" },
@@ -477,8 +496,8 @@ export const projets: Projet[] = [
       description:
         "Vidéo sans son : catalogue, fiche d'un produit, ajout au panier, puis le panier. La démonstration s'arrête avant la commande.",
     },
-    qualite: ["63 tests automatisés", "Intégration continue"],
-    tests: { unitaires: 63 },
+    qualite: ["63 tests d'intégration sur une vraie base MySQL", "Intégration continue"],
+    tests: { integration: 63 },
     lighthouse: {
       mesure: "le 28 novembre 2026",
       ordinateur: { performance: 100, accessibilite: 100, bonnesPratiques: 100, seo: 100 },

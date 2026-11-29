@@ -66,6 +66,32 @@ describe("projets (sitemap.md, décisions A2, C9, C10)", () => {
   });
 });
 
+// Faits confirmés par Awad le 28/11/2026 et vérifiés dans les dépôts quand c'était possible.
+describe("faits des missions (28/11/2026)", () => {
+  const projet = (slug: string) => projets.find((x) => x.slug === slug)!;
+  it("I Make My World : stage chez ACCORTEM, développeur seul, jamais présenté comme une démonstration", () => {
+    const p = projet("i-make-my-world");
+    expect(p.badge).toBe("Projet client");
+    expect(p.equipe).toBe("stage chez ACCORTEM");
+    expect(p.monRole.texte).toContain("seul développeur");
+    expect(JSON.stringify(p)).not.toMatch(/démonstration/i);
+    expect(p.leProjet).toContain("transféré sur l'hébergement du client");
+  });
+  it("Talo-Same est nommé et son nom de domaine n'est pas annoncé comme acheté", () => {
+    const p = projet("plateforme-editoriale");
+    expect(p.nom).toBe("Talo-Same");
+    expect(p.monRole.texte).toContain("seul développeur");
+    expect(p.leProjet).toContain("adresse provisoire");
+  });
+  it("eMatériel : 63 tests d'intégration, comptés comme tels", () => {
+    expect(projet("emateriel").tests).toEqual({ integration: 63 });
+  });
+  it("À propos : titre professionnel obtenu et frise dans l'ordre chronologique", () => {
+    expect(pages.aPropos.formation.titre).toContain("obtenu en 2026");
+    expect(pages.aPropos.formationsComplementaires.map((f) => f.date)).toEqual(["2024", "2025"]);
+  });
+});
+
 describe("règles de contenu (requirements.md)", () => {
   const texte = JSON.stringify(projets).toLowerCase();
   it("aucun « junior » ni « senior »", () => {

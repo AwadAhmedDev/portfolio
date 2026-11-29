@@ -24,7 +24,7 @@
 - © 2026 Awad Dev
 
 ### Badges des projets
-- **Projet client** — RepaTek, I Make My World, Plateforme éditoriale
+- **Projet client** — RepaTek, I Make My World, Talo-Same
 - **Projet personnel** — Template Next.js
 - **Projet de formation** — eMatériel ; Solidays (avec « en équipe de 3 »)
 
@@ -55,7 +55,7 @@ Juste sous le premier écran, deux cartes pour que chaque visiteur trouve son ch
 ### 1.2 Projets mis en avant
 - Titre : **Projets clients**
 - Sous-titre : **Des sites réels, conçus et développés pour des clients, en ligne aujourd'hui.**
-- 3 cartes : RepaTek, I Make My World, Plateforme éditoriale (textes des cartes : section 2)
+- 3 cartes : RepaTek, I Make My World, Talo-Same (textes des cartes : section 2)
 - Lien : **Voir tous les projets**
 
 ### 1.2 bis Ce que vous obtenez (ajouté le 25/11/2026, demande d'Awad)
@@ -125,8 +125,8 @@ Petite note sous les chiffres : *Tests : dernière CI de chaque projet, le 22 no
 | Projet | Badge | Phrase de la carte | Technologies (5 max) | Début | Liens |
 |---|---|---|---|---|---|
 | **RepaTek** | Projet client | Réservation en ligne pour un service de dépannage informatique à domicile, aux Ulis (Essonne). | React · TypeScript · Supabase · Tailwind CSS · Resend | juin 2026 | Voir le détail · Voir le site · Voir le code |
-| **I Make My World** | Projet client | Plateforme qui réunit des projets à impact, des experts et des investisseurs, avec un espace de modération. | React · TypeScript · Express · MySQL · Tailwind CSS | mars 2026 | Voir le détail · Voir le site |
-| **Plateforme éditoriale** | Projet client | Média francophone sur l'actualité et l'analyse de la Corne de l'Afrique, avec son espace de rédaction. | Next.js · TypeScript · Prisma · PostgreSQL · Cloudflare R2 | juin 2026 | Voir le détail · Voir le site · Voir le code |
+| **I Make My World** | Projet client · stage chez ACCORTEM | Plateforme qui réunit des projets à impact, des experts et des investisseurs, avec un espace de modération. | React · TypeScript · Express · MySQL · Tailwind CSS | mars 2026 | Voir le détail · Voir le site |
+| **Talo-Same** | Projet client | Média francophone sur l'actualité et l'analyse de la Corne de l'Afrique, avec son espace de rédaction. | Next.js · TypeScript · Prisma · PostgreSQL · Cloudflare R2 | juin 2026 | Voir le détail · Voir le site · Voir le code |
 | **Template Next.js** | Projet personnel | Base de projet SaaS prête à l'emploi : comptes, paiement, e-mails, tests et déploiement. | Next.js · Better Auth · Stripe · Prisma · Playwright | octobre 2026 | Voir le détail · Voir le code |
 | **eMatériel** | Projet de formation | Boutique en ligne de smartphones, tablettes et ordinateurs, avec paiement Stripe en mode test. | React · Express · MySQL · Stripe · Vitest | décembre 2025 | Voir le détail · Voir le site · Voir le code |
 | **Solidays** | Projet de formation · en équipe de 3 | Reproduction du site du festival Solidays, avec un espace de gestion des artistes. | React · TypeScript · Vite · Express · MySQL | décembre 2025 | Voir le détail · Voir le site · Voir le code |
@@ -147,7 +147,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 **Description** : Site de réservation pour un technicien informatique à domicile : créneaux calculés, back-office, e-mails. React, TypeScript, Supabase.
 
 - **Le projet** : RepaTek est le site d'un service de dépannage informatique à domicile aux Ulis, en Essonne : diagnostic, suppression de virus, passage au SSD, récupération de données. Le client choisit une prestation et un créneau, indique son adresse, et le technicien valide le rendez-vous depuis un back-office.
-- **Mon rôle** : seul développeur, de la conception à la mise en ligne, pour le client **Aden Dahier Okieh**.
+- **Mon rôle** : seul développeur, de la conception à la mise en ligne (domaine, hébergement, e-mails et référencement local), pour le client **Aden Dahier Okieh**. *(28/11/2026 : vérifié dans le dépôt : `deploy.yml`, JSON-LD de `index.html`, e-mails Resend depuis `noreply@repatek.fr`)*
 - **Le parcours en images** *(26/11/2026, captures et vidéo prises par le robot, sans jamais envoyer de demande)* :
   1. **1. Le client choisit sa prestation** — Chaque service affiche son prix et sa durée, qui servent ensuite à calculer les créneaux.
   2. **2. Il choisit un jour et un créneau** — Seuls les créneaux vraiment libres sont proposés : horaires, jours fermés, durée de la prestation et temps de trajet sont pris en compte.
@@ -169,7 +169,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
   - **Une réservation passe uniquement par une fonction SQL qui revalide tout** (horaires, délai, marge de trajet, champs) : le navigateur ne peut pas créer un rendez-vous qui ne respecte pas les règles.
   - **La base refuse elle-même deux rendez-vous qui se chevauchent** (contrainte d'exclusion PostgreSQL) : c'est la dernière barrière, quel que soit le code.
   - **Aucune donnée client n'est lisible publiquement** (Row Level Security) : le calendrier public ne reçoit que des heures occupées.
-- **Qualité** : 17 tests automatisés, lancés avant chaque déploiement · déploiement automatique sur Hostinger · Lighthouse ordinateur 97 / 100 / 100 / 100, mobile 87 / 100 / 100 / 100 *(mesuré le 22 novembre 2026)*.
+- **Qualité** : 17 tests automatisés, lancés avant chaque déploiement · déploiement automatique sur Hostinger, sur le domaine repatek.fr · e-mails envoyés depuis le domaine repatek.fr avec Resend · référencement local : données structurées (JSON-LD), une page par prestation, plan du site · Lighthouse ordinateur 97 / 100 / 100 / 100, mobile 87 / 100 / 100 / 100 *(mesuré le 22 novembre 2026)*.
 - Liens : **Voir le site** (repatek.fr) · **Voir le code**
 
 ### 3.2 I Make My World — `/projets/i-make-my-world/`
@@ -177,13 +177,14 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 **Titre de la page** : I Make My World — plateforme de projets à impact · Awad Dev
 **Description** : Plateforme qui réunit créateurs, experts et investisseurs, avec back-office de modération. React, Express, MySQL, 45 tests.
 
-- **Le projet** : I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur.
-- **Mon rôle** : seul développeur, de la conception à la mise en ligne.
-- **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur les données de démonstration du site)* :
+- **Le projet** : I Make My World réunit sur une même plateforme des créateurs, qui publient des projets à impact, des experts, qui proposent leur accompagnement, et des investisseurs, qui découvrent des projets à soutenir. Tout contenu publié est d'abord validé par un administrateur. Le site est en ligne sur mon hébergement et le client le vérifie ; une fois validé, il sera transféré sur l'hébergement du client.
+- **Badge** : Projet client · **stage chez ACCORTEM** *(28/11/2026, confirmé par Awad ; dates du stage non publiées tant qu'elles ne sont pas vérifiées : « Début » reste le premier commit, mars 2026)*
+- **Mon rôle** : seul développeur, pendant mon stage chez ACCORTEM : conception, développement, tests et mise en ligne.
+- **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur les données de test du site)* :
   1. **1. Le catalogue des projets, filtré** — Recherche et filtre par thématique : le nombre de projets trouvés se met à jour aussitôt.
   2. **2. La fiche d'un projet** — Description, marché, problème, solution et porteur du projet. Tout contenu publié a d'abord été validé par un administrateur.
   3. **3. L'annuaire des experts, filtré par domaine** — Chaque expert présente son domaine et son expérience, et un porteur de projet peut lui demander un accompagnement.
-  - Vidéo (environ 18 s, sans son, `/videos/i-make-my-world-parcours.mp4`) : **Vidéo sans son : filtre des projets par catégorie, ouverture d'une fiche, puis annuaire des experts filtré par domaine. Données de démonstration du site.**
+  - Vidéo (environ 18 s, sans son, `/videos/i-make-my-world-parcours.mp4`) : **Vidéo sans son : filtre des projets par catégorie, ouverture d'une fiche, puis annuaire des experts filtré par domaine. Données de test, pendant la validation du client.**
 - **Fonctionnalités** :
   - Catalogue des projets filtrable par thématique, annuaire des experts filtrable par domaine, demande d'accompagnement.
   - Espace membre : profil, changement de mot de passe, suppression du compte.
@@ -194,7 +195,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 - **Technologies** (en 3 groupes, décision C8) :
   - **Interface** : React 19, TypeScript, Vite, React Router, Tailwind CSS 4, shadcn/ui, React Hook Form, Zod
   - **Serveur** : Node.js, Express 5, MySQL, JWT, bcrypt, Helmet, Cloudflare R2, Resend
-  - **Tests et mise en ligne** : Vitest, Supertest, GitHub Actions, Hostinger
+  - **Tests et mise en ligne** : Vitest, Supertest, Docker (environnement de développement), GitHub Actions, Hostinger
 - **Schéma d'architecture** : Interface (React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui) → API (Node.js, Express 5, authentification JWT) → Données (MySQL, images privées sur Cloudflare R2) → Services (Resend pour les e-mails)
 - **Défis** :
   1. Chaque profil (créateur, expert, administrateur) doit n'accéder qu'à ce qui le concerne.
@@ -208,13 +209,13 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 - Liens : **Voir le site**
 - Mention à la place du code : **Le code de ce projet client est privé. Je peux le présenter en entretien.**
 
-### 3.3 Plateforme éditoriale — `/projets/plateforme-editoriale/`
+### 3.3 Talo-Same — `/projets/plateforme-editoriale/`
 
-**Titre de la page** : Plateforme éditoriale — média sur la Corne de l'Afrique · Awad Dev
-**Description** : Média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.
+**Titre de la page** : Talo-Same — média sur la Corne de l'Afrique · Awad Dev
+**Description** : Talo-Same, média francophone et son espace de rédaction. Next.js 16, Prisma, PostgreSQL, Cloudflare R2. 16 tests, Lighthouse 100.
 
-- **Le projet** : un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Une seule personne administre le site, rédige et publie.
-- **Mon rôle** : conception et développement du site, pour l'éditeur **Harbi Egueh Aouled**.
+- **Le projet** : Talo-Same est un média francophone consacré à la Corne de l'Afrique (asile, migrations, droits humains, analyses par pays), avec son espace de rédaction. Il est en ligne et son éditeur l'utilise pour rédiger et publier. Le site est servi pour l'instant à une adresse provisoire, en attendant que l'éditeur achète son nom de domaine.
+- **Mon rôle** : seul développeur, de la conception à la mise en ligne, pour l'éditeur **Harbi Egueh Aouled**. *(28/11/2026 : nom du média et rôle confirmés par Awad, accord de l'éditeur pour être cité)*
 - **Le parcours en images** *(27/11/2026, captures et vidéo prises par le robot sur le site public ; seule action : une recherche)* :
   1. **1. Les articles d'un pays** — Chaque pays et chaque rubrique a sa page, avec des filtres par rubrique, type de contenu et date.
   2. **2. La recherche plein texte** — Un mot-clé suffit, et les résultats peuvent être affinés par pays, rubrique, type et période.
@@ -276,7 +277,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 ### 3.5 eMatériel — `/projets/emateriel/`
 
 **Titre de la page** : eMatériel — boutique en ligne · Awad Dev
-**Description** : Boutique en ligne avec panier, stock et paiement Stripe en mode test. React, Express, MySQL, 63 tests.
+**Description** : Boutique en ligne avec panier, stock et paiement Stripe en mode test. React, Express, MySQL, 63 tests d'intégration.
 
 - **Le projet** : une boutique en ligne de smartphones, tablettes, ordinateurs et accessoires. Projet de formation Simplon.co, que j'ai ensuite terminé et mis en ligne.
 - **Mon rôle** : projet de formation réalisé seul, puis terminé et mis en ligne.
@@ -291,8 +292,8 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
   - Stock mis à jour de façon sûre au moment de la commande.
   - Suivi de commande.
   - Back-office.
-- **Technologies** : React 19, TypeScript, Vite, Express 5, MySQL, Zod, Stripe, Vitest, Supertest, GitHub Actions, Hostinger.
-- **Schéma d'architecture** : Interface (React 19, TypeScript, Vite) → API (Express 5, validation avec Zod) → Base de données (MySQL) → Services (Stripe en mode test)
+- **Technologies** : React 19 (Server Components), TypeScript, Vite, Express 5, MySQL, Zod, Stripe, Vitest, Supertest, GitHub Actions, Hostinger.
+- **Schéma d'architecture** : Interface (React 19 (Server Components), TypeScript, Vite) → API (Express 5, validation avec Zod) → Base de données (MySQL) → Services (Stripe en mode test)
 - **Défis** :
   1. Deux clients peuvent commander le dernier article en stock au même moment.
   2. Intégrer le paiement sans aucun risque de débiter une vraie carte.
@@ -300,8 +301,8 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 - **Choix techniques** :
   - **Le stock est modifié dans une transaction** : deux commandes en même temps ne peuvent pas vendre le même dernier article.
   - **Stripe appelé directement par son API**, sans bibliothèque en plus, et **seule une clé de test est acceptée**.
-  - **API testée avec Supertest** : 63 tests vérifient le serveur à chaque modification.
-- **Qualité** : 63 tests automatisés · intégration continue · Lighthouse ordinateur 100 / 100 / 100 / 100, mobile 100 / 100 / 100 / 100 *(mesuré le 28 novembre 2026)*.
+  - **API testée avec Supertest sur une vraie base MySQL** : 63 tests d'intégration vérifient le serveur à chaque modification. *(28/11/2026 : `@vitejs/plugin-rsc` et `supertest` contre la base de test, vérifiés dans le dépôt)*
+- **Qualité** : 63 tests d'intégration sur une vraie base MySQL · intégration continue · Lighthouse ordinateur 100 / 100 / 100 / 100, mobile 100 / 100 / 100 / 100 *(mesuré le 28 novembre 2026)*.
 - Liens : **Voir le site** · **Voir le code**
 
 ### 3.6 Solidays — `/projets/solidays/`
@@ -350,15 +351,15 @@ Refonte du 26/11/2026 : texte proposé par Awad, adapté (chaque promesse a une 
 - Surtitre : **À propos** (en couleur, en capitales, au-dessus du grand titre)
 - Grand titre : **Je transforme un besoin en application web qui fonctionne.**
 - Texte (3 paragraphes) :
-  1. **Je suis Awad, Développeur Full Stack JavaScript / TypeScript · React, Next.js, Node.js. Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.**
+  1. **Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.**
   2. **Mon objectif : allier rigueur technique et vision business. Avant d'écrire du code, je cherche à comprendre ce que le produit doit apporter, puis je livre une solution solide qui répond précisément au besoin.**
-  3. **Formé chez Simplon.co, j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.**
+  3. **Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.**
 - Boutons : **Voir mes projets** (principal) · **Me contacter**
 
-### 4.2 Ce que je garantis
+### 4.2 Mes engagements *(titre « Ce que je garantis » jusqu'au 28/11/2026)*
 Sous-titre : **À mes clients comme à mes employeurs.**
 - **Une maîtrise de bout en bout** : Je prends en charge une fonctionnalité entière : base de données, API, serveur, puis une interface fluide et agréable sur tous les écrans. — Preuve : {clients} projets clients en ligne, que vous pouvez visiter
-- **Vos objectifs avant la technique** : Je traduis vos objectifs en fonctionnalités concrètes et je choisis la solution la plus simple qui marche : moins de coûts, une mise en ligne plus rapide, des utilisateurs satisfaits. — Preuve : {seo} de mes sites ont 100/100 en référencement sur l'outil de Google
+- **Vos objectifs avant la technique** : Je traduis vos objectifs en fonctionnalités concrètes et je choisis la solution la plus simple qui marche : moins de coûts, une mise en ligne plus rapide, des utilisateurs satisfaits. — Preuve : Chaque fiche projet part du besoin du client : contexte, défis et solutions
 - **Fiabilité et transparence** : Code propre et versionné avec Git, tests automatisés, intégration continue. Je vous tiens informé à chaque étape et je m'engage sur un délai dès le devis. — Preuve : {tests} tests automatiques sur mes {projets} projets
 
 ### 4.3 Comment je peux vous aider
@@ -381,23 +382,27 @@ Sous-titre : **À mes clients comme à mes employeurs.**
 - **Mise en ligne** : Git et GitHub, GitHub Actions, Docker, Caddy, Hostinger
 - **Outils d'IA** : Claude Code, Claude Design, ChatGPT
 
-Phrase sous le titre : **Je n'affiche que des technologies utilisées dans des projets que vous pouvez consulter.**
+Phrase sous le titre : **Hors outils d'IA, je n'affiche que des technologies utilisées dans des projets que vous pouvez consulter.**
 Phrase sous les compétences : **J'utilise ces outils d'IA pour concevoir, relire le code et écrire des tests. Je relis, je teste et je reste responsable de tout ce que je livre.**
 
 Bandeau final : **Un poste à pourvoir ou un projet à lancer ? Parlons-en.** · bouton **Me contacter**
 
 ### 4.4 Parcours
-- **Formation « Développeur web et web mobile » — Simplon.co** · septembre 2025 – avril 2026
+Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titre obtenu confirmé par Awad)* :
+- **Formations complémentaires** :
+  - 2024 — Marketing digital : SEO, analytics, stratégie de contenu — Certification Google Atelier Numérique
+  - 2025 — Gérer un projet avec les méthodes agiles (Scrum, Kanban) — Simplon.co
+- **Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026** · septembre 2025 – avril 2026
 - **Projets** :
   - Décembre 2025 — Solidays (formation, en équipe de 3) et eMatériel (formation)
-  - Mars 2026 — I Make My World (client)
-  - Juin 2026 — RepaTek (client) et Plateforme éditoriale (client)
+  - Mars 2026 — I Make My World (client, stage chez ACCORTEM)
+  - Juin 2026 — RepaTek (client) et Talo-Same (client)
   - Octobre 2026 — Template Next.js (personnel)
 
 
 ### 4.5 CV
 - Texte : **CV disponible en français et en anglais.** (décision d'Awad du 28/11/2026 : pas de CV en allemand)
-- Liens : **CV en français (PDF, 85 Ko)** · **CV en anglais (PDF, 84 Ko)**.
+- Liens : **CV en français (PDF, 85 Ko)** · **CV en anglais (PDF, 84 Ko)**. Tous les liens de CV du site (en-tête, pied de page, accueil, À propos, Contact) téléchargent le PDF *(28/11/2026)*.
 - Boutons : **Voir mes projets** (principal, décision C15) · **Me contacter**
 
 ---
