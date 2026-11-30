@@ -8,7 +8,7 @@ export type ImageDeclaree = { nom: string; alt: string };
 
 // Captures des 5 sites en ligne, prises le 23/11/2026 par le workflow Captures (relues : aucune donnée personnelle).
 export const images: ImageDeclaree[] = [
-  // Photo fournie par Awad le 26/11/2026 (provisoire, en attendant une photo plus grande).
+  // Photo de profil LinkedIn d'Awad (800 × 800 px), choisie par Awad le 30/11/2026 ; remplace la photo du 26/11/2026.
   { nom: "awad", alt: "Portrait d'Awad" },
   { nom: "repatek-ordinateur", alt: "Page d'accueil du site RepaTek sur ordinateur" },
   { nom: "repatek-mobile", alt: "Page d'accueil du site RepaTek sur téléphone" },
