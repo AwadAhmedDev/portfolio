@@ -2,10 +2,11 @@
   "awad": {
     "largeurs": [
       200,
-      320
+      320,
+      640
     ],
-    "largeur": 320,
-    "hauteur": 320
+    "largeur": 640,
+    "hauteur": 640
   },
   "emateriel-etape-catalogue": {
     "largeurs": [
