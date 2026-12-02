@@ -55,4 +55,41 @@ describe("budget JavaScript (js-budget.mjs)", () => {
     expect(lus).toEqual(["/a.js"]);
     expect(r.fichiers).toBe(1);
   });
+
+  it("ne compte pas les blocs de données JSON-LD ou JSON (jamais exécutés)", () => {
+    const lire = () => Buffer.from("");
+    const seul = mesurerPage("<script>var a=1</script>", lire);
+    for (const donnees of [
+      '<script type="application/ld+json">{"@type":"Person"}</script>',
+      "<script TYPE='application/json'>{}</script>",
+      "<script type=application/ld+json>{}</script>",
+    ]) {
+      const r = mesurerPage(`<script>var a=1</script>${donnees}`, lire);
+      expect(r.integres).toBe(1);
+      expect(r.total).toBe(seul.total);
+    }
+  });
+
+  it("compte toujours les scripts exécutables, même déguisés en données", () => {
+    const lire = () => Buffer.from("");
+    for (const code of [
+      '<script data-type="application/json">alert(1)</script>',
+      '<script type="module" data-x=\'type="application/ld+json"\'>alert(1)</script>',
+      '<script type="text/javascript">alert(1)</script>',
+      '<script type="application/json+x">alert(1)</script>',
+      '<script type="module" type="application/json">alert(1)</script>', // le premier type compte
+    ]) {
+      expect(mesurerPage(code, lire).integres, code).toBe(1);
+    }
+  });
+
+  it("un fichier JavaScript cité dans un bloc de données reste compté", () => {
+    const lus: string[] = [];
+    const r = mesurerPage('<script type="application/json">{"c":"/_next/static/chunks/a.js"}</script>', (u: string) => {
+      lus.push(u);
+      return Buffer.from("x".repeat(100));
+    });
+    expect(lus).toEqual(["/_next/static/chunks/a.js"]);
+    expect(r.integres).toBe(0);
+  });
 });

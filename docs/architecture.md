@@ -39,7 +39,7 @@ portfolio/
 │   ├── contact/page.tsx
 │   ├── mentions-legales/page.tsx
 │   ├── not-found.tsx             → 404.html
-│   ├── sitemap.ts · robots.ts
+│   ├── sitemap.ts · robots.txt/ · llms.txt/   fichiers pour les moteurs et les agents (§6.3)
 │   └── globals.css               variables des thèmes, Tailwind, point de rupture 1 100 px
 ├── components/
 │   ├── layout/   Header, MobileMenu*, ThemeToggle*, Footer, SkipLink, Breadcrumb
@@ -247,6 +247,19 @@ default-src 'self'; script-src 'self' 'sha256-…' 'sha256-…'; style-src 'self
 
 **Autres en-têtes (`.htaccess`)** : `Strict-Transport-Security: max-age=31536000`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Frame-Options: DENY` (pour les anciens navigateurs), redirection HTTP vers HTTPS, `ErrorDocument 404 /404.html`, cache long (`immutable`) pour `/_next/static/`, cache court pour les pages HTML.
 
+### 6.3 Agents IA : llms.txt, Markdown, WebMCP, robots.txt (02/12/2026)
+
+Ce qui aide les agents à lire le site sans changer ce que voit un visiteur. Tout est tiré de `content/` : aucun texte nouveau.
+
+- **`/llms.txt`** (`app/llms.txt/route.ts`, généré au build) : résumé du site en Markdown (description, pages, 6 projets, « Ce que je réalise », LinkedIn et GitHub). Jamais d'e-mail.
+- **Accueil en Markdown** (`.htaccess`) : une requête de `/` ou `/index.html` avec `text/markdown` dans `Accept` reçoit `llms.txt` (réécriture interne, `Content-Type: text/markdown; charset=utf-8`). La règle passe **après** les redirections www → sans www et HTTP → HTTPS. Les autres pages restent toujours en HTML.
+- **En-têtes de l'accueil** : `Link: </llms.txt>; rel="alternate"; type="text/markdown"` (RFC 8288) et `Vary: Accept`, ciblés par `%{THE_REQUEST}` (la requête d'origine) pour couvrir aussi la réponse Markdown réécrite, sans toucher `/llms.txt` ni les autres pages.
+- **WebMCP** (`public/webmcp.js`, chargé sur l'accueil) : fonctionnalité d'agent **dans le navigateur**, ce n'est pas un serveur MCP (aucun n'existe, donc pas de fichier `/.well-known/mcp/server-card.json`). Si `navigator.modelContext.registerTool` existe, il enregistre un seul outil, `lister_projets` (sans paramètre, `readOnlyHint`), qui renvoie le texte de `/llms.txt` (lu sans cookies). Une Promise rejetée (doublon : `InvalidStateError`) ou une exception est ignorée. Fichier `'self'` : rien à ajouter à la CSP.
+- **`robots.txt`** (`app/robots.txt/route.ts`, écrit à la main car `MetadataRoute.Robots` ne connaît pas cette ligne) : `Content-Signal: search=yes, ai-input=yes, ai-train=no` (choix d'Awad du 02/12/2026).
+- **`sitemap.xml`** : sans `<lastmod>`. Aucune date fiable de modification par page n'existe (chaque page dépend de fichiers partagés) ; la date du build serait trompeuse.
+- **Données structurées de l'accueil** : `WebSite` et `Person` (titre, description, technologies, LinkedIn, GitHub, `ContactPoint` vers `/contact/`, sans e-mail). Pas d'`Organization` ni d'`Offer` : la microentreprise n'est pas encore immatriculée et aucune offre commerciale (prix, disponibilité) n'est publiée.
+- **Contrôle** : ces règles ne s'exécutent que sur Hostinger. `scripts/verifier-agents.mjs <adresse>` vérifie l'accueil en HTML et en Markdown (statut, type MIME, contenu, `Link`, `Vary`), les autres pages, `llms.txt`, `robots.txt`, le sitemap, `webmcp.js` et les redirections ; il tourne à la fin du job `deployer` (§8.2).
+
 ---
 
 ## 7. Tests et CI (`ci.yml`)
@@ -258,6 +271,7 @@ default-src 'self'; script-src 'self' 'sha256-…' 'sha256-…'; style-src 'self
 | Tests du script PHP | PHP en ligne de commande | Non (CI) |
 | Build et export | `next build` | Oui |
 | Empreintes CSP, budget JavaScript (§7.1) | `scripts/*.mjs` | Oui |
+| Règles « agents » du `.htaccess` : Markdown, `Link`, `Vary`, `llms.txt`, `robots.txt` (§6.3) | `scripts/verifier-agents.mjs` (logique testée par Vitest) | Non : sur le site en ligne, après déploiement |
 | Liens internes et externes | lychee (LinkedIn répond 999 : exclu) | Non (CI) |
 | Bout en bout : menu, thème sans flash, clavier, formulaire (envoi simulé), accessibilité (axe) | Playwright + axe-core | **Non (CI uniquement)** |
 | Lighthouse | Lighthouse sur le site en ligne après chaque déploiement (accueil et fiche RepaTek, ordinateur et mobile) | Non |
@@ -266,11 +280,12 @@ default-src 'self'; script-src 'self' 'sha256-…' 'sha256-…'; style-src 'self
 
 - **Ce qui est mesuré** : pour chaque fichier HTML de `out/`, le total du JavaScript **chargé à l'ouverture de la page** :
   - tous les fichiers référencés par une balise `<script src>` de la page, **chunks partagés compris** (React, Next.js, code commun) : un chunk utilisé par toutes les pages compte dans le budget de chaque page ;
-  - plus le contenu des scripts intégrés à la page ;
+  - plus le contenu des scripts intégrés **exécutables** de la page. Un bloc dont le premier attribut `type` vaut exactement `application/json` ou `application/ld+json` n'est jamais exécuté : il n'est pas compté (depuis le 02/12/2026), mais sa copie dans les données React de la page reste comptée, comme les fichiers `.js` qu'il cite. Tout autre type, ou un `data-type=…`, reste compté (tests dans `tests/unit/scripts.test.ts`) ;
   - les scripts `nomodule` ne sont pas comptés (ils ne sont chargés que par d'anciens navigateurs) ;
   - les morceaux chargés plus tard, seulement après une action, ne sont pas comptés, mais ils sont listés dans le rapport.
 - **Unité** : la **taille transférée compressée en gzip** (niveau 9, celui du serveur au pire), et non la taille du fichier sur le disque. Seuil : **150 Ko = 153 600 octets** par page.
 - `scripts/js-budget.mjs` affiche un tableau par page (fichiers, taille brute, taille gzip, total) et **échoue** si une page dépasse le seuil.
+- **Marge de l'accueil : environ 65 octets** au build du 02/12/2026 (153 534 à 153 535 octets mesurés selon le build ; 679 octets de marge avant `webmcp.js` et les nouvelles données structurées). Avec l'ancienne règle, qui comptait aussi le bloc JSON-LD (413 octets gzip), l'accueil dépasserait de 347 octets. C'est la page la plus chargée : tout ajout de JavaScript sur l'accueil dépassera le budget, sauf à retirer autre chose. Le seuil de 150 Ko, lui, ne change pas.
 - Après le déploiement, on compare une fois avec la taille réellement transférée (onglet Réseau, ou rapport Lighthouse) pour vérifier que la mesure du build est réaliste.
 
 ---
@@ -310,7 +325,7 @@ Sur ton compte, chaque site a un dossier `/home/u707298094/domains/<domaine>/`, 
 1. **Une fois, avec l'accord d'Awad** : créer le site Hostinger du portfolio (adresse temporaire, qui devient `SITE_URL` au build) ; Awad crée `private/config.php` comme ci-dessus.
 2. **À chaque push sur `main`** (fusion d'une pull request) : CI ; si tout est vert, le job `deployer` de `ci.yml` refait le build, écrit `version.txt` (commit publié) et pousse `out/` sur la branche `site`. Aucun secret Hostinger dans GitHub.
 3. Hostinger récupère la branche `site` par son déploiement Git automatique (dépôt `AwadAhmedDev/portfolio`, branche `site`, activé : lu dans l'API Hostinger le 27/11/2026). Pour un site statique, Hostinger ne construit rien.
-4. Le job attend que `version.txt` en ligne corresponde au commit (10 minutes au plus), puis contrôle les pages, la 404, les adresses interdites (403 ou 404) et l'en-tête CSP ; Lighthouse mesure ensuite le site.
+4. Le job attend que `version.txt` en ligne corresponde au commit (10 minutes au plus), puis contrôle les pages, la 404, les adresses interdites (403 ou 404), l'en-tête CSP et les règles « agents » (§6.3) ; Lighthouse mesure ensuite le site.
 
 ### 8.3 Prérequis du build
 
