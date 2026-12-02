@@ -2,14 +2,14 @@
 
 Portfolio d'Awad (« Awad Dev »), développeur Full Stack JavaScript / TypeScript : six projets réels (trois projets clients en ligne, un projet personnel, deux projets de formation), compétences, parcours et formulaire de contact. Site entièrement en français.
 
-> En ligne (adresse provisoire) : https://rustic-yellowgreen-woodcock-94.hostingersite.com — développement par pull request sur `main` ; chaque fusion dans `main` est mise en ligne automatiquement après une CI verte. Avancement détaillé : [`docs/roadmap.md`](docs/roadmap.md).
+> En ligne : https://awadahmed.fr — développement par pull request sur `main` ; chaque fusion dans `main` est mise en ligne automatiquement après une CI verte. Avancement détaillé : [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Technologies
 
 - **Next.js 16** (App Router) en **export statique**, **React 19**, **TypeScript** strict
 - **Tailwind CSS 4**, polices Inter et JetBrains Mono servies par le site
 - **PHP 8.3** pour le seul point dynamique : l'envoi du formulaire de contact, par l'API de **Resend**
-- Hébergement : **Hostinger** (adresse provisoire, en ligne depuis le 23/11/2026)
+- Hébergement : **Hostinger**, sur awadahmed.fr (en ligne depuis le 23/11/2026)
 - Tests : **Vitest**, tests PHP en ligne de commande, **Playwright** et **axe-core** (sur GitHub Actions uniquement)
 
 ## Choix principaux

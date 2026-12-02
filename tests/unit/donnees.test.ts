@@ -153,4 +153,12 @@ describe("règles de contenu (requirements.md)", () => {
     expect(pages.accueil.description).toContain(phrase);
     expect(`${pages.accueil.disponibilite} ${pages.accueil.description}`).not.toMatch(/freelance/i);
   });
+  it("positionnement de la page Contact aligné sur l'accueil (02/12/2026)", () => {
+    const { description, intro, reperes } = pages.contact;
+    expect(reperes.find((r) => r.titre === "Disponibilité")?.texte).toBe(
+      "Postes en CDI/CDD et collaborations sur des projets web.",
+    );
+    // « Projet freelance » reste un choix du formulaire, vérifié aussi par le script PHP : il n'est pas testé ici.
+    expect(JSON.stringify([description, intro, reperes])).not.toMatch(/freelance/i);
+  });
 });

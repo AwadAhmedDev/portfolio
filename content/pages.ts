@@ -323,14 +323,15 @@ export const aPropos = {
 export const contact = {
   titrePage: "Contact — Awad Dev",
   description:
-    "Proposer un poste, une mission freelance ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h.",
+    "Proposer un poste, une collaboration sur un projet web ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h.",
   titre: "Me contacter",
-  intro: "Un poste en CDI ou CDD, une mission freelance ou une simple question : écrivez-moi. Je réponds sous 24 h.",
+  intro:
+    "Un poste en CDI ou CDD, une collaboration sur un projet web ou une simple question : écrivez-moi. Je réponds sous 24 h.",
   moyens: "Pour me joindre : ce formulaire ou LinkedIn.",
   // Page refaite le 25/11/2026 (demande d'Awad) : repères, étapes et formulaire dans une carte.
   reperes: [
     { titre: "Réponse", texte: "Sous 24 h, par e-mail." },
-    { titre: "Disponibilité", texte: "Postes en CDI ou CDD et missions freelance." },
+    { titre: "Disponibilité", texte: "Postes en CDI/CDD et collaborations sur des projets web." },
     { titre: "Lieu", texte: "Île-de-France" },
   ],
   etapes: {
