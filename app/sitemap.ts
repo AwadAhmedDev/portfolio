@@ -14,5 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/mentions-legales/",
     ...projets.map((p) => `/projets/${p.slug}/`),
   ];
+  // Pas de <lastmod> : aucune date fiable de modification par page (la date du build serait trompeuse).
   return pages.map((p) => ({ url: `${SITE_URL}${p}` }));
 }

@@ -14,21 +14,36 @@ import {
   IconeLoupe,
 } from "@/components/ui/icones";
 import { bouton, lienTexte } from "@/components/ui/styles";
-import { cvFrancais, liens } from "@/content/site";
+import { cvFrancais, liens, SITE_NOM } from "@/content/site";
 import { metaPage, SITE_URL } from "@/lib/seo";
 import { detailTests, nbProjetsEnLigne, nbSites100Ordinateur, remplir, totalTestsDistincts } from "@/lib/stats";
 
 export const metadata: Metadata = metaPage(accueil.titrePage, accueil.description, "/");
 
-// Données structurées Person (requirements.md §5) : nom, titre, liens LinkedIn et GitHub, jamais d'e-mail.
+// Données structurées (requirements.md §5) : le site et la personne, seulement ce que les pages affichent.
+// Pas d'Organization ni d'Offer : la microentreprise n'est pas encore immatriculée et aucune offre commerciale n'est publiée.
+// Jamais d'e-mail : le contact passe par le formulaire (ContactPoint vers /contact/, choix d'Awad du 02/12/2026).
 // Bloc de données non exécuté ; « < » échappé pour qu'aucun texte ne puisse fermer la balise.
 const personne = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: accueil.titre,
-  jobTitle: accueil.petitTitre,
-  url: `${SITE_URL}/`,
-  sameAs: [liens.linkedin, liens.github],
+  "@graph": [
+    { "@type": "WebSite", name: SITE_NOM, url: `${SITE_URL}/`, inLanguage: "fr" },
+    {
+      "@type": "Person",
+      name: accueil.titre,
+      jobTitle: accueil.petitTitre,
+      description: accueil.description,
+      knowsAbout: accueil.technologies,
+      url: `${SITE_URL}/a-propos/`,
+      sameAs: [liens.linkedin, liens.github],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "contact",
+        url: `${SITE_URL}/contact/`,
+        availableLanguage: "fr",
+      },
+    },
+  ],
 }).replace(/</g, "\\u003c");
 
 const icones = {
@@ -47,6 +62,8 @@ export default function Accueil() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personne }} />
+      {/* WebMCP : outil des agents du navigateur (public/webmcp.js). */}
+      <script src="/webmcp.js" async />
       <section aria-labelledby="titre-accueil" className="conteneur py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[760px]">

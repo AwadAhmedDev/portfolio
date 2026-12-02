@@ -1,6 +1,7 @@
 // Budget JavaScript par page (architecture.md §7.1) : 150 Ko = 153 600 octets, gzip niveau 9.
 // Compte le JavaScript chargé à l'ouverture : <script src> (sauf noModule, ignoré par les navigateurs modernes),
-// fichiers préchargés, fichiers cités dans les données intégrées, et scripts intégrés. Chaque fichier compte une fois.
+// fichiers préchargés, fichiers cités dans les données intégrées, et scripts intégrés exécutables (pas les blocs
+// JSON / JSON-LD ; leur copie dans les données React, elle, reste comptée). Chaque fichier compte une fois.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -17,6 +18,13 @@ function pagesHtml(dossier) {
   });
 }
 
+// Premier attribut type de la balise (le navigateur ignore les suivants), valeur exacte.
+export function estBlocDeDonnees(attributs) {
+  const type = attributs.match(/(?:^|\s)type\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  const valeur = (type?.[1] ?? type?.[2] ?? type?.[3] ?? "").trim().toLowerCase();
+  return valeur === "application/json" || valeur === "application/ld+json";
+}
+
 export function mesurerPage(html, lireFichier) {
   const sansNoModule = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)].filter(
     (m) => !/\bnomodule\b/i.test(m[0]),
@@ -24,8 +32,16 @@ export function mesurerPage(html, lireFichier) {
   const prechargees = [...html.matchAll(/<link\b[^>]*>/gi)]
     .filter((m) => /rel="(?:preload|modulepreload)"/i.test(m[0]) && /as="script"|modulepreload/i.test(m[0]))
     .map((m) => (m[0].match(/href="([^"]+)"/i) || [])[1]);
-  const integres = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
-  const cites = integres.join("\n").match(/\/?_next\/static\/[\w.\-%[\]/]+?\.js/g) ?? [];
+  const blocs = [...html.matchAll(/<script\b(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)];
+  // Fichiers cités : cherchés dans tous les blocs, données comprises (mesure prudente).
+  const cites =
+    blocs
+      .map((m) => m[2])
+      .join("\n")
+      .match(/\/?_next\/static\/[\w.\-%[\]/]+?\.js/g) ?? [];
+  // Taille : seulement le code exécutable. Un bloc dont le vrai attribut type est application/json ou application/ld+json
+  // n'est jamais exécuté par le navigateur ; « data-type=… » ou un type JavaScript restent comptés.
+  const integres = blocs.filter((m) => !estBlocDeDonnees(m[1])).map((m) => m[2]);
   const fichiers = new Set(
     [...sansNoModule.map((m) => m[1]), ...prechargees, ...cites]
       .filter(Boolean)

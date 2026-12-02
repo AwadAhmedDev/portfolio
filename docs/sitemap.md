@@ -167,7 +167,7 @@ Next.js 16, **App Router**, **export statique** (`output: 'export'`, `trailingSl
 | `app/contact/page.tsx` | `/contact/` |
 | `app/mentions-legales/page.tsx` | `/mentions-legales/` |
 | `app/not-found.tsx` | `404.html` |
-| `app/sitemap.ts`, `app/robots.ts` | `sitemap.xml`, `robots.txt` |
+| `app/sitemap.ts`, `app/robots.txt/route.ts`, `app/llms.txt/route.ts` | `sitemap.xml`, `robots.txt`, `llms.txt` (`architecture.md` §6.3) |
 | `public/cv/*.pdf` | Les 3 CV |
 | `public/contact.php` | Script d'envoi du formulaire (décision A7), exécuté par Hostinger, pas par Next.js |
 

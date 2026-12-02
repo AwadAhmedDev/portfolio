@@ -194,6 +194,8 @@ jobs:
           for p in /_app/ContactHandler.php /private/config.php /.htaccess /.git/config; do c=$(code "$p"); [[ "$c" = 403 || "$c" = 404 ]] || { echo "$p répond $c"; exit 1; }; done
           entetes=$(requete -I "$SITE_URL/") || { echo "En-têtes de l'accueil illisibles : erreur réseau (curl $?)"; exit 1; }
           grep -qi "^content-security-policy: frame-ancestors 'none'" <<< "$entetes" || { echo "En-tête CSP absent ou modifié"; exit 1; }
+          # Règles « agents » du .htaccess (Markdown selon Accept, Link, Vary, llms.txt, robots.txt…) : seulement vérifiables en ligne.
+          node scripts/verifier-agents.mjs "$SITE_URL"
           echo "Version ${VERSION:0:7} en ligne et vérifiée."
 
   lighthouse:

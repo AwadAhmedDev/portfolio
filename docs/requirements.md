@@ -164,9 +164,10 @@ Objectif : **WCAG 2.2 niveau AA** et Lighthouse Accessibilité 100.
 
 - Titre et description uniques pour chaque page, en français.
 - Adresse canonique sur chaque page.
-- `sitemap.xml` avec toutes les pages ; `robots.txt` qui pointe vers le sitemap.
+- `sitemap.xml` avec toutes les pages, sans date de modification inventée ; `robots.txt` qui pointe vers le sitemap et déclare `Content-Signal: search=yes, ai-input=yes, ai-train=no` (décision d'Awad du 02/12/2026).
+- Agents IA : `llms.txt`, accueil en Markdown sur demande (`Accept: text/markdown`), outil WebMCP dans le navigateur ; détail dans `architecture.md` §6.3.
 - Aperçus pour les réseaux sociaux (Open Graph et Twitter) : titre, description, image par page.
-- Données structurées : `Person` sur l'accueil (nom, titre, liens LinkedIn et GitHub — pas d'e-mail).
+- Données structurées : `WebSite` et `Person` sur l'accueil (nom, titre, technologies, liens LinkedIn et GitHub, contact par le formulaire — pas d'e-mail). Pas d'`Organization` ni d'offre commerciale tant que la microentreprise n'est pas immatriculée.
 - Adresses lisibles et stables (ex. `/projets/repatek/`).
 - Page 404 avec le code HTTP 404.
 - Quand de vrais noms de domaine seront achetés : redirection 301 de l'ancienne adresse et mise à jour des adresses canoniques (décision D6).

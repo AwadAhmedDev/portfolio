@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: accueil.titrePage,
   description: accueil.description,
+  // <link rel="author"> vers la page À propos : les agents la trouvent même sans lire le français.
+  authors: [{ name: accueil.titre, url: "/a-propos/" }],
   // Favicons figés dans public/ (logo d'Awad : « A » et chevron « > ») : SVG pour les navigateurs actuels, ICO pour les anciens, PNG pour iOS.
   // « ?v= » : à augmenter à chaque nouveau dessin, sinon les navigateurs gardent l'ancien favicon (cache de 7 jours).
   icons: {
