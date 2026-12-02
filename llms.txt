@@ -1,0 +1,35 @@
+# Awad Dev
+
+> Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.
+
+Je conçois, développe et mets en ligne des applications web complètes : de l'interface au serveur et à la base de données, avec des tests et un déploiement automatique.
+
+## Pages
+
+- [Projets](https://awadahmed.fr/projets/): Six projets web : trois projets clients en ligne, un template SaaS et deux projets de formation. Technologies, rôle et preuves de qualité.
+- [À propos](https://awadahmed.fr/a-propos/): Awad, développeur Full Stack JavaScript / TypeScript en Île-de-France : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.
+- [Contact](https://awadahmed.fr/contact/): Proposer un poste, une collaboration sur un projet web ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h. Pour me joindre : ce formulaire ou LinkedIn.
+- [Mentions légales](https://awadahmed.fr/mentions-legales/)
+
+## Projets
+
+- [RepaTek](https://awadahmed.fr/projets/repatek/) (Projet client): Réservation en ligne pour un service de dépannage informatique à domicile, aux Ulis (Essonne).
+- [I Make My World](https://awadahmed.fr/projets/i-make-my-world/) (Projet client): Plateforme qui réunit des projets à impact, des experts et des investisseurs, avec un espace de modération.
+- [Talo-Same](https://awadahmed.fr/projets/plateforme-editoriale/) (Projet client): Média francophone sur l'actualité et l'analyse de la Corne de l'Afrique, avec son espace de rédaction.
+- [Template Next.js](https://awadahmed.fr/projets/template-nextjs/) (Projet personnel): Base de projet SaaS prête à l'emploi : comptes, paiement, e-mails, tests et déploiement.
+- [eMatériel](https://awadahmed.fr/projets/emateriel/) (Projet de formation): Boutique en ligne de smartphones, tablettes et ordinateurs, avec paiement Stripe en mode test.
+- [Solidays](https://awadahmed.fr/projets/solidays/) (Projet de formation): Reproduction du site du festival Solidays, avec un espace de gestion des artistes.
+
+## Ce que je réalise
+
+- Site vitrine
+- Réservation en ligne
+- Boutique en ligne
+- Application sur mesure
+- Back-office pour gérer votre activité
+- Refonte d'un site existant
+
+## Ailleurs
+
+- [LinkedIn](https://www.linkedin.com/in/awad-dev)
+- [GitHub](https://github.com/AwadAhmedDev)

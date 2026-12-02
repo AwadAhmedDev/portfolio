@@ -11,7 +11,12 @@ ErrorDocument 404 /404.html
   # HTTPS obligatoire
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Agents : l'accueil demandé en Markdown (Accept: text/markdown) reçoit llms.txt, son résumé en Markdown.
+  # Après les deux redirections ci-dessus ; réécriture interne, sans redirection. Seul l'accueil est concerné.
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ /llms.txt [L,T=text/markdown;charset=utf-8]
 </IfModule>
+AddCharset utf-8 .txt
 
 # Fichiers qui ne doivent jamais être servis, même copiés ici par erreur.
 <FilesMatch "(^\.|\.(sqlite|log|md|ini|bak)$)">
@@ -35,6 +40,12 @@ RedirectMatch 404 "/\.(?!well-known/)"
   <FilesMatch "\.(html|txt|xml)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Accueil : version Markdown annoncée aux agents (RFC 8288) ; la réponse dépend de l'en-tête Accept.
+  # THE_REQUEST (requête d'origine) : vrai aussi pour la réponse Markdown réécrite, faux pour /llms.txt et les autres pages.
+  <If "%{THE_REQUEST} =~ m#^[A-Z]+ /(index\.html)?(\?\S*)? #">
+    Header always set Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\""
+    Header merge Vary "Accept"
+  </If>
   <If "%{REQUEST_URI} =~ m#^/_next/static/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
