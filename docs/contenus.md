@@ -413,13 +413,13 @@ Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titr
 ## 5. Contact — `/contact/`
 
 **Titre de la page** : Contact — Awad Dev
-**Description** : Proposer un poste, une mission freelance ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h.
+**Description** : Proposer un poste, une collaboration sur un projet web ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h.
 
 - Grand titre : **Me contacter**
-- Introduction : **Un poste en CDI ou CDD, une mission freelance ou une simple question : écrivez-moi. Je réponds sous 24 h.**
+- Introduction : **Un poste en CDI ou CDD, une collaboration sur un projet web ou une simple question : écrivez-moi. Je réponds sous 24 h.**
 - **Pour me joindre : ce formulaire ou LinkedIn.**
 - *Ajouts du 25/11/2026 (page refaite à la demande d'Awad) :*
-  - Repères : **Réponse** — **Sous 24 h, par e-mail.** · **Disponibilité** — **Postes en CDI ou CDD et missions freelance.** · **Lieu** — **Île-de-France**
+  - Repères : **Réponse** — **Sous 24 h, par e-mail.** · **Disponibilité** — **Postes en CDI/CDD et collaborations sur des projets web.** · **Lieu** — **Île-de-France**
   - **Comment ça se passe** : 1. **Vous m'écrivez avec ce formulaire ou sur LinkedIn.** 2. **Je vous réponds sous 24 h, par e-mail.** 3. **Nous échangeons sur votre poste ou votre projet.**
   - Titre de la carte du formulaire : **Envoyer un message**
 
