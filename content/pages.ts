@@ -3,7 +3,7 @@
 export const accueil = {
   titrePage: "Awad Dev — Développeur Full Stack JavaScript / TypeScript",
   description:
-    "Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI ou CDD et aux missions freelance.",
+    "Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
   petitTitre: "Développeur Full Stack JavaScript / TypeScript",
   titre: "Awad",
   technologies: ["React", "Next.js", "Node.js"],
@@ -96,7 +96,7 @@ export const accueil = {
     ],
   },
   lieu: "Île-de-France",
-  disponibilite: "Ouvert aux postes en CDI ou CDD et aux missions freelance.",
+  disponibilite: "Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
   projets: {
     titre: "Projets clients",
     sousTitre: "Des sites réels, conçus et développés pour des clients, en ligne aujourd'hui.",
