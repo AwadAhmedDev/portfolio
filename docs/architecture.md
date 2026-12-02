@@ -68,7 +68,7 @@ portfolio/
 │   ├── _app/
 │   │   ├── .htaccess             « Require all denied » : dossier jamais servi
 │   │   └── ContactHandler.php    logique PHP testable, incluse par contact.php
-│   └── .htaccess                 404, sécurité, cache, HTTPS
+│   └── .htaccess                 404, sécurité, cache, HTTPS, sans www
 ├── scripts/
 │   ├── csp-hashes.mjs            après le build : empreintes des scripts de chaque page
 │   └── js-budget.mjs             contrôle du budget de 150 Ko par page
@@ -285,7 +285,7 @@ Sur ton compte, chaque site a un dossier `/home/u707298094/domains/<domaine>/`, 
 /home/u707298094/domains/<domaine>/
 ├── public_html/                         ← SERVI sur internet, copie Git de la branche `site` (`/.git/config` répond 403)
 │   ├── index.html, projets/, …          pages exportées (out/)
-│   ├── .htaccess                         en-têtes, 404, cache, HTTPS
+│   ├── .htaccess                         en-têtes, 404, cache, HTTPS, sans www
 │   ├── contact.php                       seul point d'entrée PHP
 │   └── _app/
 │       ├── .htaccess                     Require all denied
