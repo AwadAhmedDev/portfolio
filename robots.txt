@@ -3,4 +3,4 @@ Allow: /
 Disallow: /contact.php
 Disallow: /_app/
 
-Sitemap: https://rustic-yellowgreen-woodcock-94.hostingersite.com/sitemap.xml
+Sitemap: https://awadahmed.fr/sitemap.xml
