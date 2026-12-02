@@ -97,13 +97,13 @@
 **Critères de clôture de la V1 : remplis.**
 
 - Les 14 lots sont livrés et le site est en production (`01312e7`, `version.txt` contrôlé).
-- La CI de `main` est verte, déploiement et Lighthouse compris : lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E sur 3 navigateurs, axe, failles des dépendances.
+- CI de `main` : lint, format, types, Vitest, PHP, build, budget, CSP, liens, E2E sur 3 navigateurs, axe, failles des dépendances et déploiement sont verts (dernière exécution : 46957003154, commit `0ae66c9`, 02/12/2026). Le job Lighthouse était vert au 29/11/2026 ; il échoue avec HTTP 403 depuis le passage à `https://awadahmed.fr` le 02/12/2026 (R9 ci-dessous ; architecture.md §8.2).
 - Chaque page reste sous le budget de 153 600 octets.
-- Lighthouse est à 100 sur l'accueil et sur la fiche RepaTek, ordinateur et mobile (CI du 29/11/2026).
+- Lighthouse est à 100 sur l'accueil et sur la fiche RepaTek, ordinateur et mobile (CI du 29/11/2026). Ce sont les derniers scores Lighthouse notés dans ce document ; aucun score n'a pu être mesuré sur `https://awadahmed.fr` (R9).
 - Les textes sont identiques à `contenus.md` et les faits des missions ont été confirmés par Awad (28 et 29/11/2026).
 - Les 2 CV ont été corrigés, validés par Awad et vérifiés en production (empreintes SHA-256).
 
-**Vérifications complémentaires reportées après la V1.** Elles ne sont **pas faites**. Aucune ne bloque la V1 : les contrôles automatiques correspondants sont verts.
+**Vérifications complémentaires reportées après la V1.** Elles ne sont **pas faites**. Aucune ne bloque la V1. Les contrôles automatiques correspondants sont verts, sauf Lighthouse, en échec (HTTP 403) depuis le 02/12/2026 (R9).
 
 | # | Vérification | Lots | Statut | Raison du report |
 |---|---|---|---|---|
@@ -114,7 +114,8 @@
 | R5 | Test « image qui ne charge pas » | 11 | Non fait | Contrôle ponctuel ; chaque image a un texte de remplacement |
 | R6 | Zoom 200 %, clavier page par page, NVDA (menu mobile, formulaire) | 12 | Non noté | Contrôles manuels ; axe sans violation et Lighthouse accessibilité à 100 |
 | R7 | Taille de JavaScript transférée comparée une fois à la mesure du build | 13 | Non fait | Mesure ponctuelle ; le budget est contrôlé à chaque build |
-| R8 | Indexation par Google | 10 | Bloquée | Dépend de l'achat d'un nom de domaine (le CDN de Hostinger remplace `robots.txt` sur l'adresse provisoire) |
+| R8 | Indexation par Google | 10 | Non vérifié | Le domaine `awadahmed.fr` est acheté et en production ; `robots.txt` et `sitemap.xml` du site y sont servis (contrôlés par le déploiement du 02/12/2026). L'indexation par Google n'a pas encore été vérifiée |
+| R9 | Lighthouse 403 en CI (ajouté le 02/12/2026) | 13 | Reporté | Le site répond 403 au navigateur de Lighthouse depuis le passage à `https://awadahmed.fr` (02/12/2026), alors que `curl` reçoit 200 depuis GitHub Actions ; cause probable, non confirmée : protection anti-robots du CDN de Hostinger. Workflow non modifié. Action éventuelle, si le sujet est repris : réexaminer les réglages du CDN de Hostinger (architecture.md §8.2) |
 
 ### Budget JavaScript mesuré (CI, exécution 46196424792, commit `cc851e1`, 28/11/2026, gzip niveau 9)
 
