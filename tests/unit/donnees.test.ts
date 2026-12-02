@@ -147,4 +147,10 @@ describe("règles de contenu (requirements.md)", () => {
       expect(p).not.toMatch(/paiement/);
     }
   });
+  it("positionnement de l'accueil aligné sur le CV et LinkedIn (02/12/2026)", () => {
+    const phrase = "Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.";
+    expect(pages.accueil.disponibilite).toBe(phrase);
+    expect(pages.accueil.description).toContain(phrase);
+    expect(`${pages.accueil.disponibilite} ${pages.accueil.description}`).not.toMatch(/freelance/i);
+  });
 });

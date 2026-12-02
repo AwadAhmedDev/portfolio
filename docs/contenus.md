@@ -33,14 +33,14 @@
 ## 1. Accueil — `/`
 
 **Titre de la page (onglet et Google)** : Awad Dev — Développeur Full Stack JavaScript / TypeScript
-**Description (Google)** : Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI ou CDD et aux missions freelance.
+**Description (Google)** : Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.
 
 ### 1.1 Premier écran
 *Refait le 25/11/2026 (choix d'Awad) : le grand titre dit ce que je fais ; le nom passe au-dessus.*
 - Petit titre : **Awad · Développeur Full Stack JavaScript / TypeScript · React, Next.js, Node.js** *(technologies ajoutées le 26/11/2026, demande d'Awad)*
 - Grand titre (`h1`) : **Je conçois et développe des applications web complètes, testées et mises en ligne.**
 - Sous-titre : **De l'interface au serveur et à la base de données.** *(technologies déplacées sur la ligne du nom le 26/11/2026)*
-- Disponibilité (pastille) : **Ouvert aux postes en CDI ou CDD et aux missions freelance.** · **Île-de-France**
+- Disponibilité (pastille) : **Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.** · **Île-de-France**
 - Boutons : **Voir mes projets** (principal) · **Me contacter** (secondaire)
 - Preuves, en langage client (25/11/2026, chiffres calculés) : **5 sites en ligne, dont 3 pour des clients** · **Chaque modification vérifiée avant la mise en ligne** · **Jusqu'à 100/100 en vitesse sur l'outil de mesure de Google**
 
