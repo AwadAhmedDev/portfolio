@@ -2,7 +2,7 @@
 // MODÈLE de private/config.php (architecture.md §8.1) — aucune vraie valeur ici.
 //
 // Où le déposer : hPanel › Gestionnaire de fichiers ›
-//   domains/rustic-yellowgreen-woodcock-94.hostingersite.com/private/config.php
+//   domains/awadahmed.fr/private/config.php
 //   (dossier « private » à créer à côté de public_html, PAS dedans), droits 600.
 // Ne jamais le commiter, ni l'envoyer par message : il contient une clé secrète.
 
@@ -18,7 +18,7 @@ return [
     'expediteur' => 'Portfolio <onboarding@resend.dev>',
 
     // Adresse exacte du site (protocole + domaine, sans « / » final) : seules ses pages peuvent envoyer le formulaire.
-    'origine' => 'https://rustic-yellowgreen-woodcock-94.hostingersite.com',
+    'origine' => 'https://awadahmed.fr',
 
     // Clé aléatoire de 64 caractères hexadécimaux (32 octets), pour l'empreinte des adresses IP.
     // À générer une fois, par exemple dans PowerShell :
