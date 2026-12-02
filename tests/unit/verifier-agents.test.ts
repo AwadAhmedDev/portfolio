@@ -6,10 +6,13 @@ const verifier = verifierJs as (base: string, requete: unknown) => Promise<strin
 
 const BASE = "https://awadahmed.fr";
 const MD = "# Awad Dev\n\n- [À propos](https://awadahmed.fr/a-propos/)\n- [Contact](https://awadahmed.fr/contact/)\n";
-const LINK = '</llms.txt>; rel="alternate"; type="text/markdown"';
-
 // Faux serveur qui suit les règles attendues du .htaccess ; `defaut` simule une règle cassée.
-function serveur(defaut?: "markdown-partout" | "sans-vary" | "html-seulement" | "lastmod") {
+function serveur(
+  defaut?: "markdown-partout" | "sans-vary" | "html-seulement" | "lastmod" | "link-echappe" | "llms-texte",
+) {
+  // « link-echappe » : antislashs renvoyés tels quels, comme le serveur de Hostinger le 02/12/2026.
+  const LINK = defaut === "link-echappe" ? '</llms.txt>; rel=\\"alternate\\"' : "</llms.txt>; rel=alternate";
+  let appelsLlms = 0;
   return async (adresse: string, init: { headers: { Accept: string } }) => {
     const url = new URL(adresse);
     const accept = init.headers.Accept;
@@ -25,7 +28,12 @@ function serveur(defaut?: "markdown-partout" | "sans-vary" | "html-seulement" | 
     if (accueil) return rep(200, "<html></html>", { "Content-Type": "text/html", Vary: vary, Link: LINK });
     switch (url.pathname) {
       case "/llms.txt":
-        return rep(200, MD, { "Content-Type": "text/plain; charset=utf-8" });
+        // « llms-texte » : une réponse sur deux en text/plain sans charset, comme constaté en ligne.
+        appelsLlms++;
+        return rep(200, MD, {
+          "Content-Type":
+            defaut === "llms-texte" && appelsLlms % 2 === 0 ? "text/plain" : "text/markdown; charset=utf-8",
+        });
       case "/robots.txt":
         return rep(
           200,
@@ -56,5 +64,12 @@ describe("contrôle des règles « agents » (verifier-agents.mjs)", () => {
     expect((await verifier(BASE, serveur("sans-vary"))).some((e) => e.includes("Vary"))).toBe(true);
     expect((await verifier(BASE, serveur("html-seulement"))).some((e) => e.includes("(Markdown) : type"))).toBe(true);
     expect((await verifier(BASE, serveur("lastmod"))).some((e) => e.startsWith("/sitemap.xml"))).toBe(true);
+  });
+
+  it("en-tête Link avec antislashs, ou llms.txt parfois sans type Markdown UTF-8 : détectés", async () => {
+    const link = await verifier(BASE, serveur("link-echappe"));
+    expect(link.filter((e) => e.includes("Link")).length).toBe(3);
+    const llms = await verifier(BASE, serveur("llms-texte"));
+    expect(llms.some((e) => e.startsWith("/llms.txt") && e.includes("« text/plain »"))).toBe(true);
   });
 });

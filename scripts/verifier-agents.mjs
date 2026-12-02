@@ -22,7 +22,10 @@ export async function verifier(base, requete = fetch) {
     };
   };
   const varyAccept = (r) => /(^|,)\s*accept\s*(,|$)/i.test(r.vary);
-  const linkMd = (r) => /<\/llms\.txt>;\s*rel="?alternate"?;\s*type="?text\/markdown"?/i.test(r.link);
+  // Valeur exacte : un « \" » renvoyé tel quel par le serveur (constaté le 02/12/2026) rend l'en-tête invalide.
+  const linkMd = (r) =>
+    /^<\/llms\.txt>;\s*rel=(alternate|"alternate")(;\s*type="text\/markdown")?$/i.test(r.link.trim());
+  const typeMd = (type) => /^text\/markdown\s*;\s*charset=utf-8$/i.test(type.trim());
 
   // Accueil en HTML (navigateur) : page normale, version Markdown annoncée.
   const html = await get("/");
@@ -36,11 +39,11 @@ export async function verifier(base, requete = fetch) {
   for (const chemin of ["/", "/index.html"]) {
     const md = await get(chemin, MD);
     verif(md.statut === 200, `${chemin} (Markdown) : statut ${md.statut}`);
-    verif(/^text\/markdown\s*;\s*charset=utf-8/i.test(md.type), `${chemin} (Markdown) : type « ${md.type} »`);
+    verif(typeMd(md.type), `${chemin} (Markdown) : type « ${md.type} »`);
     verif(md.corps.startsWith("# Awad Dev") && !/<html/i.test(md.corps), `${chemin} (Markdown) : contenu inattendu`);
     verif(md.corps.includes("/a-propos/") && md.corps.includes("/contact/"), `${chemin} (Markdown) : liens manquants`);
     verif(varyAccept(md), `${chemin} (Markdown) : Vary sans Accept (« ${md.vary} »)`);
-    verif(linkMd(md), `${chemin} (Markdown) : en-tête Link absent`);
+    verif(linkMd(md), `${chemin} (Markdown) : en-tête Link absent ou faux (« ${md.link} »)`);
   }
 
   // Les autres pages restent en HTML, même si un agent demande du Markdown, et n'annoncent rien.
@@ -50,9 +53,12 @@ export async function verifier(base, requete = fetch) {
     verif(!p.link.includes("llms.txt"), `${chemin} : en-tête Link inattendu`);
   }
 
-  const llms = await get("/llms.txt", MD);
-  verif(llms.statut === 200 && /charset=utf-8/i.test(llms.type), `/llms.txt : ${llms.statut} « ${llms.type} »`);
-  verif(llms.corps.startsWith("# Awad Dev"), "/llms.txt : contenu inattendu");
+  // Plusieurs requêtes, avec des Accept différents : le type a déjà alterné d'une requête à l'autre (02/12/2026).
+  for (const accept of [MD, "*/*", "text/plain", MD]) {
+    const llms = await get("/llms.txt", accept);
+    verif(llms.statut === 200 && typeMd(llms.type), `/llms.txt (${accept}) : ${llms.statut} « ${llms.type} »`);
+    verif(llms.corps.startsWith("# Awad Dev"), `/llms.txt (${accept}) : contenu inattendu`);
+  }
 
   const robots = await get("/robots.txt", "text/plain");
   verif(
