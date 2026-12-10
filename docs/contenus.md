@@ -33,14 +33,14 @@
 ## 1. Accueil — `/`
 
 **Titre de la page (onglet et Google)** : Awad Dev — Développeur Full Stack JavaScript / TypeScript
-**Description (Google)** : Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.
+**Description (Google)** : Développeur Full Stack basé à Quimper (Bretagne). Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.
 
 ### 1.1 Premier écran
 *Refait le 25/11/2026 (choix d'Awad) : le grand titre dit ce que je fais ; le nom passe au-dessus.*
 - Petit titre : **Awad · Développeur Full Stack JavaScript / TypeScript · React, Next.js, Node.js** *(technologies ajoutées le 26/11/2026, demande d'Awad)*
 - Grand titre (`h1`) : **Je conçois et développe des applications web complètes, testées et mises en ligne.**
 - Sous-titre : **De l'interface au serveur et à la base de données.** *(technologies déplacées sur la ligne du nom le 26/11/2026)*
-- Disponibilité (pastille) : **Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.** · **Île-de-France**
+- Disponibilité (pastille) : **Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.** · **Quimper, Bretagne, France** *(localisation mise à jour le 10/12/2026, demande d'Awad)*
 - Boutons : **Voir mes projets** (principal) · **Me contacter** (secondaire)
 - Preuves, en langage client (25/11/2026, chiffres calculés) : **5 sites en ligne, dont 3 pour des clients** · **Chaque modification vérifiée avant la mise en ligne** · **Jusqu'à 100/100 en vitesse sur l'outil de mesure de Google**
 
@@ -343,7 +343,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
 ## 4. À propos — `/a-propos/`
 
 **Titre de la page** : À propos — Awad Dev, développeur Full Stack JavaScript / TypeScript
-**Description** : Awad, développeur Full Stack JavaScript / TypeScript en Île-de-France : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.
+**Description** : Awad, développeur Full Stack JavaScript / TypeScript à Quimper (Bretagne) : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.
 
 Refonte du 26/11/2026 : texte proposé par Awad, adapté (chaque promesse a une preuve vérifiable ; « respect strict des délais » devient un engagement pris dans le devis ; « ROI » dit en mots simples). Les nombres entre accolades sont calculés depuis les données des projets.
 
@@ -351,7 +351,7 @@ Refonte du 26/11/2026 : texte proposé par Awad, adapté (chaque promesse a une 
 - Surtitre : **À propos** (en couleur, en capitales, au-dessus du grand titre)
 - Grand titre : **Je transforme un besoin en application web qui fonctionne.**
 - Texte (3 paragraphes) :
-  1. **Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.**
+  1. **Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé à Quimper (Bretagne), je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.**
   2. **Mon objectif : allier rigueur technique et vision business. Avant d'écrire du code, je cherche à comprendre ce que le produit doit apporter, puis je livre une solution solide qui répond précisément au besoin.**
   3. **Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.**
 - Boutons : **Voir mes projets** (principal) · **Me contacter**
@@ -419,7 +419,7 @@ Frise dans l'ordre chronologique *(28/11/2026 : formations du CV ajoutées, titr
 - Introduction : **Un poste en CDI ou CDD, une collaboration sur un projet web ou une simple question : écrivez-moi. Je réponds sous 24 h.**
 - **Pour me joindre : ce formulaire ou LinkedIn.**
 - *Ajouts du 25/11/2026 (page refaite à la demande d'Awad) :*
-  - Repères : **Réponse** — **Sous 24 h, par e-mail.** · **Disponibilité** — **Postes en CDI/CDD et collaborations sur des projets web.** · **Lieu** — **Île-de-France**
+  - Repères : **Réponse** — **Sous 24 h, par e-mail.** · **Disponibilité** — **Postes en CDI/CDD et collaborations sur des projets web.** · **Lieu** — **Quimper (Bretagne). Télétravail partout en France, déplacements en Bretagne et à Paris / Île-de-France selon les missions.** *(10/12/2026, demande d'Awad)*
   - **Comment ça se passe** : 1. **Vous m'écrivez avec ce formulaire ou sur LinkedIn.** 2. **Je vous réponds sous 24 h, par e-mail.** 3. **Nous échangeons sur votre poste ou votre projet.**
   - Titre de la carte du formulaire : **Envoyer un message**
 

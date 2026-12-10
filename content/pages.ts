@@ -3,7 +3,7 @@
 export const accueil = {
   titrePage: "Awad Dev — Développeur Full Stack JavaScript / TypeScript",
   description:
-    "Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
+    "Développeur Full Stack basé à Quimper (Bretagne). Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
   petitTitre: "Développeur Full Stack JavaScript / TypeScript",
   titre: "Awad",
   technologies: ["React", "Next.js", "Node.js"],
@@ -95,7 +95,7 @@ export const accueil = {
       },
     ],
   },
-  lieu: "Île-de-France",
+  lieu: "Quimper, Bretagne, France",
   disponibilite: "Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
   projets: {
     titre: "Projets clients",
@@ -187,12 +187,12 @@ export const pageProjets = {
 export const aPropos = {
   titrePage: "À propos — Awad Dev, développeur Full Stack JavaScript / TypeScript",
   description:
-    "Awad, développeur Full Stack JavaScript / TypeScript en Île-de-France : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.",
+    "Awad, développeur Full Stack JavaScript / TypeScript à Quimper (Bretagne) : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.",
   // Refonte du 26/11/2026 (texte proposé par Awad, adapté) : chaque promesse a une preuve vérifiable.
   surtitre: "À propos",
   titre: "Je transforme un besoin en application web qui fonctionne.",
   presentation: [
-    "Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
+    "Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé à Quimper (Bretagne), je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
     "Mon objectif : allier rigueur technique et vision business. Avant d'écrire du code, je cherche à comprendre ce que le produit doit apporter, puis je livre une solution solide qui répond précisément au besoin.",
     "Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.",
   ],
@@ -332,7 +332,11 @@ export const contact = {
   reperes: [
     { titre: "Réponse", texte: "Sous 24 h, par e-mail." },
     { titre: "Disponibilité", texte: "Postes en CDI/CDD et collaborations sur des projets web." },
-    { titre: "Lieu", texte: "Île-de-France" },
+    {
+      titre: "Lieu",
+      texte:
+        "Quimper (Bretagne). Télétravail partout en France, déplacements en Bretagne et à Paris / Île-de-France selon les missions.",
+    },
   ],
   etapes: {
     titre: "Comment ça se passe",
