@@ -1,12 +1,15 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contact } from "@/content/pages";
-import { retirerErreurCorrigee, valider, type Saisie } from "@/lib/validation";
+import { DUREE_MIN_MS, retirerErreurCorrigee, valider, type Saisie } from "@/lib/validation";
+import telephones from "../telephones.json";
 
 const ok: Saisie = {
   nom: "Camille",
   email: "camille@example.org",
+  telephone: "",
   demande: "",
-  message: "Bonjour, je souhaite échanger sur un poste.",
+  message: "Bonjour, je souhaite créer une application.",
   accord: true,
 };
 const m = contact.messages;
@@ -14,7 +17,7 @@ const m = contact.messages;
 describe("validation du formulaire (contenus.md §5.2, architecture.md §6.1)", () => {
   it("accepte une saisie valide, avec ou sans type de demande (facultatif, C16)", () => {
     expect(valider(ok)).toEqual({});
-    expect(valider({ ...ok, demande: "Projet freelance" })).toEqual({});
+    for (const demande of contact.champs.demandes) expect(valider({ ...ok, demande })).toEqual({});
   });
   it("champs obligatoires vides", () => {
     expect(valider({ ...ok, nom: "  ", email: "", message: "" })).toEqual({
@@ -39,6 +42,22 @@ describe("validation du formulaire (contenus.md §5.2, architecture.md §6.1)", 
   });
   it("type de demande inconnu refusé", () => {
     expect(valider({ ...ok, demande: "Autre chose" }).demande).toBeDefined();
+  });
+  // Mêmes numéros vérifiés par tests/php/contact-handler.test.php.
+  it.each(["", "  ", ...telephones.acceptes])("téléphone facultatif accepté : %j", (telephone) => {
+    expect(valider({ ...ok, telephone }).telephone).toBeUndefined();
+  });
+  it.each(telephones.refuses)("téléphone refusé : %j", (telephone) => {
+    expect(valider({ ...ok, telephone }).telephone).toBe(m.telephoneInvalide);
+  });
+  it("le script PHP a les mêmes choix, la même règle de téléphone et la même durée minimale que le navigateur", () => {
+    const php = readFileSync("public/_app/ContactHandler.php", "utf8");
+    const ts = readFileSync("lib/validation.ts", "utf8");
+    expect(php).toContain(`DEMANDES = [${contact.champs.demandes.map((x) => `'${x}'`).join(", ")}]`);
+    const regle = ts.match(/const TELEPHONE = \/(.+)\/;/)?.[1];
+    expect(regle).toBeTruthy();
+    expect(php).toContain(`TELEPHONE = '/${regle}/D'`);
+    expect(php).toContain(`DUREE_MIN_MS = ${DUREE_MIN_MS};`);
   });
   it("case d'accord obligatoire", () => {
     expect(valider({ ...ok, accord: false }).accord).toBe(m.accord);

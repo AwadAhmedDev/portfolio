@@ -6,6 +6,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le site vise uniquement les missions freelance ; EF-1, EF-2, EF-6 et EF-7 sont remplacées pour l'accueil, l'en-tête, le formulaire et les CV (plus aucun lien), ainsi que le délai de réponse (24 à 48 h) au §9. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## 1. Exigences fonctionnelles
 
 ### EF-1 — Navigation et structure

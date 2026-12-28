@@ -1,203 +1,175 @@
-// Textes des pages, recopiés mot pour mot de docs/contenus.md (règle R8).
+// Textes des pages. Règles et décisions : docs/contenus.md, « Mise à jour du 28/12/2026 » (règle R8).
+import { CTA } from "@/content/site";
 
 export const accueil = {
-  titrePage: "Awad Dev — Développeur Full Stack JavaScript / TypeScript",
+  titrePage: "Développeur FullStack TypeScript freelance — Awad Dev",
   description:
-    "Développeur Full Stack en Île-de-France. Applications web complètes et en ligne, avec React, Next.js et Node.js. Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
-  petitTitre: "Développeur Full Stack JavaScript / TypeScript",
+    "Développeur FullStack TypeScript freelance : applications web sur mesure, reprise de code et renfort d'équipe. Paris / Île-de-France et full remote en France.",
+  petitTitre: "Développeur FullStack TypeScript freelance",
   titre: "Awad",
-  technologies: ["React", "Next.js", "Node.js"],
+  technologies: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL"],
+  // Expertise complémentaire, jamais mise au même niveau que le FullStack (28/12/2026).
+  technologiesIA: ["Agents IA", "MCP", "Workflows d'agents", "Agent Harness Engineering"],
   presentation:
-    "Je conçois, développe et mets en ligne des applications web complètes : de l'interface au serveur et à la base de données, avec des tests et un déploiement automatique.",
-  // Premier écran refait le 25/11/2026 (choix d'Awad) : le titre dit ce que je fais, le nom passe au-dessus.
-  accroche: "Je conçois et développe des applications web complètes, testées et mises en ligne.",
-  sousAccroche: "De l'interface au serveur et à la base de données.",
-  // Preuves du premier écran, en langage client (25/11/2026) ; {enLigne} et {clients} sont calculés.
+    "Je conçois, développe et mets en ligne des applications web complètes : de l'interface au serveur et à la base de données, avec des tests et un déploiement automatique.",
+  // Portfolio tourné vers les missions freelance (décision d'Awad du 28/12/2026).
+  accroche: "Je conçois et développe des applications web fiables, performantes et prêtes pour la production.",
+  sousAccroche: "Développeur FullStack TypeScript, avec une expertise complémentaire en ingénierie d'agents IA.",
+  // Preuves du premier écran ; {clients} est calculé, stage exclu.
   preuvesHaut: [
-    "{enLigne} sites en ligne, dont {clients} pour des clients",
-    "Chaque modification vérifiée avant la mise en ligne",
-    "Jusqu'à 100/100 en vitesse sur l'outil de mesure de Google",
+    "{clients} projets clients à visiter en ligne",
+    "Code consultable sur GitHub",
+    "Tests automatisés et intégration continue",
   ],
-  // « Ce que vous obtenez » (25/11/2026) : bénéfices pour le client, chacun avec une preuve vérifiable.
-  // {seo}, {tests} et {projets} sont calculés depuis les données des projets.
-  avantages: {
-    titre: "Ce que vous obtenez",
-    sousTitre: "Un site professionnel, pensé pour vos visiteurs, pour Google et pour durer.",
+  disponibilite: "Missions freelance : forfait, TJM ou renfort d'équipe",
+  // Zones d'intervention, jamais un lieu de résidence (décision d'Awad du 28/12/2026).
+  lieu: "Interventions à Paris / Île-de-France · Full remote partout en France · Mobilité nationale",
+  cta: CTA,
+  ctaProjets: "Voir les projets réalisés",
+  offres: {
+    titre: "Trois façons de travailler ensemble",
+    sousTitre: "Créer, fiabiliser ou renforcer : on part de votre besoin, pas d'une liste de technologies.",
     liste: [
       {
-        cle: "rapide",
-        titre: "Un site rapide",
-        texte: "Il s'affiche en un instant, même sur téléphone : vos visiteurs restent.",
-        preuve: "Jusqu'à 100/100 en vitesse sur l'outil de mesure de Google",
+        titre: "Créer votre application web",
+        probleme: "Vous avez une idée ou un processus à outiller, et il vous faut une première version utilisable.",
+        solution:
+          "Je conçois et développe votre MVP ou votre application sur mesure, de l'interface à la base de données.",
+        perimetre: [
+          "Interface React ou Next.js, API et base de données",
+          "Comptes, rôles et back-office",
+          "Tests, intégration continue et mise en ligne",
+        ],
+        resultat: "Une application en ligne, que vous pouvez utiliser et faire évoluer.",
+        format: "Forfait sur un périmètre défini, ou TJM",
+        lien: "/contact/?demande=construire",
       },
       {
-        cle: "google",
-        titre: "Trouvé sur Google",
-        texte:
-          "Chaque page est préparée pour le référencement : titres, descriptions et aperçus pour les réseaux sociaux.",
-        preuve: "{seo} de mes sites ont 100/100 en référencement sur l'outil de Google",
+        titre: "Fiabiliser ou reprendre l'existant",
+        probleme: "Votre application est lente ou fragile, ou la personne qui l'a développée n'est plus disponible.",
+        solution: "J'analyse le code, je traite d'abord les risques, puis je corrige et j'améliore par étapes.",
+        perimetre: [
+          "Diagnostic du code, de la sécurité et des performances",
+          "Corrections, réorganisation du code et ajout de tests",
+          "Mises à jour, intégration continue et déploiement",
+        ],
+        resultat: "Un code corrigé et testé, que votre équipe peut reprendre.",
+        format: "Diagnostic, puis forfait ou TJM",
+        lien: "/contact/?demande=corriger",
       },
       {
-        cle: "securise",
-        titre: "Sécurisé",
-        texte: "Connexion HTTPS, serveur protégé et formulaires à l'abri des robots.",
-        preuve: "Protections contrôlées automatiquement à chaque mise en ligne de ce portfolio",
-      },
-      {
-        cle: "ecrans",
-        titre: "Parfait sur tous les écrans",
-        texte: "Téléphone, tablette ou ordinateur : le site s'adapte et reste agréable à utiliser.",
-        preuve: "Ce portfolio est testé automatiquement sur les moteurs Chromium, Firefox et WebKit via Playwright",
-      },
-      {
-        cle: "fiable",
-        titre: "Fiable",
-        texte: "Chaque modification est vérifiée automatiquement avant d'être mise en ligne : moins de pannes.",
-        preuve: "{tests} tests automatiques sur mes {projets} projets",
-      },
-      {
-        cle: "accessible",
-        titre: "Accessible à tous",
-        texte: "Lisible par tous, y compris par les personnes malvoyantes ou qui naviguent au clavier.",
-        preuve: "100/100 en accessibilité pour ce portfolio",
+        titre: "Renforcer votre équipe",
+        probleme: "Votre équipe a besoin d'un développeur TypeScript pour faire avancer le produit.",
+        solution: "Je prends en charge des fonctionnalités complètes, dans vos outils et selon vos conventions.",
+        perimetre: [
+          "Développement React, Next.js et Node.js",
+          "Tests, revues de code et pull requests",
+          "Correction de bugs et reprise de code existant",
+        ],
+        resultat: "Des fonctionnalités relues, testées et prêtes à être intégrées.",
+        format: "TJM, à distance ou sur site",
+        lien: "/contact/?demande=renforcer",
       },
     ],
+    bouton: "Parler de ce besoin",
   },
-  // « Vous êtes… » (26/11/2026) : juste sous le premier écran, chaque visiteur trouve son chemin.
-  // Parcours symétriques (28/11/2026, P1-1) : 3 accès directs par carte. Lien « cv » : CV français,
-  // affiché seulement si le PDF existe (EF-7), avec sa taille.
-  pourQui: {
-    titre: "Vous êtes…",
-    choix: [
-      {
-        pour: "Recruteur ou entreprise",
-        texte: "Vous cherchez un développeur Full Stack en CDI, en CDD ou pour une mission longue.",
-        bouton: "Voir mon profil",
-        lien: "/a-propos/",
-        accesTitre: "Accès directs pour les recruteurs",
-        acces: [
-          { texte: "Télécharger mon CV", lien: "cv" },
-          { texte: "Voir mes compétences", lien: "/a-propos/#competences" },
-          { texte: "Voir mes projets", lien: "/projets/" },
-        ],
-      },
-      {
-        pour: "Porteur de projet",
-        texte: "Vous voulez créer ou refaire un site, une boutique ou une application sur mesure.",
-        bouton: "Voir l'offre freelance",
-        lien: "#freelance",
-        accesTitre: "Accès directs pour les porteurs de projet",
-        acces: [
-          { texte: "Voir mes services", lien: "#services" },
-          { texte: "Voir ma méthode de travail", lien: "#methode" },
-          { texte: "Me contacter pour un projet", lien: "/contact/?demande=freelance" },
-        ],
-      },
-    ],
-  },
-  lieu: "Île-de-France",
-  disponibilite: "Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.",
   projets: {
-    titre: "Projets clients",
-    sousTitre: "Des sites réels, conçus et développés pour des clients, en ligne aujourd'hui.",
+    titre: "Projets réalisés",
+    sousTitre:
+      "{clients} projets clients, puis une plateforme réalisée pendant mon stage chez ACCORTEM. Pour chacun : un défi, la solution retenue et le site à visiter.",
     lien: "Voir tous les projets",
   },
-  chiffres: {
-    titre: "Preuves en chiffres",
-    note: "Tests : dernière CI de chaque projet, le 22 novembre 2026. Lighthouse : mesuré le 28 novembre 2026 (RepaTek : le 22 novembre 2026).",
-  },
-  // Bloc freelance repensé le 26/11/2026 (demande d'Awad) : deux parcours, premier site ou refonte,
-  // chacun avec ce qui compte pour un client (vitesse, Google, sécurité, accessibilité, téléphone).
-  freelance: {
-    titre: "Vous avez un projet de site ou d'application ?",
+  // Chaque niveau de preuve est nommé : pratique, laboratoire, prototype. Aucun agent livré à un client à ce jour.
+  // Sources : dépôt public agent-harness-lab (code et CI relus le 28/12/2026) et ce portfolio.
+  ia: {
+    titre: "AI Agent Engineering, en complément",
     texte:
-      "Entrepreneur, artisan, association ou PME : que ce soit votre tout premier site ou la refonte de l'actuel, je m'occupe de tout, de l'idée à la mise en ligne.",
-    realisationsTitre: "Ce que je réalise",
-    realisations: [
-      "Site vitrine",
-      "Réservation en ligne",
-      "Boutique en ligne",
-      "Application sur mesure",
-      "Back-office pour gérer votre activité",
-      "Refonte d'un site existant",
+      "Un agent IA peut annoncer une réussite et s'être trompé. Je travaille sur ce qui l'encadre : des règles, des limites et des contrôles fondés sur ce qui s'est réellement passé.",
+    niveaux: [
+      {
+        niveau: "Pratique",
+        titre: "Workflows encadrés",
+        texte:
+          "Pour mes propres besoins, j'organise des agents aux rôles séparés avec Claude Code : outils reliés par MCP, permissions limitées, garde-fous automatiques et journal des actions.",
+      },
+      {
+        niveau: "Laboratoire",
+        titre: "Agent Harness Lab",
+        texte:
+          "Un évaluateur déterministe en TypeScript strict : il valide les données, puis rend un verdict fondé sur des preuves. Une donnée manquante n'est jamais comptée comme une réussite. Il n'exécute pas encore d'agent.",
+        lien: { texte: "Voir le code du laboratoire", url: "https://github.com/AwadAhmedDev/agent-harness-lab" },
+      },
+      {
+        niveau: "Prototype en ligne",
+        titre: "Un site lisible par les agents",
+        texte:
+          "Ce portfolio propose un outil WebMCP en lecture seule et un résumé llms.txt. Un contrôle automatique vérifie qu'ils sont bien servis après chaque mise en ligne.",
+      },
     ],
-    etapesTitre: "Comment je travaille",
+    besoinsTitre: "Ce que nous pouvons étudier ensemble",
+    besoins: [
+      "Automatiser une tâche répétitive, avec une validation humaine",
+      "Encadrer des agents de développement : règles, permissions, contrôles",
+      "Mesurer la fiabilité d'un agent avant de lui confier plus",
+      "Relier un agent à vos outils, par API ou MCP",
+    ],
+    transparence:
+      "En toute transparence : ces travaux sont personnels. Je n'ai pas encore livré d'agent IA en production chez un client.",
+    bouton: "Parler d'une automatisation",
+  },
+  methode: {
+    titre: "Comment se déroule une mission",
     etapes: [
       {
-        titre: "Échange gratuit",
-        texte: "vous me présentez votre besoin ; si vous avez déjà un site, je l'analyse avant.",
-      },
-      { titre: "Devis", texte: "une solution, un prix et un délai clairs, sans surprise." },
-      {
-        titre: "Réalisation",
-        texte: "je développe et je teste ; vous suivez l'avancement et donnez votre avis.",
-      },
-      { titre: "Mise en ligne", texte: "votre site est en ligne et je vous montre comment le gérer." },
-    ],
-    parcours: [
-      {
-        titre: "Votre premier site ou application",
-        intro: "Vous partez de zéro ? Je vous accompagne à chaque étape.",
-        points: [
-          "Je vous aide à définir l'essentiel : objectifs, pages, fonctionnalités et budget",
-          "Je m'occupe de toute la technique : nom de domaine, hébergement, connexion sécurisée (HTTPS)",
-          "Rapide, sécurisé et accessible à tous dès le premier jour, sur téléphone comme sur ordinateur",
-          "Prêt pour Google : titres, descriptions et aperçus pour les réseaux sociaux",
-        ],
+        titre: "Appel de cadrage",
+        texte: "20 à 30 minutes pour comprendre votre besoin, vos contraintes et vos priorités.",
       },
       {
-        titre: "Vous avez déjà un site ?",
-        intro: "Il est lent, daté ou mal référencé ? Je le remets à niveau.",
-        points: [
-          "Je fais le point : vitesse, référencement, sécurité, accessibilité et affichage sur téléphone",
-          "Je le refais avec un design moderne, en gardant vos textes, vos images et votre identité",
-          "Plus sûr : connexion HTTPS, serveur protégé, formulaires à l'abri des robots",
-          "Votre place sur Google est préservée : les anciennes adresses mènent aux nouvelles pages",
-          "Changement d'hébergeur ou de nom de domaine si besoin",
-        ],
+        titre: "Proposition et périmètre",
+        texte: "Une solution, un périmètre et un format de collaboration, par écrit.",
+      },
+      {
+        titre: "Développement itératif",
+        texte: "Le travail avance par étapes, que vous pouvez tester et commenter.",
+      },
+      {
+        titre: "Mise en production et passation",
+        texte: "Mise en ligne, puis transmission du code et des accès.",
       },
     ],
-    // Ce qu'Awad inclut vraiment (décisions du 25/11/2026 : 1 mois de corrections, maintenance en option).
-    inclusTitre: "Inclus dans chaque projet",
-    inclus: [
-      "Mise en ligne, avec nom de domaine et hébergement configurés",
-      "Vitesse, sécurité et accessibilité contrôlées avant la livraison",
-      "Prise en main : je vous montre comment gérer votre site",
-      "1 mois de corrections offertes après la mise en ligne",
-    ],
-    // La maintenance n'est pas incluse : option payante, affichée à part pour éviter tout malentendu au devis.
-    option: "En option : maintenance après la livraison, selon vos besoins.",
-    // Bouton en bas du bloc (26/11/2026) : au moment où le client est convaincu.
-    rassurance: "Premier échange gratuit et sans engagement. Réponse sous 24 h.",
-    bouton: "Parlons de votre projet",
   },
-  rappel: "Un poste, une mission ou une question ? Je réponds sous 24 h.",
+  contact: {
+    titre: "Parlons de votre mission",
+    texte:
+      "Décrivez-moi votre besoin. Je vous répondrai pour organiser un premier échange de cadrage et déterminer les prochaines étapes.",
+    delai: "Réponse sous 24 à 48 h",
+  },
 };
 
 export const pageProjets = {
   titrePage: "Projets — Awad Dev",
   description:
-    "Six projets web : trois projets clients en ligne, un template SaaS et deux projets de formation. Technologies, rôle et preuves de qualité.",
+    "Six projets web : deux projets clients, une plateforme réalisée en stage, un template SaaS et deux projets de formation. Technologies, rôle et preuves de qualité.",
   titre: "Mes projets",
   intro:
-    "Trois projets clients en ligne, un projet personnel et deux projets de formation. Pour chacun : ce qu'il fait, mon rôle et ce qui prouve sa qualité.",
+    "Deux projets clients, une plateforme réalisée pendant un stage, un projet personnel et deux projets de formation. Pour chacun : ce qu'il fait, mon rôle et ce qui prouve sa qualité.",
   bas: "Un projet en tête ?",
 };
 
 export const aPropos = {
-  titrePage: "À propos — Awad Dev, développeur Full Stack JavaScript / TypeScript",
+  titrePage: "À propos — Awad Dev, développeur FullStack TypeScript freelance",
   description:
-    "Awad, développeur Full Stack JavaScript / TypeScript en Île-de-France : ce qu'il apporte aux entreprises et aux porteurs de projet, compétences et parcours.",
+    "Awad, développeur FullStack TypeScript freelance : sa façon de travailler, ses compétences et son parcours. Paris / Île-de-France et full remote en France.",
   // Refonte du 26/11/2026 (texte proposé par Awad, adapté) : chaque promesse a une preuve vérifiable.
   surtitre: "À propos",
   titre: "Je transforme un besoin en application web qui fonctionne.",
   presentation: [
-    "Je suis Awad, développeur Full Stack JavaScript / TypeScript (React, Next.js, Node.js). Basé en Île-de-France, je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
+    "Je suis Awad, développeur FullStack TypeScript freelance (React, Next.js, Node.js). J'interviens à Paris et en Île-de-France, et à distance partout en France. Je conçois des applications web sur mesure, de la base de données jusqu'à l'écran de vos utilisateurs.",
     "Mon objectif : allier rigueur technique et vision business. Avant d'écrire du code, je cherche à comprendre ce que le produit doit apporter, puis je livre une solution solide qui répond précisément au besoin.",
-    "Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai déjà livré {clients} projets pour des clients, tous en ligne aujourd'hui.",
+    "Titulaire du titre professionnel Développeur web et web mobile (Simplon.co, 2026), j'ai réalisé {clients} projets clients, en ligne aujourd'hui, et une plateforme pendant mon stage chez ACCORTEM.",
   ],
-  garantiesTitre: "Mes engagements",
-  garantiesSousTitre: "À mes clients comme à mes employeurs.",
+  garantiesTitre: "Ma façon de travailler",
+  garantiesSousTitre: "Les mêmes principes sur chaque mission.",
   garanties: [
     {
       titre: "Une maîtrise de bout en bout",
@@ -208,39 +180,38 @@ export const aPropos = {
     {
       titre: "Vos objectifs avant la technique",
       texte:
-        "Je traduis vos objectifs en fonctionnalités concrètes et je choisis la solution la plus simple qui marche : moins de coûts, une mise en ligne plus rapide, des utilisateurs satisfaits.",
+        "Je traduis vos objectifs en fonctionnalités concrètes et je choisis la solution la plus simple qui répond au besoin.",
       preuve: "Chaque fiche projet part du besoin du client : contexte, défis et solutions",
     },
     {
       titre: "Fiabilité et transparence",
-      texte:
-        "Code propre et versionné avec Git, tests automatisés, intégration continue. Je vous tiens informé à chaque étape et je m'engage sur un délai dès le devis.",
-      preuve: "{tests} tests automatiques sur mes {projets} projets",
+      texte: "Code propre et versionné avec Git, tests automatisés, intégration continue.",
+      preuve: "Les tests et contrôles de chaque projet sont détaillés dans sa fiche",
     },
   ],
   aideTitre: "Comment je peux vous aider",
   aide: [
     {
-      pour: "Entreprises et recruteurs",
-      contrat: "CDI, CDD ou mission longue",
+      pour: "Équipes techniques et agences",
+      contrat: "Renfort au TJM",
       points: [
         "Je m'intègre dans votre équipe : je lis le code existant et je respecte vos conventions.",
         "Je propose des choix d'architecture argumentés (React, Next.js, Node.js, TypeScript).",
         "Je développe des fonctionnalités complètes en autonomie, testées avant la mise en ligne.",
       ],
-      bouton: "Me proposer un poste",
-      lien: "/contact/?demande=poste",
+      bouton: CTA,
+      lien: "/contact/?demande=renforcer",
     },
     {
-      pour: "Porteurs de projet et startups",
-      contrat: "Freelance",
+      pour: "Entreprises, startups et porteurs de projet",
+      contrat: "Forfait ou TJM",
       points: [
         "Un MVP (première version de votre produit) pour tester votre marché rapidement.",
-        "La refonte d'un site ou d'une application existante.",
+        "La reprise, la correction ou la refonte d'une application existante.",
         "L'amélioration de la vitesse et du référencement de votre site.",
       ],
-      bouton: "Parlons de votre projet",
-      lien: "/contact/?demande=freelance",
+      bouton: "Parler de votre projet",
+      lien: "/contact/?demande=construire",
     },
   ],
   competencesTitre: "Compétences",
@@ -263,9 +234,9 @@ export const aPropos = {
   ],
   competencesNote:
     "Hors outils d'IA, je n'affiche que des technologies utilisées dans des projets que vous pouvez consulter.",
-  ia: "J'utilise ces outils d'IA pour concevoir, relire le code et écrire des tests. Je relis, je teste et je reste responsable de tout ce que je livre.",
+  ia: "J'utilise ces outils d'IA pour concevoir, relire le code et écrire des tests. Je relis, je teste et je reste responsable de tout ce que je livre. En parallèle, mon laboratoire public, Agent Harness Lab, étudie l'évaluation des agents de développement.",
   parcoursTitre: "Parcours",
-  rappel: "Un poste à pourvoir ou un projet à lancer ? Parlons-en.",
+  rappel: "Une mission à cadrer ? Parlons-en.",
   formation: {
     titre: "Titre professionnel « Développeur web et web mobile » — Simplon.co, obtenu en 2026",
     dates: "septembre 2025 – avril 2026",
@@ -317,29 +288,28 @@ export const aPropos = {
     },
     { date: "Octobre 2026", dateDebut: "2026-10", projets: [{ slug: "template-nextjs", note: "personnel" }] },
   ],
-  cvTexte: "CV disponible en français et en anglais.",
 };
 
 export const contact = {
   titrePage: "Contact — Awad Dev",
   description:
-    "Proposer un poste, une collaboration sur un projet web ou poser une question à Awad, développeur Full Stack JavaScript / TypeScript. Réponse sous 24 h.",
-  titre: "Me contacter",
+    "Décrivez votre besoin à Awad, développeur FullStack TypeScript freelance : création, reprise, automatisation ou renfort d'équipe. Réponse sous 24 à 48 h.",
+  titre: CTA,
   intro:
-    "Un poste en CDI ou CDD, une collaboration sur un projet web ou une simple question : écrivez-moi. Je réponds sous 24 h.",
+    "Décrivez-moi votre besoin. Je vous répondrai pour organiser un premier échange de cadrage et déterminer les prochaines étapes.",
   moyens: "Pour me joindre : ce formulaire ou LinkedIn.",
   // Page refaite le 25/11/2026 (demande d'Awad) : repères, étapes et formulaire dans une carte.
   reperes: [
-    { titre: "Réponse", texte: "Sous 24 h, par e-mail." },
-    { titre: "Disponibilité", texte: "Postes en CDI/CDD et collaborations sur des projets web." },
-    { titre: "Lieu", texte: "Île-de-France" },
+    { titre: "Réponse", texte: "Sous 24 à 48 h" },
+    { titre: "Missions", texte: "Forfait, TJM ou renfort d'équipe" },
+    { titre: "Zones", texte: "Paris / Île-de-France, full remote en France, mobilité nationale selon la mission" },
   ],
   etapes: {
     titre: "Comment ça se passe",
     liste: [
       "Vous m'écrivez avec ce formulaire ou sur LinkedIn.",
-      "Je vous réponds sous 24 h, par e-mail.",
-      "Nous échangeons sur votre poste ou votre projet.",
+      "Je vous réponds sous 24 à 48 h.",
+      "Nous organisons un appel de cadrage de 20 à 30 minutes.",
     ],
   },
   formulaireTitre: "Envoyer un message",
@@ -347,9 +317,11 @@ export const contact = {
     nom: "Votre nom",
     email: "Votre adresse e-mail",
     emailAide: "Pour que je puisse vous répondre.",
-    demande: "Votre demande",
-    demandes: ["Offre d'emploi", "Projet freelance", "Autre"],
-    message: "Votre message",
+    telephone: "Votre téléphone",
+    telephoneAide: "Facultatif. Exemple : 06 39 98 00 00 ou +33 6 39 98 00 00.",
+    demande: "Votre besoin",
+    demandes: ["Construire", "Corriger", "Optimiser", "Automatiser", "Intégrer", "Renforcer", "Autre"],
+    message: "Décrivez votre besoin",
     messageAide: "Entre 20 et 3 000 caractères.",
     accord: "J'accepte que mes données servent uniquement à répondre à ma demande.",
     accordLien: "En savoir plus",
@@ -358,13 +330,16 @@ export const contact = {
     obligatoire: "(obligatoire)",
   },
   messages: {
-    succes: "Merci, votre message est bien envoyé. Je vous réponds sous 24 h.",
+    succes: "Merci, votre message est bien envoyé. Je vous réponds sous 24 à 48 h.",
     vide: "Ce champ est obligatoire.",
+    refuse: "Ce champ n'a pas été accepté. Vérifiez-le, puis renvoyez le formulaire.",
     emailInvalide: "Cette adresse e-mail ne semble pas valide.",
+    telephoneInvalide: "Ce numéro ne semble pas valide. Exemple : 06 39 98 00 00.",
     tropCourt: "Votre message doit contenir au moins 20 caractères.",
     tropLong: "Votre message ne doit pas dépasser 3 000 caractères.",
     accord: "Merci de cocher la case pour que je puisse vous répondre.",
-    tropDeDemandes: "Vous avez envoyé plusieurs messages en peu de temps. Réessayez dans quelques minutes.",
+    tropDeDemandes:
+      "Votre message n'est pas parti : trop d'envois ont été reçus récemment. Réessayez plus tard, ou écrivez-moi sur LinkedIn.",
     echec: "Le message n'a pas pu être envoyé. Réessayez, ou écrivez-moi sur LinkedIn.",
   },
   sansJs: "Le formulaire a besoin de JavaScript. Vous pouvez aussi m'écrire sur LinkedIn.",
@@ -398,7 +373,7 @@ export const mentions = {
   donnees: {
     titre: "Données personnelles (formulaire de contact)",
     elements: [
-      "Données collectées : nom, adresse e-mail, type de demande, message.",
+      "Données collectées : nom, adresse e-mail, téléphone (facultatif), type de besoin, message.",
       "But : uniquement répondre à votre demande.",
       "Base : votre accord, donné en cochant la case du formulaire.",
       "Destinataire : Awad Ahmed. Le message est transmis par le service d'envoi d'e-mails Resend.",

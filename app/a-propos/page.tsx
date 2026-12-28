@@ -3,7 +3,7 @@ import { metaPage } from "@/lib/seo";
 import Link from "next/link";
 import { aPropos } from "@/content/pages";
 import { projetParSlug } from "@/content/projets";
-import { LiensCV } from "@/components/ui/LiensCV";
+import { CTA } from "@/content/site";
 import { Picture } from "@/components/Picture";
 import { IconeCoche } from "@/components/ui/icones";
 import { bouton, puce } from "@/components/ui/styles";
@@ -44,7 +44,7 @@ export default function APropos() {
                 Voir mes projets
               </Link>
               <Link href="/contact/" className={bouton.secondaire}>
-                Me contacter
+                {CTA}
               </Link>
             </div>
           </div>
@@ -173,16 +173,13 @@ export default function APropos() {
             </li>
           ))}
         </ol>
-        <div className="mt-10">
-          <LiensCV texte={a.cvTexte} />
-        </div>
       </section>
 
       <section aria-label="Contact" className="border-t border-border py-12">
         <div className="conteneur flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <p className="text-[clamp(22px,3vw,28px)] font-bold tracking-tight">{a.rappel}</p>
           <Link href="/contact/" className={bouton.principal}>
-            Me contacter
+            {CTA}
           </Link>
         </div>
       </section>

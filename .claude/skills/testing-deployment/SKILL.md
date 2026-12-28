@@ -28,13 +28,13 @@ Références : `docs/architecture.md` §7 (tests, budget) et §8 (déploiement),
 
 Build d'essai : `SITE_URL=https://example.invalid npm run build`. Workflows GitHub : **aucun pour l'instant** (`.github/` absent).
 
-Ces 25 + 29 tests concernent **le portfolio lui-même**. Le chiffre **185** est celui des tests des 6 projets présentés : il est vérifié par un test de `donnees.test.ts`, il ne se compte pas avec les tests du dépôt.
+Ces 25 + 29 tests concernent **le portfolio lui-même**. Les tests des 6 projets présentés (vérifiés projet par projet dans `donnees.test.ts`) ne se comptent pas avec eux, et leur total n'est plus affiché sur le site.
 
 ## Choisir le bon test
 
 | Changement | Test attendu |
 |---|---|
-| Données, textes, chiffres (`content/`, `lib/stats.ts`) | Vitest dans `donnees.test.ts` (total 185, ordre C14, slugs, variantes, aucun « junior » / « senior » / « @ ») |
+| Données, textes, chiffres (`content/`, `lib/stats.ts`) | Vitest dans `donnees.test.ts` (tests par projet, slugs, variantes, aucun « junior » / « senior » / « @ ») |
 | Règle de validation | Vitest **et** PHP, avec les mêmes cas des deux côtés |
 | Script de `scripts/` | Vitest dans `scripts.test.ts` (fonctions exportées) |
 | Comportement dans le navigateur (menu, thème, formulaire, focus) | E2E Playwright en CI, avec axe |

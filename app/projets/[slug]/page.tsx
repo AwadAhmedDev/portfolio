@@ -3,6 +3,7 @@ import { metaPage } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projetParSlug, projets, projetSuivant, type Projet } from "@/content/projets";
+import { CTA } from "@/content/site";
 import { ParcoursImages } from "@/components/projet/ParcoursImages";
 import { SchemaArchitecture } from "@/components/projet/SchemaArchitecture";
 import { SchemaTemplate } from "@/components/projet/SchemaTemplate";
@@ -205,12 +206,13 @@ export default async function FicheProjet({ params }: Props) {
             <h2 id="titre-similaire" className="text-[clamp(22px,3vw,28px)]">
               Vous avez un projet similaire&nbsp;?
             </h2>
-            <p className="mt-2 text-muted-foreground">
-              Site ou application sur mesure&#8239;: parlons de votre besoin. Premier échange gratuit.
-            </p>
+            <p className="mt-2 text-muted-foreground">Décrivez-moi votre besoin. Réponse sous 24 à 48&nbsp;h.</p>
           </div>
-          <Link href="/contact/?demande=freelance" className={`${bouton.principal} shrink-0 self-start md:self-center`}>
-            Parlons de votre projet
+          <Link
+            href="/contact/?demande=construire"
+            className={`${bouton.principal} shrink-0 self-start md:self-center`}
+          >
+            {CTA}
           </Link>
         </div>
       </section>
@@ -226,9 +228,6 @@ export default async function FicheProjet({ params }: Props) {
               <span className="text-[20px] font-bold text-foreground">{suivant.nom}</span>
             </span>
             <IconeFleche />
-          </Link>
-          <Link href="/contact/" className={bouton.principal}>
-            Me contacter
           </Link>
         </div>
       </section>

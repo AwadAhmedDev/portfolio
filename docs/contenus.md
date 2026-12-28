@@ -8,6 +8,35 @@
 
 ---
 
+## Mise à jour du 28/12/2026 : portfolio exclusivement freelance
+
+Décision d'Awad. **Cette section remplace** les textes plus bas quand ils diffèrent : en-tête et pied de page (§0), tout l'accueil (§1), introductions de Projets (§2), À propos (§4), Contact (§5) et données collectées (§6). Les anciens textes restent comme historique. Les textes exacts des pages sont dans `content/pages.ts` et ceux des fiches restent recopiés plus bas (§3) ; les règles ci-dessous sont contrôlées par `tests/unit/donnees.test.ts`.
+
+**Règles**
+- Aucune communication CDI, CDD, poste ou recruteur.
+- Zones : « Interventions à Paris / Île-de-France · Full remote partout en France · Mobilité nationale ». Jamais présentées comme un lieu de résidence.
+- Délai : « Réponse sous 24 à 48 h ». Aucun autre engagement ; la promesse d'un mois de corrections est retirée et non remplacée.
+- Aucun SIRET, aucune mention d'entreprise immatriculée, aucun prix.
+- Le total des tests n'est plus affiché : les preuves sont données projet par projet.
+- Métier affiché partout (titre, aperçu des réseaux, données structurées, pied de page) : **Développeur FullStack TypeScript freelance**. L'IA reste une expertise complémentaire, dans le sous-titre et dans sa section, jamais dans le titre.
+- Aucune promesse de suivi (« points réguliers », « versions régulières », « informé à chaque étape »).
+- On écrit « projets réalisés », jamais « livrés », pour l'ensemble des projets : I Make My World est encore vérifié par le client.
+- Projets clients : RepaTek et Talo-Same. I Make My World garde son badge « Projet client · stage chez ACCORTEM » et n'est pas compté dans les projets clients.
+
+**En-tête et pied de page** : bouton « Cadrer une mission » à la place du CV. Aucune page ne propose les CV : ils parlent encore de recherche d'emploi. Les deux PDF gardent leur adresse directe dans `/cv/`, qui reste publique.
+
+**Accueil**
+1. Grand titre : **Je conçois et développe des applications web fiables, performantes et prêtes pour la production.** Sous-titre : **Développeur FullStack TypeScript, avec une expertise complémentaire en ingénierie d'agents IA.** Boutons : **Cadrer une mission** · **Voir les projets réalisés**.
+2. **Trois façons de travailler ensemble** : créer votre application web ; fiabiliser ou reprendre l'existant ; renforcer votre équipe. Chaque offre dit le problème, la solution, le périmètre, le résultat et le format.
+3. **Projets réalisés** : RepaTek, Talo-Same, puis I Make My World, avec un défi et sa solution.
+4. **AI Agent Engineering, en complément** : trois niveaux de preuve (Pratique, Laboratoire, Prototype en ligne) et la limite, dite clairement : aucun agent IA livré en production chez un client. Aucun serveur MCP développé n'est annoncé.
+5. **Comment se déroule une mission** : appel de cadrage de 20 à 30 minutes ; proposition et périmètre ; développement itératif ; mise en production et passation.
+6. **Parlons de votre mission** : bouton **Cadrer une mission**.
+
+**Formulaire** : téléphone facultatif (8 à 15 chiffres) ; besoin facultatif : Construire · Corriger · Optimiser · Automatiser · Intégrer · Renforcer · Autre ; message : « Décrivez votre besoin ». Les mentions légales citent le téléphone.
+
+---
+
 ## 0. Éléments communs
 
 ### En-tête
@@ -196,18 +225,18 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
   - **Interface** : React 19, TypeScript, Vite, React Router, Tailwind CSS 4, shadcn/ui, React Hook Form, Zod
   - **Serveur** : Node.js, Express 5, MySQL, JWT, bcrypt, Helmet, Cloudflare R2, Resend
   - **Tests et mise en ligne** : Vitest, Supertest, Docker (environnement de développement), GitHub Actions, Hostinger
-- **Schéma d'architecture** : Interface (React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui) → API (Node.js, Express 5, authentification JWT) → Données (MySQL, images privées sur Cloudflare R2) → Services (Resend pour les e-mails)
+- **Schéma d'architecture** : Interface (React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui) → API (Node.js, Express 5, authentification JWT) → Données (MySQL, images sur Cloudflare R2) → Services (Resend pour les e-mails)
 - **Défis** :
   1. Chaque profil (créateur, expert, administrateur) doit n'accéder qu'à ce qui le concerne.
-  2. Les images déposées par les membres ne doivent pas être accessibles à tout le monde.
+  2. Les images déposées par les membres doivent être conservées hors du serveur du site.
   3. Une API ouverte sur Internet est exposée aux abus et aux attaques courantes.
-- **Choix techniques** :
-  - **Une API Express séparée de l'interface**, avec authentification par jeton (JWT).
-  - **Images stockées dans un espace privé Cloudflare R2**, servies uniquement par l'API.
+- **Choix techniques** *(corrigés le 28/12/2026 d'après le code du projet : le JWT identifie le compte, les droits viennent du contrôle du rôle ; les images sont servies sans connexion, donc jamais dites « privées »)* :
+  - **Droits contrôlés par l'API** : le serveur vérifie le rôle du compte et le propriétaire du contenu avant une action réservée.
+  - **Images stockées sur Cloudflare R2**, vérifiées puis servies par l'API.
   - **Protection de l'API** : limite de demandes et en-têtes de sécurité.
 - **Qualité** : 45 tests d'intégration (Vitest et Supertest) · TypeScript strict · intégration continue · Lighthouse ordinateur 99 / 96 / 100 / 100, mobile 94 / 96 / 100 / 100 *(mesuré le 28 novembre 2026)*.
 - Liens : **Voir le site**
-- Mention à la place du code : **Le code de ce projet client est privé. Je peux le présenter en entretien.**
+- Mention à la place du code : **Le code de ce projet client est privé. Je peux le présenter lors d'un échange.**
 
 ### 3.3 Talo-Same — `/projets/plateforme-editoriale/`
 

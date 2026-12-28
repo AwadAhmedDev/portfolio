@@ -1,9 +1,11 @@
 // Formulaire de contact : les états de design.md §5.3, avec un envoi simulé (aucun e-mail réel).
 import { expect, test, type Page } from "@playwright/test";
 import { contact } from "../../content/pages";
+import { CTA } from "../../content/site";
+import { DUREE_MIN_MS } from "../../lib/validation";
 
 const m = contact.messages;
-const MESSAGE = "Bonjour, je souhaite échanger sur un poste.";
+const MESSAGE = "Bonjour, je souhaite créer une application.";
 
 // Attend que React ait pris la main sur le formulaire : avant, la saisie et l'envoi sont perdus
 // (cause des échecs au hasard sous WebKit, plus lent à charger).
@@ -18,7 +20,7 @@ async function ouvrir(page: Page, adresse = "/contact/") {
 async function remplir(page: Page) {
   await page.getByLabel(/Votre nom/).fill("Camille");
   await page.getByLabel(/Votre adresse e-mail/).fill("camille@example.org");
-  await page.getByLabel(/Votre message/).fill(MESSAGE);
+  await page.getByLabel(/Décrivez votre besoin/).fill(MESSAGE);
   await page.getByRole("checkbox").check();
 }
 
@@ -56,12 +58,77 @@ test("envoi réussi : confirmation et formulaire vidé", async ({ page }) => {
   await expect(page.getByLabel(/Votre nom/)).toHaveValue("");
 });
 
+test("envoi rapide : le navigateur attend le délai du serveur, aucun message perdu", async ({ page }) => {
+  await simuler(page, 200, { ok: true });
+  await ouvrir(page);
+  await remplir(page);
+  const requete = page.waitForRequest("**/contact.php");
+  await envoyer(page);
+  expect((await requete).postDataJSON().duree).toBeGreaterThanOrEqual(DUREE_MIN_MS);
+  await expect(page.locator("form").getByRole("status")).toHaveText(m.succes);
+});
+
+test("champ caché rempli : aucun faux succès", async ({ page }) => {
+  await simuler(page, 200, { ok: true });
+  await ouvrir(page);
+  await remplir(page);
+  await page.locator("#site_web").evaluate((e) => ((e as HTMLInputElement).value = "x"));
+  await envoyer(page);
+  await expect(page.locator("form").getByRole("alert")).toContainText("n'a pas pu être envoyé");
+  await expect(page.locator("form").getByRole("status")).toHaveCount(0);
+  await expect(page.getByLabel(/Votre nom/)).toHaveValue("Camille");
+});
+
+test("refus du serveur (422) : message clair, focus sur le champ, saisie conservée", async ({ page }) => {
+  await simuler(page, 422, { erreur: "validation", champs: ["message", "demande"] });
+  await ouvrir(page, "/contact/?demande=corriger");
+  await remplir(page);
+  await envoyer(page);
+  await expect(page.locator("#demande-erreur")).toContainText(m.refuse);
+  await expect(page.locator("#message-erreur")).toContainText(m.refuse);
+  await expect(page.getByRole("radio", { name: "Construire" })).toBeFocused();
+  await expect(page.getByLabel(/Décrivez votre besoin/)).toHaveValue(MESSAGE);
+});
+
+test("« Cadrer une mission » depuis Contact efface le besoin coché, pas la saisie", async ({ page }) => {
+  await ouvrir(page, "/contact/?demande=automatiser");
+  await expect(page.getByRole("radio", { name: "Automatiser" })).toBeChecked();
+  await page.getByLabel(/Votre nom/).fill("Camille");
+  const cta = page.getByRole("banner").getByRole("link", { name: CTA });
+  await cta.click();
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await page.getByRole("radio", { name: "Corriger" }).check();
+  await cta.click();
+  await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  await expect(page.getByLabel(/Votre nom/)).toHaveValue("Camille");
+});
+
+// Régression du 28/12/2026 : boutons radio réduits à 4 px et texte hors du cadre sur petit mobile.
+test("« Votre besoin » : boutons de 20 px et texte dans le cadre, de 320 à 1 280 px", async ({ page }) => {
+  for (const largeur of [320, 360, 375, 390, 640, 768, 1024, 1280]) {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await page.goto("/contact/");
+    const choix = await page.getByRole("radio").evaluateAll((radios) =>
+      radios.map((r) => {
+        const cadre = r.closest("label")!;
+        const { width, height } = r.getBoundingClientRect();
+        return { width, height, x: cadre.getBoundingClientRect().x, deborde: cadre.scrollWidth > cadre.clientWidth };
+      }),
+    );
+    expect(choix).toHaveLength(contact.champs.demandes.length);
+    for (const c of choix) expect(c, `${largeur} px`).toMatchObject({ width: 20, height: 20, deborde: false });
+    if (largeur < 640) expect(new Set(choix.map((c) => c.x)).size, `une colonne à ${largeur} px`).toBe(1);
+  }
+});
+
 test("trop de demandes : alerte et saisie conservée", async ({ page }) => {
   await simuler(page, 429, { erreur: "trop" });
   await ouvrir(page);
   await remplir(page);
   await envoyer(page);
   await expect(page.locator("form").getByRole("alert")).toHaveText(m.tropDeDemandes);
+  await expect(page.getByLabel(/Décrivez votre besoin/)).toHaveValue(MESSAGE);
   await expect(page.getByLabel(/Votre nom/)).toHaveValue("Camille");
 });
 
@@ -71,22 +138,34 @@ test("envoi impossible : alerte avec lien LinkedIn et saisie conservée", async 
   await remplir(page);
   await envoyer(page);
   await expect(page.locator("form").getByRole("alert").getByRole("link", { name: "LinkedIn" })).toBeVisible();
-  await expect(page.getByLabel(/Votre message/)).toHaveValue(MESSAGE);
+  await expect(page.getByLabel(/Décrivez votre besoin/)).toHaveValue(MESSAGE);
 });
 
-test("?demande=freelance choisit « Projet freelance »", async ({ page }) => {
-  await ouvrir(page, "/contact/?demande=freelance");
-  await expect(page.getByRole("radio", { name: "Projet freelance" })).toBeChecked();
+test("téléphone facultatif : envoyé s'il est valide, erreur sous le champ sinon", async ({ page }) => {
+  await simuler(page, 200, { ok: true });
+  await ouvrir(page);
+  await remplir(page);
+  await page.getByLabel(/Votre téléphone/).fill("abc");
+  await envoyer(page);
+  await expect(page.locator("#telephone-erreur")).toContainText(m.telephoneInvalide);
+  await expect(page.getByLabel(/Votre téléphone/)).toBeFocused();
+  await page.getByLabel(/Votre téléphone/).fill("06 00 00 00 00");
+  const requete = page.waitForRequest("**/contact.php");
+  await envoyer(page);
+  expect((await requete).postDataJSON()).toMatchObject({ telephone: "06 00 00 00 00" });
+  await expect(page.locator("form").getByRole("status")).toHaveText(m.succes);
 });
 
-test("?demande=poste choisit « Offre d'emploi »", async ({ page }) => {
-  await ouvrir(page, "/contact/?demande=poste");
-  await expect(page.getByRole("radio", { name: "Offre d'emploi" })).toBeChecked();
-  await expect(page.getByRole("radio", { name: "Projet freelance" })).not.toBeChecked();
-});
+for (const choix of ["Construire", "Renforcer"])
+  test(`?demande=${choix.toLowerCase()} choisit « ${choix} »`, async ({ page }) => {
+    await ouvrir(page, `/contact/?demande=${choix.toLowerCase()}`);
+    await expect(page.getByRole("radio", { name: choix })).toBeChecked();
+  });
 
-test("?demande avec une valeur inconnue ne coche rien", async ({ page }) => {
-  await ouvrir(page, "/contact/?demande=constructor");
-  for (const nom of ["Offre d'emploi", "Projet freelance", "Autre"])
-    await expect(page.getByRole("radio", { name: nom })).not.toBeChecked();
-});
+// Anciens liens du site et valeurs inconnues : le formulaire s'ouvre, sans choix coché.
+for (const valeur of ["freelance", "poste", "constructor"])
+  test(`?demande=${valeur} ne coche rien`, async ({ page }) => {
+    await ouvrir(page, `/contact/?demande=${valeur}`);
+    await expect(page.getByRole("radio")).toHaveCount(contact.champs.demandes.length);
+    await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+  });

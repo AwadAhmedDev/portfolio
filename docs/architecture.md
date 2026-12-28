@@ -6,6 +6,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Le navigateur attend 3 secondes avant l'envoi, et n'affiche jamais de succès si le champ piège est rempli ; les contrôles du serveur ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## 1. Choix généraux
 
 | Domaine | Choix | Raison |
@@ -105,8 +107,8 @@ lighthouse: { date: "2026-11-22", ordinateur: { … }, mobile: { performance: 98
 // null = « Non relevé »
 ```
 
-- `lib/stats.ts` calcule le total des tests distincts (**185**) et son détail dans l'ordre validé **17 + 45 + 16 + 63 + 24 + 20** (C14). Cet ordre diffère de l'ordre d'affichage des projets (A2) : il est enregistré dans une petite liste à part (R9).
-- Un test unitaire bloque la CI si le total n'est plus 185.
+- `lib/stats.ts` calcule le nombre de projets clients (stage non compté). Le total des tests n'est plus affiché ni calculé depuis le 28/12/2026.
+- Un test unitaire bloque la CI si le nombre de tests d'un projet change : 17, 45, 16, 63, 24 et 20.
 - Tests de contenu : aucun « junior », « senior » ni « @ » dans les textes ; pas de lien « code » pour I Make My World ; pas de lien « site » pour le template ; mention d'équipe de Solidays présente ; aucun paiement en ligne annoncé pour RepaTek et I Make My World.
 - **Règle (R8)** : toute modification de texte se fait dans `contenus.md` **et** dans `content/`, dans le même commit.
 
@@ -192,13 +194,14 @@ Le formulaire envoie les données avec `fetch` (JSON) vers `/contact.php`, sur l
 **Champs**
 - Nom : 1 à 100 caractères (`mb_strlen`), sans caractère de contrôle.
 - E-mail : obligatoire, 254 caractères au plus, `filter_var(…, FILTER_VALIDATE_EMAIL)`.
-- « Votre demande » : facultatif (C16) ; si présent, une des 3 valeurs autorisées exactement.
+- « Votre besoin » : facultatif (C16) ; si présent, une des 7 valeurs autorisées exactement, ou un ancien choix, reçu comme « Autre ».
+- Téléphone : facultatif, 8 à 15 chiffres, 30 caractères au plus après nettoyage.
 - Message : 20 à 3 000 caractères.
 - Case d'accord : doit valoir `true`.
 - Champs inattendus : ignorés. Erreur de validation : **422**, avec la liste des champs en erreur, sans renvoyer leur contenu.
 
 **Anti-robots**
-- Champ piège rempli, ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré.
+- Champ piège rempli, ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré. Le formulaire attend lui-même ces 3 secondes : un visiteur rapide ne perd pas son message.
 - Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`.
 
 **Empreinte de l'adresse IP (HMAC)**
@@ -208,7 +211,7 @@ Le formulaire envoie les données avec `fetch` (JSON) vers `/contact.php`, sur l
 
 **Envoi**
 - Appel de l'API Resend en HTTPS avec curl : vérification du certificat activée, délai de 10 secondes au plus.
-- E-mail en texte brut ; l'objet et « Répondre à » sont nettoyés (aucun retour à la ligne) ; « Répondre à » = e-mail du visiteur, seulement s'il est valide.
+- E-mail en texte brut ; l'objet, le nom et « Répondre à » sont nettoyés (aucun retour à la ligne) ; « Répondre à » = e-mail du visiteur, seulement s'il est valide.
 - Échec de Resend : **502**, réponse générique au visiteur (« envoi impossible »), saisie conservée côté navigateur.
 - Le serveur ne conserve **aucun message**.
 
@@ -268,7 +271,7 @@ Ce qui aide les agents à lire le site sans changer ce que voit un visiteur. Tou
 | Étape | Outil | En local ? |
 |---|---|---|
 | Lint, format, types | ESLint, Prettier, `tsc` | Oui |
-| Tests unitaires (données, total de 185, règles de contenu, validation, scripts, images) | Vitest | Oui |
+| Tests unitaires (données, tests par projet, règles de contenu, validation, scripts, images) | Vitest | Oui |
 | Tests du script PHP | PHP en ligne de commande | Non (CI) |
 | Build et export | `next build` | Oui |
 | Empreintes CSP, budget JavaScript (§7.1) | `scripts/*.mjs` | Oui |

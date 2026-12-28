@@ -17,8 +17,8 @@ description: Développe ou modifie l'interface du portfolio d'Awad Ahmed (pages 
 |---|---|---|
 | `app/` | Routes, métadonnées, assemblage | **Aucun texte écrit en dur** : tout vient de `content/` |
 | `content/` | `projets.ts`, `site.ts`, `pages.ts` : seule source des textes et chiffres | Recopié **mot pour mot** de `contenus.md` (R8) |
-| `lib/` | `stats.ts` (185 tests, ordre C14), `seo.ts` (`SITE_URL`), `validation.ts`, `texte.tsx` (`riche()` pour le gras), `theme-script.ts` | Calculs, pas d'affichage |
-| `components/ui/` | `styles.ts` (bouton, lienTexte, badge, puce), `icones.tsx`, `Provisoire.tsx`, `LiensCV.tsx` | Styles partagés : réutiliser `styles.ts` avant d'écrire des classes |
+| `lib/` | `stats.ts` (nombre de projets clients), `seo.ts` (`SITE_URL`), `validation.ts`, `texte.tsx` (`riche()` pour le gras), `theme-script.ts` | Calculs, pas d'affichage |
+| `components/ui/` | `styles.ts` (bouton, lienTexte, badge, puce), `icones.tsx`, `Provisoire.tsx` | Styles partagés : réutiliser `styles.ts` avant d'écrire des classes |
 | `components/layout/` | `Header`, `Footer`, `NavLiens`*, `MobileMenu`*, `ThemeToggle`* | * = composant client |
 | `components/projet/` | `ProjectCard`, `SchemaVignette`, `SchemaTemplate`, `TableauLighthouse` | Variantes pilotées par les données du projet |
 | `components/contact/` | `ContactForm`* | Seul composant client métier |

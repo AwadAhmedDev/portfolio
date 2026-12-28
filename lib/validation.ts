@@ -3,13 +3,32 @@
 import { contact } from "@/content/pages";
 
 export const DEMANDES = contact.champs.demandes;
-export type Champ = "nom" | "email" | "demande" | "message" | "accord";
-export type Saisie = { nom: string; email: string; demande: string; message: string; accord: boolean };
+export type Champ = "nom" | "email" | "telephone" | "demande" | "message" | "accord";
+export type Saisie = {
+  nom: string;
+  email: string;
+  telephone: string;
+  demande: string;
+  message: string;
+  accord: boolean;
+};
 export type Erreurs = Partial<Record<Champ, string>>;
 
 const longueur = (s: string) => [...s].length; // compte les caractères, pas les octets (comme mb_strlen)
 const CONTROLE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Durée minimale de remplissage exigée par le serveur (anti-robots) : même valeur dans ContactHandler.php.
+export const DUREE_MIN_MS = 3000;
+// Numéro copié d'une page ou d'un carnet d'adresses : caractères invisibles retirés, toute espace ou tout tiret ramené
+// à sa forme simple. Un retour à la ligne reste refusé. Même nettoyage dans ContactHandler.php.
+export const nettoyerTelephone = (s: string) =>
+  s
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/gu, "")
+    .replace(/[\t\p{Zs}]/gu, " ")
+    .replace(/\p{Pd}/gu, "-")
+    .trim();
+// 8 à 15 chiffres, avec espaces, points, tirets ou parenthèses. Même règle dans ContactHandler.php.
+const TELEPHONE = /^\(?\+?(?:[ .()-]*[0-9]){8,15}[ .()-]*$/;
 
 export function valider(s: Saisie): Erreurs {
   const m = contact.messages;
@@ -22,7 +41,10 @@ export function valider(s: Saisie): Erreurs {
   if (!email) e.email = m.vide;
   else if (longueur(email) > 254 || !EMAIL.test(email)) e.email = m.emailInvalide;
 
-  if (s.demande && !DEMANDES.includes(s.demande)) e.demande = m.vide;
+  const telephone = nettoyerTelephone(s.telephone);
+  if (telephone && (longueur(telephone) > 30 || !TELEPHONE.test(telephone))) e.telephone = m.telephoneInvalide;
+
+  if (s.demande && !DEMANDES.includes(s.demande)) e.demande = m.refuse;
 
   const message = s.message.trim();
   if (!message) e.message = m.vide;

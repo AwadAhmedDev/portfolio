@@ -26,16 +26,17 @@ Ordre de priorité en cas d'écart : `contenus.md` pour les textes, maquettes et
 
 ## Méthode
 
-1. **Reformuler** la demande en une phrase : qui en a besoin (recruteur, développeur ou CTO, entrepreneur ou PME) et pour quoi faire.
+1. **Reformuler** la demande en une phrase : qui en a besoin (CTO ou équipe technique, agence, startup, entrepreneur ou PME ; le site vise des missions freelance, jamais un emploi salarié) et pour quoi faire.
 2. **Rattacher** chaque point à une exigence existante (EF, ENF, décision). S'il n'y en a pas, c'est une **suggestion**, pas une exigence.
 3. **Chercher les conflits** avec les décisions validées. Pièges connus :
-   - site **100 % en français** ; seul le CV existe en anglais et en allemand (EF-8) ;
+   - site **100 % en français** ; seul le CV existe en anglais (EF-8), et aucune page ne propose les CV depuis le 28/12/2026 ;
    - jamais « junior », « senior » ni nombre d'années d'expérience ;
    - aucune adresse e-mail d'Awad nulle part ; pour lui, seul le nom « Awad Ahmed » ;
    - noms des clients et coéquipiers cités seulement avec leur accord (déjà donné pour ceux de `contenus.md`) ;
    - aucun paiement en ligne annoncé pour RepaTek et I Make My World ;
    - les 6 projets, leur ordre (A2) et leurs badges sont figés ;
-   - « 185 tests » = tests distincts des 6 projets ; à ne pas confondre avec les tests du portfolio lui-même ;
+   - « 185 tests » (tests distincts des 6 projets) n'est plus affiché : les preuves sont données projet par projet ;
+   - missions freelance uniquement ; l'IA est complémentaire ; seul engagement : réponse sous 24 à 48 h (`contenus.md`, « Mise à jour du 28/12/2026 ») ;
    - site statique (D1) : pas de serveur Node.js, pas de compte, pas de base de données côté site ;
    - budget de 150 Ko de JavaScript par page.
 4. **Lister les ambiguïtés** : ce qui manque pour écrire un critère vérifiable (texte exact, donnée, ressource, comportement).

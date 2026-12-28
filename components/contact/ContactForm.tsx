@@ -1,31 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { contact } from "@/content/pages";
 import { liens } from "@/content/site";
 import { bouton } from "@/components/ui/styles";
-import { DEMANDES, retirerErreurCorrigee, valider, type Champ, type Erreurs, type Saisie } from "@/lib/validation";
+import {
+  DEMANDES,
+  DUREE_MIN_MS,
+  retirerErreurCorrigee,
+  valider,
+  type Champ,
+  type Erreurs,
+  type Saisie,
+} from "@/lib/validation";
 
 type Etat = "normal" | "envoi" | "succes" | "trop" | "echec";
-const VIDE: Saisie = { nom: "", email: "", demande: "", message: "", accord: false };
-const ORDRE: Champ[] = ["nom", "email", "demande", "message", "accord"];
+const VIDE: Saisie = { nom: "", email: "", telephone: "", demande: "", message: "", accord: false };
+const ORDRE: Champ[] = ["nom", "email", "telephone", "demande", "message", "accord"];
 const c = contact.champs;
 const m = contact.messages;
 
 const champ =
   "mt-2 w-full rounded-[10px] border border-input bg-card px-3 text-foreground aria-[invalid=true]:border-2 aria-[invalid=true]:border-destructive read-only:opacity-100";
 
-// « Parlons de votre projet » mène ici avec ?demande=freelance (P4), « Me proposer un poste » avec ?demande=poste :
-// la demande est pré-cochée. Lu dans l'adresse, jamais au build ; une autre valeur ne coche rien.
-const PRESELECTION = new Map([
-  ["freelance", "Projet freelance"],
-  ["poste", "Offre d'emploi"],
-]);
+// Les offres mènent ici avec ?demande=construire, corriger, renforcer ou automatiser : le besoin est pré-coché.
+// Lu dans l'adresse, jamais au build ; une autre valeur, dont les anciens liens freelance et poste, ne coche rien.
 const sansAbonnement = () => () => {};
-const demandeDeLAdresse = () => PRESELECTION.get(new URLSearchParams(location.search).get("demande") ?? "") ?? "";
+const demandeDeLAdresse = () => {
+  const voulue = new URLSearchParams(location.search).get("demande");
+  return DEMANDES.find((d) => d.toLowerCase() === voulue) ?? "";
+};
 const auBuild = () => "";
 // Durée de remplissage, lue seulement au moment de l'envoi (dans le gestionnaire, jamais au rendu).
 const depuis = (debut: number) => Date.now() - debut;
+// Champ refusé par le serveur alors que le navigateur l'avait accepté.
+const refus: Erreurs = { email: m.emailInvalide, telephone: m.telephoneInvalide, accord: m.accord };
 
 function Erreur({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -50,6 +60,12 @@ export function ContactForm() {
 
   useEffect(() => {
     ouverture.current = Date.now(); // temps minimum de remplissage contrôlé par le serveur
+    // Un lien vers /contact/ suivi depuis cette page (« Cadrer une mission ») efface le besoin coché, pas la saisie.
+    const effacerBesoin = (ev: MouseEvent) => {
+      if ((ev.target as Element).closest('a[href="/contact/"]')) setDemandeChoisie("");
+    };
+    document.addEventListener("click", effacerBesoin);
+    return () => document.removeEventListener("click", effacerBesoin);
   }, []);
 
   const envoiEnCours = etat === "envoi";
@@ -63,35 +79,45 @@ export function ContactForm() {
     corriger("demande", { ...saisie, demande: d });
   };
 
+  function allerALaPremiere(e: Erreurs): boolean {
+    const premier = ORDRE.find((k) => e[k]);
+    if (premier) formRef.current?.querySelector<HTMLElement>(`[name="${premier}"]`)?.focus();
+    return !!premier;
+  }
+
   async function envoyer(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const e = valider(saisie);
     setErreurs(e);
-    const premier = ORDRE.find((k) => e[k]);
-    if (premier) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${premier}"]`)?.focus();
-      return;
-    }
+    if (allerALaPremiere(e)) return setEtat("normal");
     setEtat("envoi");
     const piege = (formRef.current?.elements.namedItem("site_web") as HTMLInputElement | null)?.value ?? "";
+    // Le serveur écarte sans le dire un envoi trop rapide (robots) : on attend, pour ne perdre aucun vrai message.
+    const attente = DUREE_MIN_MS - depuis(ouverture.current);
+    if (attente > 0) await new Promise((fin) => setTimeout(fin, attente + 50));
     try {
       const rep = await fetch("/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...saisie, site_web: piege, duree: depuis(ouverture.current) }),
       });
-      if (rep.ok) {
+      if (rep.ok && piege)
+        setEtat("echec"); // champ caché rempli (extension du navigateur) : rien n'a été envoyé
+      else if (rep.ok) {
         setChamps(VIDE);
-        setDemandeChoisie(null);
+        setDemandeChoisie("");
         setEtat("succes");
       } else if (rep.status === 429) setEtat("trop");
       else if (rep.status === 422) {
         const corps = (await rep.json().catch(() => ({}))) as { champs?: Champ[] };
         const serveur: Erreurs = {};
-        for (const k of corps.champs ?? [])
-          serveur[k] = k === "email" ? m.emailInvalide : k === "accord" ? m.accord : m.vide;
-        setErreurs(serveur);
-        setEtat("normal");
+        for (const k of ORDRE) if (corps.champs?.includes(k)) serveur[k] = refus[k] ?? m.refuse;
+        // Rendu immédiat : les champs doivent être réactivés avant de recevoir le focus.
+        flushSync(() => {
+          setErreurs(serveur);
+          setEtat("normal");
+        });
+        if (!allerALaPremiere(serveur)) setEtat("echec");
       } else setEtat("echec");
     } catch {
       setEtat("echec");
@@ -105,26 +131,6 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={envoyer} noValidate aria-busy={envoiEnCours} className="flex flex-col gap-6">
-      {etat === "succes" && (
-        <p role="status" className="rounded-[10px] bg-ok-bg p-4 font-medium text-ok-fg">
-          {m.succes}
-        </p>
-      )}
-      {etat === "trop" && (
-        <p role="alert" className="rounded-[10px] bg-error-bg p-4 font-medium text-error-fg">
-          {m.tropDeDemandes}
-        </p>
-      )}
-      {etat === "echec" && (
-        <p role="alert" className="rounded-[10px] bg-error-bg p-4 font-medium text-error-fg">
-          {m.echec.replace("LinkedIn.", "")}
-          <a href={liens.linkedin} className="underline underline-offset-4">
-            LinkedIn
-          </a>
-          .
-        </p>
-      )}
-
       <div>
         <label htmlFor="nom" className="font-semibold">
           {c.nom} {c.obligatoire}
@@ -168,6 +174,29 @@ export function ContactForm() {
         <Erreur id="email-erreur" message={erreurs.email} />
       </div>
 
+      <div>
+        <label htmlFor="telephone" className="font-semibold">
+          {c.telephone}
+        </label>
+        <p id="telephone-aide" className="text-[14px] text-muted-foreground">
+          {c.telephoneAide}
+        </p>
+        <input
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autoComplete="tel"
+          maxLength={30}
+          value={saisie.telephone}
+          onChange={(e) => maj("telephone", e.target.value)}
+          readOnly={envoiEnCours}
+          aria-invalid={!!erreurs.telephone}
+          aria-describedby={aide("telephone", c.telephoneAide)}
+          className={`${champ} h-12`}
+        />
+        <Erreur id="telephone-erreur" message={erreurs.telephone} />
+      </div>
+
       <fieldset aria-describedby={erreurs.demande ? "demande-erreur" : undefined}>
         <legend className="font-semibold">{c.demande}</legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -183,7 +212,7 @@ export function ContactForm() {
                 checked={saisie.demande === d}
                 onChange={() => choisirDemande(d)}
                 disabled={envoiEnCours}
-                className="controle rounded-full"
+                className="controle shrink-0 rounded-full"
               />
               {d}
             </label>
@@ -244,6 +273,22 @@ export function ContactForm() {
         </a>
         <Erreur id="accord-erreur" message={erreurs.accord} />
       </div>
+
+      {/* Résultat à côté du bouton : visible sans remonter en haut du formulaire. */}
+      {etat === "succes" && (
+        <p role="status" className="rounded-[10px] bg-ok-bg p-4 font-medium text-ok-fg">
+          {m.succes}
+        </p>
+      )}
+      {(etat === "trop" || etat === "echec") && (
+        <p role="alert" className="rounded-[10px] bg-error-bg p-4 font-medium text-error-fg">
+          {(etat === "trop" ? m.tropDeDemandes : m.echec).replace("LinkedIn.", "")}
+          <a href={liens.linkedin} className="underline underline-offset-4">
+            LinkedIn
+          </a>
+          .
+        </p>
+      )}
 
       <div>
         <button type="submit" className={bouton.principal} disabled={envoiEnCours}>

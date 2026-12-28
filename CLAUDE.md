@@ -4,8 +4,10 @@ Instructions générales pour toute intervention de Claude sur ce dépôt.
 
 ## 1. Contexte et objectif
 
-Portfolio professionnel d'Awad, développeur Full Stack JavaScript / TypeScript, publié sous le nom « Awad Dev ». Le site n'emploie ni « junior » ni « senior » et n'annonce aucun nombre d'années d'expérience.
-Objectif : présenter ses projets réels (avec un lien vers le site en ligne et vers le code quand ils existent), ses compétences et son parcours, et permettre de le contacter.
+Portfolio professionnel d'Awad, développeur FullStack TypeScript freelance, publié sous le nom « Awad Dev ». Le site n'emploie ni « junior » ni « senior » et n'annonce aucun nombre d'années d'expérience.
+Objectif : présenter ses projets réels (avec un lien vers le site en ligne et vers le code quand ils existent), ses compétences et son parcours, et amener des clients à cadrer une mission avec lui.
+
+**Positionnement (décision d'Awad du 28/12/2026)** : missions freelance uniquement, jamais CDI, CDD ni recruteur. Paris / Île-de-France, full remote en France et mobilité nationale sont des zones d'intervention, pas un lieu de résidence. L'ingénierie d'agents IA est une expertise complémentaire, jamais au même niveau que le FullStack ; aucun agent livré en production chez un client. Seul engagement affiché : réponse sous 24 à 48 h. Aucun SIRET ni entreprise annoncée comme immatriculée. Règles complètes : `docs/contenus.md`, « Mise à jour du 28/12/2026 ».
 
 Le portfolio est un projet séparé : il ne modifie pas les dépôts des projets qu'il présente, sauf demande explicite d'Awad.
 
@@ -37,7 +39,7 @@ Le projet avance par phases, dans cet ordre :
 - **Signaler les incertitudes** et poser la question quand une information manque.
 - **Code simple, sécurisé et maintenable** : pas de dépendance, d'abstraction ou de fonctionnalité dont on n'a pas besoin.
 - **Expliquer avant d'agir** et attendre l'accord d'Awad pour toute action visible : création de dépôt, commit, push, publication, déploiement, achat.
-- **Confidentialité** : nom public **« Awad Dev »** (titres, pied de page) et **« Awad »** dans les phrases (décision d'Awad du 26/11/2026) ; le nom complet « Awad Ahmed » n'apparaît sur le site que dans les mentions légales (éditeur et destinataire des données du formulaire), où la loi l'exige, et dans les CV en PDF (`public/cv/`), sous la forme « Awad AHMED » (décision d'Awad du 29/11/2026, qui remplace « Awad Ahmed Roubah » du 28/11/2026). Les autres noms (clients, coéquipiers) sont cités seulement avec leur accord. Aucune adresse e-mail personnelle, aucun secret, aucun token dans le code, le site ou les commits.
+- **Confidentialité** : nom public **« Awad Dev »** (titres, pied de page) et **« Awad »** dans les phrases (décision d'Awad du 26/11/2026) ; le nom complet « Awad Ahmed » n'apparaît sur le site que dans les mentions légales (éditeur et destinataire des données du formulaire), où la loi l'exige, et dans les CV en PDF (`public/cv/`, sans lien depuis le site depuis le 28/12/2026), sous la forme « Awad AHMED » (décision d'Awad du 29/11/2026, qui remplace « Awad Ahmed Roubah » du 28/11/2026). Les autres noms (clients, coéquipiers) sont cités seulement avec leur accord. Aucune adresse e-mail personnelle, aucun secret, aucun token dans le code, le site ou les commits.
 - Répondre en français, avec des mots simples.
 
 ## 5. Contraintes matérielles

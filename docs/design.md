@@ -7,6 +7,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : l'accueil (§5.1) et le formulaire (§5.3) ont changé de structure ; couleurs, polices et composants restent les mêmes. Le total de 185 tests (§5.1, §7.1) n'est plus affiché, et `?demande=freelance` (§5.3) ne coche plus rien. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## 1. Synthèse
 
 - **Sources à lire ensemble** : ce document, les maquettes du canevas et les documents de référence (`product-discovery.md`, `requirements.md`, `sitemap.md`, `user-flows.md`, `contenus.md`, `architecture.md`).

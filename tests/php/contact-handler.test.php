@@ -26,7 +26,7 @@ function serveur(array $plus = []): array
 }
 function corps(array $plus = []): string
 {
-    return json_encode($plus + ['nom' => 'Camille', 'email' => 'camille@example.org', 'demande' => '', 'message' => 'Bonjour, je souhaite échanger sur un poste.', 'accord' => true, 'site_web' => '', 'duree' => 8000]);
+    return json_encode($plus + ['nom' => 'Camille', 'email' => 'camille@example.org', 'demande' => '', 'message' => 'Bonjour, je souhaite créer une application.', 'accord' => true, 'site_web' => '', 'duree' => 8000]);
 }
 function nouveau(array $config, int $statutResend = 200, ?array &$envois = null, ?array &$journal = null, int $t = 1_000_000): ContactHandler
 {
@@ -62,12 +62,29 @@ verifier('422 avec la liste des champs', $r[0] === 422 && $r[1]['champs'] === ['
 verifier('message de 20 caractères accentués accepté', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'message' => str_repeat('é', 20), 'accord' => true])[0] === []);
 verifier('message de 3001 caractères refusé', in_array('message', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'message' => str_repeat('é', 3001), 'accord' => true])[0], true));
 verifier('accord en texte refusé (doit être true)', in_array('accord', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'message' => str_repeat('a', 30), 'accord' => 'true'])[0], true));
-verifier('demande facultative acceptée', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'demande' => 'Projet freelance', 'message' => str_repeat('a', 30), 'accord' => true])[0] === []);
+verifier('demande facultative acceptée', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'demande' => 'Construire', 'message' => str_repeat('a', 30), 'accord' => true])[0] === []);
+$tel = fn ($t) => in_array('telephone', ContactHandler::valider(['nom' => 'A', 'email' => 'a@b.fr', 'telephone' => $t, 'message' => str_repeat('a', 30), 'accord' => true])[0], true);
+// Mêmes numéros vérifiés par tests/unit/validation.test.ts.
+$telephones = json_decode((string) file_get_contents(__DIR__ . '/../telephones.json'), true);
+foreach (['', null, ...$telephones['acceptes']] as $t) {
+    verifier('téléphone accepté : ' . json_encode($t), !$tel($t));
+}
+foreach ($telephones['refuses'] as $t) {
+    verifier('téléphone refusé : ' . json_encode($t), $tel($t));
+}
+[$champs, $valeurs] = ContactHandler::valider(['nom' => "\u{A0}Camille\u{202F}", 'email' => "camille@example.org\u{A0}"]);
+verifier('espaces insécables retirées autour du nom et de l\'e-mail', !array_intersect(['nom', 'email'], $champs) && $valeurs['nom'] === 'Camille' && $valeurs['email'] === 'camille@example.org');
+verifier('nom fait seulement d\'espaces insécables refusé', in_array('nom', ContactHandler::valider(['nom' => "\u{A0}\u{202F}"])[0], true));
+foreach (['Projet freelance', "Offre d'emploi"] as $ancien) {
+    [$champs, $valeurs] = ContactHandler::valider(['demande' => $ancien]);
+    verifier("ancien choix reçu comme « Autre » : $ancien", !in_array('demande', $champs, true) && $valeurs['demande'] === 'Autre');
+}
 
 // Anti-injection dans l'e-mail
-$e = ContactHandler::email(['nom' => "Camille\r\nBcc: x@y.z", 'email' => "a@b.fr\nBcc: x@y.z", 'demande' => '', 'message' => 'texte']);
+$e = ContactHandler::email(['nom' => "Camille\r\nBcc: x@y.z\u{2028}Besoin : faux\u{85}Autre", 'email' => "a@b.fr\nBcc: x@y.z", 'telephone' => '', 'demande' => '', 'message' => 'texte']);
 verifier('objet sans retour à la ligne', !preg_match('/[\r\n]/', $e['subject']));
 verifier('Répondre à sans retour à la ligne', !preg_match('/[\r\n]/', $e['reply_to']));
+verifier('nom sur une seule ligne dans le texte', str_starts_with($e['text'], "Nom : Camille Bcc: x@y.z Besoin : faux Autre\nE-mail : "));
 
 // Envoi réussi et limites de demandes (3 par 10 min, R10)
 $h = nouveau($config, 200, $envois);
@@ -78,6 +95,9 @@ $r = $h->traiter(serveur(), corps());
 verifier('4e envoi en 10 min : 429 + Retry-After', $r[0] === 429 && (int) $r[2]['Retry-After'] > 0);
 verifier('autre adresse IP non bloquée', $h->traiter(serveur(['REMOTE_ADDR' => '198.51.100.9']), corps())[0] === 200);
 verifier('4 e-mails envoyés au total', count($envois) === 4);
+verifier('téléphone absent noté « — »', str_contains($envois[0]['text'], "Téléphone : —\n"));
+$h->traiter(serveur(['REMOTE_ADDR' => '198.51.100.10']), corps(['telephone' => "\u{A0}06\u{202F}00 00 00 00\u{A0}", 'demande' => 'Intégrer']));
+verifier('téléphone et besoin transmis', str_contains($envois[4]['text'], "Téléphone : 06 00 00 00 00\nBesoin : Intégrer\n"));
 
 // IP jamais stockée en clair
 $db = new PDO('sqlite::memory:');

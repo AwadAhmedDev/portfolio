@@ -1,36 +1,31 @@
+import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as pages from "@/content/pages";
 import { projets } from "@/content/projets";
 import * as site from "@/content/site";
 import { frise } from "@/lib/frise";
-import {
-  detailTests,
-  executionsCI,
-  nbClientsEnLigne,
-  nbProjetsEnLigne,
-  nbSites100Ordinateur,
-  nbSitesSeo100,
-  totalTestsDistincts,
-} from "@/lib/stats";
+import { nbClientsEnLigne, remplir } from "@/lib/stats";
 
 describe("chiffres officiels (design.md §7.1)", () => {
-  it("185 tests distincts au total", () => {
-    expect(totalTestsDistincts()).toBe(185);
+  // Chaque fiche affiche ses propres tests ; aucun total n'est affiché sur le site (28/12/2026).
+  it("tests distincts de chaque projet", () => {
+    const distincts = projets.map((p) => [
+      p.slug,
+      (p.tests.unitaires ?? 0) + (p.tests.integration ?? 0) + (p.tests.scenariosE2E ?? 0),
+    ]);
+    expect(Object.fromEntries(distincts)).toEqual({
+      repatek: 17,
+      "i-make-my-world": 45,
+      "plateforme-editoriale": 16,
+      emateriel: 63,
+      solidays: 24,
+      "template-nextjs": 20,
+    });
   });
-  it("détail dans l'ordre validé C14", () => {
-    expect(detailTests()).toEqual([17, 45, 16, 63, 24, 20]);
-  });
-  it("le template compte 20 tests distincts et 27 exécutions", () => {
-    const t = projets.find((p) => p.slug === "template-nextjs")!;
-    expect(executionsCI(t)).toBe(27);
-  });
-  it("5 projets en ligne et 2 sites à 100 / 100 sur ordinateur", () => {
-    expect(nbProjetsEnLigne()).toBe(5);
-    expect(nbSites100Ordinateur()).toBe(2);
-  });
-  it("preuves de l'accueil : 3 sites clients en ligne, 4 sites à 100/100 en référencement", () => {
-    expect(nbClientsEnLigne()).toBe(3);
-    expect(nbSitesSeo100()).toBe(4);
+  it("2 projets clients en ligne (stage non compté), repris dans les textes", () => {
+    expect(nbClientsEnLigne()).toBe(2);
+    expect(remplir("{clients} projets")).toBe("2 projets");
+    expect(remplir(JSON.stringify([pages.accueil, pages.aPropos]))).not.toMatch(/\{\w+\}/);
   });
 });
 
@@ -147,18 +142,73 @@ describe("règles de contenu (requirements.md)", () => {
       expect(p).not.toMatch(/paiement/);
     }
   });
-  it("positionnement de l'accueil aligné sur le CV et LinkedIn (02/12/2026)", () => {
-    const phrase = "Ouvert aux postes en CDI/CDD et aux collaborations sur des projets web.";
-    expect(pages.accueil.disponibilite).toBe(phrase);
-    expect(pages.accueil.description).toContain(phrase);
-    expect(`${pages.accueil.disponibilite} ${pages.accueil.description}`).not.toMatch(/freelance/i);
+  // Décision d'Awad du 28/12/2026 : portfolio exclusivement freelance.
+  const affiche = JSON.stringify([projets, pages, site])
+    .replace(/[\u00a0\u202f]/g, " ")
+    .replace(/"\w+":/g, ""); // sans les noms des clés
+  it("aucune communication salariée : ni CDI, ni CDD, ni poste, ni recruteur", () => {
+    expect(affiche).not.toMatch(/\bCDI\b|\bCDD\b|recruteur|employeur|offre d'emploi|un poste|entretien/i);
   });
-  it("positionnement de la page Contact aligné sur l'accueil (02/12/2026)", () => {
-    const { description, intro, reperes } = pages.contact;
-    expect(reperes.find((r) => r.titre === "Disponibilité")?.texte).toBe(
-      "Postes en CDI/CDD et collaborations sur des projets web.",
+  // Textes écrits hors de content/ : pages, composants, WebMCP et README.
+  it("mêmes interdits dans les textes hors de content/", () => {
+    const fichiers = [...globSync("{app,components}/**/*.{ts,tsx}"), "public/webmcp.js", "README.md"];
+    expect(fichiers.length).toBeGreaterThan(20);
+    for (const f of fichiers)
+      expect(readFileSync(f, "utf8").replace(/[\u00a0\u202f]|&nbsp;/g, " "), f).not.toMatch(
+        /\bCDI\b|\bCDD\b|recruteur|un poste|entretien|sous 24 h|185 tests|AI Agent Engineer\b|projets? livrés?|siret|quimper/i,
+      );
+  });
+  it("titre : FullStack seul ; l'IA reste dans le sous-titre et sa section", () => {
+    expect(pages.accueil.titrePage).toBe("Développeur FullStack TypeScript freelance — Awad Dev");
+    expect(affiche).not.toMatch(/AI Agent Engineer\b/);
+    expect(pages.accueil.sousAccroche).toContain("expertise complémentaire en ingénierie d'agents IA");
+    expect(pages.accueil.ia.titre).toBe("AI Agent Engineering, en complément");
+  });
+  it("« Projets réalisés », jamais « livrés » ; aucun total de tests ni promesse de suivi", () => {
+    expect(pages.accueil.projets.titre).toBe("Projets réalisés");
+    expect(affiche).not.toMatch(/projets? livrés?|185|points réguliers|versions régulières|informé à chaque étape/i);
+  });
+  // Vérifié dans le code du projet le 28/12/2026 : rôles et propriétaire contrôlés par l'API ; images servies sans connexion.
+  it("I Make My World : droits par rôle, jamais attribués au JWT ; images non présentées comme privées", () => {
+    const p = projets.find((x) => x.slug === "i-make-my-world")!;
+    expect(p.defis[0]).toContain("Chaque profil");
+    expect(p.choix[0]!.raison).toContain("vérifie le rôle du compte et le propriétaire du contenu");
+    expect(JSON.stringify(p.choix)).not.toMatch(/JWT/);
+    expect(JSON.stringify(p)).not.toMatch(/images privées|espace privé|accessibles à tout le monde/);
+  });
+  it("délai de réponse unique : 24 à 48 h", () => {
+    expect(affiche).not.toMatch(/sous 24 h/);
+    for (const t of [pages.accueil.contact.delai, pages.contact.description, pages.contact.messages.succes])
+      expect(t.replace(/\u00a0/g, " ")).toContain("sous 24 à 48 h");
+  });
+  it("aucun engagement non validé : corrections offertes, garantie, SIRET, entreprise immatriculée", () => {
+    expect(affiche).not.toMatch(/offert|garanti[^r]|siret|immatricul|micro-?entreprise/i);
+  });
+  it("zones d'intervention, jamais un lieu de résidence", () => {
+    expect(pages.accueil.lieu).toBe(
+      "Interventions à Paris / Île-de-France · Full remote partout en France · Mobilité nationale",
     );
-    // « Projet freelance » reste un choix du formulaire, vérifié aussi par le script PHP : il n'est pas testé ici.
-    expect(JSON.stringify([description, intro, reperes])).not.toMatch(/freelance/i);
+    expect(affiche).not.toMatch(/basé (à|en)|j'habite|quimper/i);
+  });
+  it("AI Agent Engineering : niveaux de preuve nommés et limites dites", () => {
+    const { niveaux, transparence } = pages.accueil.ia;
+    expect(niveaux.map((n) => n.niveau)).toEqual(["Pratique", "Laboratoire", "Prototype en ligne"]);
+    expect(niveaux[1]!.texte).toContain("n'exécute pas encore d'agent");
+    expect(transparence).toContain("pas encore livré d'agent IA en production chez un client");
+    expect(affiche).not.toMatch(/serveurs? MCP/i);
+  });
+  it("trois offres complètes, chacune menant au formulaire", () => {
+    expect(pages.accueil.offres.liste).toHaveLength(3);
+    for (const o of pages.accueil.offres.liste) {
+      for (const champ of [o.probleme, o.solution, o.resultat, o.format]) expect(champ).toBeTruthy();
+      expect(o.perimetre.length).toBeGreaterThan(0);
+      expect(o.lien).toMatch(/^\/contact\//);
+    }
+  });
+  it("chaque lien ?demande= correspond à un choix du formulaire", () => {
+    const liens = [...affiche.matchAll(/\?demande=([^"&]+)/g)].map((x) => x[1]);
+    expect(liens.length).toBeGreaterThan(0);
+    const choix = pages.contact.champs.demandes.map((x) => x.toLowerCase());
+    for (const l of liens) expect(choix).toContain(l);
   });
 });

@@ -164,7 +164,7 @@ export const projets: Projet[] = [
     techCarte: ["React", "TypeScript", "Express", "MySQL", "Tailwind CSS"],
     debut: "mars 2026",
     site: "https://teal-starling-640860.hostingersite.com",
-    mentionCode: "Le code de ce projet client est privé. Je peux le présenter en entretien.",
+    mentionCode: "Le code de ce projet client est privé. Je peux le présenter lors d'un échange.",
     titrePage: "I Make My World — plateforme de projets à impact · Awad Dev",
     description:
       "Plateforme qui réunit créateurs, experts et investisseurs, avec back-office de modération. React, Express, MySQL, 45 tests.",
@@ -205,19 +205,22 @@ export const projets: Projet[] = [
       },
     ],
     choix: [
-      { decision: "Une API Express séparée de l'interface", raison: ", avec authentification par jeton (JWT)." },
-      { decision: "Images stockées dans un espace privé Cloudflare R2", raison: ", servies uniquement par l'API." },
+      {
+        decision: "Droits contrôlés par l'API",
+        raison: " : le serveur vérifie le rôle du compte et le propriétaire du contenu avant une action réservée.",
+      },
+      { decision: "Images stockées sur Cloudflare R2", raison: ", vérifiées puis servies par l'API." },
       { decision: "Protection de l'API", raison: " : limite de demandes et en-têtes de sécurité." },
     ],
     defis: [
       "Chaque profil (créateur, expert, administrateur) doit n'accéder qu'à ce qui le concerne.",
-      "Les images déposées par les membres ne doivent pas être accessibles à tout le monde.",
+      "Les images déposées par les membres doivent être conservées hors du serveur du site.",
       "Une API ouverte sur Internet est exposée aux abus et aux attaques courantes.",
     ],
     architecture: [
       { titre: "Interface", detail: "React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui" },
       { titre: "API", detail: "Node.js, Express 5, authentification JWT" },
-      { titre: "Données", detail: "MySQL, images privées sur Cloudflare R2" },
+      { titre: "Données", detail: "MySQL, images sur Cloudflare R2" },
       { titre: "Services", detail: "Resend pour les e-mails" },
     ],
     parcours: [

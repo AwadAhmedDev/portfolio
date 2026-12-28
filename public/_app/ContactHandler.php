@@ -10,8 +10,13 @@ if (!defined('PORTFOLIO_ENTREE')) {
 final class ContactHandler
 {
     public const TAILLE_MAX = 16384;
-    public const DEMANDES = ["Offre d'emploi", 'Projet freelance', 'Autre'];
-    public const DUREE_MIN_MS = 3000;
+    public const DEMANDES = ['Construire', 'Corriger', 'Optimiser', 'Automatiser', 'Intégrer', 'Renforcer', 'Autre'];
+    // Choix du formulaire d'avant le 28/12/2026, reçus « Autre » : une page restée ouverte peut encore les envoyer.
+    // shortcut: utile aux seuls onglets ouverts avant la mise en ligne ; à retirer un mois après.
+    public const ANCIENNES_DEMANDES = ['Projet freelance', "Offre d'emploi"];
+    // 8 à 15 chiffres, avec espaces, points, tirets ou parenthèses. Même règle dans lib/validation.ts.
+    public const TELEPHONE = '/^\(?\+?(?:[ .()-]*[0-9]){8,15}[ .()-]*$/D';
+    public const DUREE_MIN_MS = 3000; // même valeur dans lib/validation.ts : le navigateur attend ce délai
     // Limites validées (décision R10) : [fenêtre en secondes, maximum].
     public const LIMITES_IP = [[600, 3], [86400, 10]];
     public const LIMITE_GLOBALE = [86400, 50];
@@ -100,36 +105,51 @@ final class ContactHandler
     /** @return array{0: list<string>, 1: array<string, string>} champs en erreur, valeurs nettoyées */
     public static function valider(array $d): array
     {
-        $texte = static fn ($v): string => is_string($v) ? trim($v) : '';
+        // Bords nettoyés comme trim() en JavaScript, espaces insécables comprises : même saisie acceptée des deux côtés.
+        $texte = static fn ($v): string => is_string($v) ? (string) preg_replace('/^[\s\p{Z}\x{FEFF}]+|[\s\p{Z}\x{FEFF}]+$/uD', '', $v) : '';
         $nom = $texte($d['nom'] ?? null);
         $email = $texte($d['email'] ?? null);
+        $telephone = self::nettoyerTelephone($texte($d['telephone'] ?? null));
         $demande = $texte($d['demande'] ?? null);
+        if (in_array($demande, self::ANCIENNES_DEMANDES, true)) $demande = 'Autre';
         $message = $texte($d['message'] ?? null);
         $controle = '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/';
         $e = [];
         if ($nom === '' || mb_strlen($nom) > 100 || preg_match($controle, $nom)) $e[] = 'nom';
         if ($email === '' || mb_strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) $e[] = 'email';
+        if ($telephone !== '' && (mb_strlen($telephone) > 30 || !preg_match(self::TELEPHONE, $telephone))) $e[] = 'telephone';
         if ($demande !== '' && !in_array($demande, self::DEMANDES, true)) $e[] = 'demande';
         $n = mb_strlen($message);
         if ($n < 20 || $n > 3000) $e[] = 'message';
         if (($d['accord'] ?? null) !== true) $e[] = 'accord';
-        return [$e, ['nom' => $nom, 'email' => $email, 'demande' => $demande, 'message' => $message]];
+        return [$e, ['nom' => $nom, 'email' => $email, 'telephone' => $telephone, 'demande' => $demande, 'message' => $message]];
     }
 
-    /** Retire tout retour à la ligne et caractère de contrôle (aucune injection d'en-tête). */
+    /** Caractères invisibles retirés, espaces et tirets ramenés à leur forme simple. Même nettoyage dans lib/validation.ts. */
+    public static function nettoyerTelephone(string $s): string
+    {
+        return trim((string) preg_replace(
+            ['/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]/u', '/[\t\p{Zs}]/u', '/\p{Pd}/u'],
+            ['', ' ', '-'],
+            $s,
+        ));
+    }
+
+    /** Retire tout retour à la ligne (y compris Unicode) et caractère de contrôle : ni en-tête ni fausse ligne ajoutés. */
     public static function surUneLigne(string $s): string
     {
-        return trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $s));
+        return trim((string) preg_replace('/[\x00-\x1F\x7F\x{85}\x{2028}\x{2029}]+/u', ' ', $s));
     }
 
     /** @param array<string, string> $v */
     public static function email(array $v): array
     {
-        $sujet = 'Portfolio — ' . ($v['demande'] !== '' ? $v['demande'] : 'Message') . ' — ' . $v['nom'];
+        $nom = self::surUneLigne($v['nom']);
+        $sujet = 'Portfolio — ' . ($v['demande'] !== '' ? $v['demande'] : 'Message') . ' — ' . $nom;
         return [
             'subject' => mb_substr(self::surUneLigne($sujet), 0, 150),
             'reply_to' => self::surUneLigne($v['email']),
-            'text' => "Nom : {$v['nom']}\nE-mail : {$v['email']}\nDemande : " . ($v['demande'] !== '' ? $v['demande'] : '—') . "\n\n{$v['message']}\n",
+            'text' => "Nom : {$nom}\nE-mail : {$v['email']}\nTéléphone : " . ($v['telephone'] !== '' ? $v['telephone'] : '—') . "\nBesoin : " . ($v['demande'] !== '' ? $v['demande'] : '—') . "\n\n{$v['message']}\n",
         ];
     }
 

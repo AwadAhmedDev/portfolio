@@ -1,6 +1,7 @@
 // Chaque page : aucune erreur de console, aucune violation de CSP, accessibilité (axe, WCAG 2.2 AA).
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { accueil } from "../../content/pages";
 import { projets } from "../../content/projets";
 
 const PAGES = [
@@ -87,53 +88,38 @@ test("navigation entre les pages sans rechargement", async ({ page }) => {
   expect(await page.evaluate(() => (window as unknown as Fenetre).marqueur)).toBe(true);
 });
 
-test("accueil : accès directs des deux cartes « Vous êtes… » vers des cibles existantes", async ({ page, request }) => {
+test("accueil : « Cadrer une mission » mène au contact et « Voir les projets réalisés » aux études de cas", async ({
+  page,
+}) => {
   await page.goto("/");
-  const recruteurs = page.getByRole("list", { name: "Accès directs pour les recruteurs" });
-  const clients = page.getByRole("list", { name: "Accès directs pour les porteurs de projet" });
-  await expect(recruteurs.getByRole("link")).toHaveCount(3);
-  await expect(clients.getByRole("link")).toHaveCount(3);
-
-  // CV français : téléchargement explicite d'un PDF qui existe.
-  const cv = recruteurs.getByRole("link", { name: /^Télécharger mon CV \(PDF, \d+ Ko\)$/ });
-  await expect(cv).toHaveAttribute("download", "");
-  const reponse = await request.get((await cv.getAttribute("href"))!);
-  expect(reponse.status()).toBe(200);
-  expect(reponse.headers()["content-type"]).toContain("application/pdf");
-
-  // Ancres de l'accueil : la cible existe.
-  for (const [nom, cible] of [
-    ["Voir mes services", "#services"],
-    ["Voir ma méthode de travail", "#methode"],
-  ]) {
-    await expect(clients.getByRole("link", { name: nom })).toHaveAttribute("href", cible);
-    await expect(page.locator(cible)).toHaveCount(1);
-  }
-  await expect(clients.getByRole("link", { name: "Me contacter pour un projet" })).toHaveAttribute(
-    "href",
-    "/contact/?demande=freelance",
-  );
-  await expect(recruteurs.getByRole("link", { name: "Voir mes projets" })).toHaveAttribute("href", "/projets/");
-
-  // Compétences : la page À propos contient bien l'ancre.
-  await recruteurs.getByRole("link", { name: "Voir mes compétences" }).click();
-  await expect(page).toHaveURL(/\/a-propos\/#competences$/);
-  await expect(page.locator("#competences")).toHaveCount(1);
+  const hero = page.getByRole("region", { name: accueil.accroche });
+  await expect(hero.getByRole("link", { name: accueil.cta })).toHaveAttribute("href", "/contact/");
+  await hero.getByRole("link", { name: accueil.ctaProjets }).click();
+  await expect(page).toHaveURL(/#projets$/);
+  await expect(page.getByRole("heading", { name: accueil.projets.titre })).toBeInViewport();
 });
 
-test("À propos : « Me proposer un poste » pré-coche « Offre d'emploi »", async ({ page }) => {
-  await page.goto("/a-propos/");
-  await page.getByRole("link", { name: "Me proposer un poste" }).click();
-  await expect(page).toHaveURL(/\/contact\/\?demande=poste$/);
-  await expect(page.getByRole("radio", { name: "Offre d'emploi" })).toBeChecked();
+test("accueil : trois offres, la première pré-coche « Construire »", async ({ page }) => {
+  await page.goto("/");
+  const offres = page.getByRole("region", { name: accueil.offres.titre }).getByRole("link");
+  await expect(offres).toHaveCount(3);
+  await offres.first().click();
+  await expect(page).toHaveURL(/\/contact\/\?demande=construire$/);
+  await expect(page.getByRole("radio", { name: "Construire" })).toBeChecked();
 });
 
-test("tous les liens de CV téléchargent le PDF", async ({ page }) => {
-  for (const adresse of ["/", "/a-propos/", "/contact/"]) {
+test("CV : aucun lien sur le site, mais les adresses directes des PDF répondent toujours", async ({
+  page,
+  request,
+}) => {
+  for (const adresse of PAGES) {
     await page.goto(adresse);
-    const liens = page.locator('a[href^="/cv/"]');
-    expect(await liens.count()).toBeGreaterThan(0);
-    for (const lien of await liens.all()) await expect(lien).toHaveAttribute("download", "");
+    await expect(page.locator('a[href*="/cv/"]')).toHaveCount(0);
+  }
+  for (const fichier of ["/cv/awad-cv-fr.pdf", "/cv/awad-cv-en.pdf"]) {
+    const reponse = await request.get(fichier);
+    expect(reponse.status()).toBe(200);
+    expect(reponse.headers()["content-type"]).toContain("application/pdf");
   }
 });
 
