@@ -79,6 +79,26 @@ test("champ caché rempli : aucun faux succès", async ({ page }) => {
   await expect(page.getByLabel(/Votre nom/)).toHaveValue("Camille");
 });
 
+test("réponse 200 qui ne vient pas du script : aucun faux succès", async ({ page }) => {
+  await page.route("**/contact.php", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>Page</p>" }));
+  await ouvrir(page);
+  await remplir(page);
+  await envoyer(page);
+  await expect(page.locator("form").getByRole("alert")).toContainText("n'a pas pu être envoyé");
+  await expect(page.getByLabel(/Votre nom/)).toHaveValue("Camille");
+});
+
+test("heure de l'ordinateur reculée pendant la saisie : le message part quand même", async ({ page }) => {
+  await simuler(page, 200, { ok: true });
+  await ouvrir(page);
+  await remplir(page);
+  await page.evaluate(() => {
+    Date.now = () => 0;
+  });
+  await envoyer(page);
+  await expect(page.locator("form").getByRole("status")).toHaveText(m.succes);
+});
+
 test("refus du serveur (422) : message clair, focus sur le champ, saisie conservée", async ({ page }) => {
   await simuler(page, 422, { erreur: "validation", champs: ["message", "demande"] });
   await ouvrir(page, "/contact/?demande=corriger");
@@ -95,6 +115,9 @@ test("« Cadrer une mission » depuis Contact efface le besoin coché, pas la sa
   await expect(page.getByRole("radio", { name: "Automatiser" })).toBeChecked();
   await page.getByLabel(/Votre nom/).fill("Camille");
   const cta = page.getByRole("banner").getByRole("link", { name: CTA });
+  // Ctrl + clic ouvre un autre onglet : le besoin reste coché ici.
+  await cta.click({ modifiers: ["ControlOrMeta"] });
+  await expect(page.getByRole("radio", { name: "Automatiser" })).toBeChecked();
   await cta.click();
   await expect(page).toHaveURL(/\/contact\/$/);
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);

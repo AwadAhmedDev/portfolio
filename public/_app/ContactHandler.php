@@ -16,6 +16,8 @@ final class ContactHandler
     public const ANCIENNES_DEMANDES = ['Projet freelance', "Offre d'emploi"];
     // 8 à 15 chiffres, avec espaces, points, tirets ou parenthèses. Même règle dans lib/validation.ts.
     public const TELEPHONE = '/^\(?\+?(?:[ .()-]*[0-9]){8,15}[ .()-]*$/D';
+    // Caractères invisibles : ils ne comptent pas comme du texte. Même liste dans lib/validation.ts.
+    public const INVISIBLES = '/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]/u';
     public const DUREE_MIN_MS = 3000; // même valeur dans lib/validation.ts : le navigateur attend ce délai
     // Limites validées (décision R10) : [fenêtre en secondes, maximum].
     public const LIMITES_IP = [[600, 3], [86400, 10]];
@@ -75,9 +77,10 @@ final class ContactHandler
         }
 
         // Anti-robots : réponse neutre, rien envoyé ni enregistré.
-        $piege = is_string($d['site_web'] ?? null) ? $d['site_web'] : '';
+        // Le formulaire envoie toujours le champ piège, en texte vide : toute autre valeur vient d'un robot.
+        $piege = ($d['site_web'] ?? null) !== '';
         $duree = is_int($d['duree'] ?? null) ? $d['duree'] : 0;
-        if ($piege !== '' || $duree < self::DUREE_MIN_MS) {
+        if ($piege || $duree < self::DUREE_MIN_MS) {
             return [200, ['ok' => true], []];
         }
 
@@ -105,8 +108,9 @@ final class ContactHandler
     /** @return array{0: list<string>, 1: array<string, string>} champs en erreur, valeurs nettoyées */
     public static function valider(array $d): array
     {
-        // Bords nettoyés comme trim() en JavaScript, espaces insécables comprises : même saisie acceptée des deux côtés.
+        // Bords nettoyés comme trim() en JavaScript, espaces insécables comprises.
         $texte = static fn ($v): string => is_string($v) ? (string) preg_replace('/^[\s\p{Z}\x{FEFF}]+|[\s\p{Z}\x{FEFF}]+$/uD', '', $v) : '';
+        $visible = static fn (string $s): string => $texte(preg_replace(self::INVISIBLES, '', $s));
         $nom = $texte($d['nom'] ?? null);
         $email = $texte($d['email'] ?? null);
         $telephone = self::nettoyerTelephone($texte($d['telephone'] ?? null));
@@ -115,12 +119,11 @@ final class ContactHandler
         $message = $texte($d['message'] ?? null);
         $controle = '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/';
         $e = [];
-        if ($nom === '' || mb_strlen($nom) > 100 || preg_match($controle, $nom)) $e[] = 'nom';
+        if ($visible($nom) === '' || mb_strlen($nom) > 100 || preg_match($controle, $nom)) $e[] = 'nom';
         if ($email === '' || mb_strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) $e[] = 'email';
         if ($telephone !== '' && (mb_strlen($telephone) > 30 || !preg_match(self::TELEPHONE, $telephone))) $e[] = 'telephone';
         if ($demande !== '' && !in_array($demande, self::DEMANDES, true)) $e[] = 'demande';
-        $n = mb_strlen($message);
-        if ($n < 20 || $n > 3000) $e[] = 'message';
+        if (mb_strlen($visible($message)) < 20 || mb_strlen($message) > 3000) $e[] = 'message';
         if (($d['accord'] ?? null) !== true) $e[] = 'accord';
         return [$e, ['nom' => $nom, 'email' => $email, 'telephone' => $telephone, 'demande' => $demande, 'message' => $message]];
     }
@@ -129,7 +132,7 @@ final class ContactHandler
     public static function nettoyerTelephone(string $s): string
     {
         return trim((string) preg_replace(
-            ['/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]/u', '/[\t\p{Zs}]/u', '/\p{Pd}/u'],
+            [self::INVISIBLES, '/[\t\p{Zs}]/u', '/\p{Pd}/u'],
             ['', ' ', '-'],
             $s,
         ));

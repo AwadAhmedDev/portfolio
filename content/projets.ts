@@ -207,7 +207,7 @@ export const projets: Projet[] = [
     choix: [
       {
         decision: "Droits contrôlés par l'API",
-        raison: " : le serveur vérifie le rôle du compte et le propriétaire du contenu avant une action réservée.",
+        raison: " : selon l'action, le serveur vérifie le rôle du compte ou le propriétaire du contenu.",
       },
       { decision: "Images stockées sur Cloudflare R2", raison: ", vérifiées puis servies par l'API." },
       { decision: "Protection de l'API", raison: " : limite de demandes et en-têtes de sécurité." },

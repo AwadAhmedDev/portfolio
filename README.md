@@ -18,7 +18,7 @@ Portfolio d'Awad (« Awad Dev »), développeur FullStack TypeScript freelance :
 - **Budget de 150 Ko de JavaScript compressé par page**, contrôlé après chaque build ; le build échoue au-delà.
 - **CSP stricte sans `unsafe-inline` ni `unsafe-eval`** : empreinte SHA-256 de chaque script intégré, ajoutée dans chaque page après le build.
 - **Formulaire protégé** : origine contrôlée, limites d'envoi, champ piège, adresse IP jamais gardée en clair (empreinte HMAC). Les clés restent sur le serveur, hors du dossier publié et hors du dépôt.
-- **Textes et chiffres dans `content/`**, recopiés des documents validés ; le nombre de projets clients est calculé, jamais écrit dans les pages.
+- **Textes et chiffres dans `content/`**, selon les règles de `docs/contenus.md` ; le nombre de projets clients est calculé sur l'accueil et À propos, et écrit en toutes lettres dans l'introduction de Projets.
 
 ## Organisation
 

@@ -52,6 +52,9 @@ verifier('JSON invalide : 400', $h->traiter(serveur(), '{pas du json')[0] === 40
 // Anti-robots : réponse neutre sans envoi
 $h = nouveau($config, 200, $envois);
 verifier('champ piège : 200 neutre', $h->traiter(serveur(), corps(['site_web' => 'http://spam']))[0] === 200);
+foreach ([['x'], 1, true, null] as $valeur) {
+    verifier('champ piège non textuel : 200 neutre : ' . json_encode($valeur), $h->traiter(serveur(), corps(['site_web' => $valeur]))[0] === 200);
+}
 verifier('envoi trop rapide : 200 neutre', $h->traiter(serveur(), corps(['duree' => 1200]))[0] === 200);
 verifier('aucun e-mail envoyé aux robots', count($envois) === 0);
 
@@ -75,6 +78,18 @@ foreach ($telephones['refuses'] as $t) {
 [$champs, $valeurs] = ContactHandler::valider(['nom' => "\u{A0}Camille\u{202F}", 'email' => "camille@example.org\u{A0}"]);
 verifier('espaces insécables retirées autour du nom et de l\'e-mail', !array_intersect(['nom', 'email'], $champs) && $valeurs['nom'] === 'Camille' && $valeurs['email'] === 'camille@example.org');
 verifier('nom fait seulement d\'espaces insécables refusé', in_array('nom', ContactHandler::valider(['nom' => "\u{A0}\u{202F}"])[0], true));
+// Mêmes adresses vérifiées par tests/unit/validation.test.ts.
+$emails = json_decode((string) file_get_contents(__DIR__ . '/../emails.json'), true);
+foreach ($emails['acceptes'] as $x) {
+    verifier('e-mail accepté : ' . json_encode($x), !in_array('email', ContactHandler::valider(['email' => $x])[0], true));
+}
+foreach ($emails['refuses'] as $x) {
+    verifier('e-mail refusé : ' . json_encode($x), in_array('email', ContactHandler::valider(['email' => $x])[0], true));
+}
+$invisibles = str_repeat("\u{200B}", 30);
+verifier('nom et message invisibles refusés', !array_diff(['nom', 'message'], ContactHandler::valider(['nom' => "\u{200B}\u{2060}", 'message' => $invisibles])[0]));
+verifier('caractères invisibles non comptés dans les 20 du message', in_array('message', ContactHandler::valider(['message' => 'a' . $invisibles])[0], true));
+verifier('vrai nom avec un caractère invisible accepté', !in_array('nom', ContactHandler::valider(['nom' => "Ca\u{200B}mille"])[0], true));
 foreach (['Projet freelance', "Offre d'emploi"] as $ancien) {
     [$champs, $valeurs] = ContactHandler::valider(['demande' => $ancien]);
     verifier("ancien choix reçu comme « Autre » : $ancien", !in_array('demande', $champs, true) && $valeurs['demande'] === 'Autre');
@@ -98,6 +113,22 @@ verifier('4 e-mails envoyés au total', count($envois) === 4);
 verifier('téléphone absent noté « — »', str_contains($envois[0]['text'], "Téléphone : —\n"));
 $h->traiter(serveur(['REMOTE_ADDR' => '198.51.100.10']), corps(['telephone' => "\u{A0}06\u{202F}00 00 00 00\u{A0}", 'demande' => 'Intégrer']));
 verifier('téléphone et besoin transmis', str_contains($envois[4]['text'], "Téléphone : 06 00 00 00 00\nBesoin : Intégrer\n"));
+
+// Limites par jour : 10 par adresse IP, 50 au total (R10). Même base, heure avancée à la main.
+$jour = static function (PDO $db) use ($config): callable {
+    return static fn (int $t, string $ip): int => (new ContactHandler($config, $db, fn () => 200, fn () => null, $t))->traiter(serveur(['REMOTE_ADDR' => $ip]), corps())[0];
+};
+$envoi = $jour(new PDO('sqlite::memory:'));
+$statuts = [];
+for ($i = 0; $i < 10; $i++) $statuts[] = $envoi(1_000_000 + $i * 700, '203.0.113.7');
+verifier('10 envois espacés dans la journée acceptés', array_unique($statuts) === [200]);
+verifier('11e envoi de la journée depuis la même adresse : 429', $envoi(1_007_000, '203.0.113.7') === 429);
+verifier('de nouveau accepté 24 h après le premier', $envoi(1_086_401, '203.0.113.7') === 200);
+$envoi = $jour(new PDO('sqlite::memory:'));
+$statuts = [];
+for ($i = 0; $i < 50; $i++) $statuts[] = $envoi(1_000_000, "198.51.100.$i");
+verifier('50 envois au total acceptés', array_unique($statuts) === [200]);
+verifier('51e envoi de la journée, autre adresse : 429', $envoi(1_000_000, '198.51.100.200') === 429);
 
 // IP jamais stockée en clair
 $db = new PDO('sqlite::memory:');

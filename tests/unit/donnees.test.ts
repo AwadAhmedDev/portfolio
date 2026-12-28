@@ -172,7 +172,7 @@ describe("règles de contenu (requirements.md)", () => {
   it("I Make My World : droits par rôle, jamais attribués au JWT ; images non présentées comme privées", () => {
     const p = projets.find((x) => x.slug === "i-make-my-world")!;
     expect(p.defis[0]).toContain("Chaque profil");
-    expect(p.choix[0]!.raison).toContain("vérifie le rôle du compte et le propriétaire du contenu");
+    expect(p.choix[0]!.raison).toContain("vérifie le rôle du compte ou le propriétaire du contenu");
     expect(JSON.stringify(p.choix)).not.toMatch(/JWT/);
     expect(JSON.stringify(p)).not.toMatch(/images privées|espace privé|accessibles à tout le monde/);
   });

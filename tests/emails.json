@@ -1,0 +1,23 @@
+{
+  "acceptes": [
+    "camille@example.org",
+    "camille.martin+devis@sous-domaine.example.co.uk",
+    "o'neil_1@example.fr",
+    "A@B.FR"
+  ],
+  "refuses": [
+    "camille",
+    "camille@example",
+    "a..b@example.fr",
+    ".a@example.fr",
+    "a.@example.fr",
+    "é@example.fr",
+    "a@exämple.fr",
+    "a@b..fr",
+    "a@-b.fr",
+    "a@b-.fr",
+    "a b@example.fr",
+    "a\u200b@example.fr",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.fr"
+  ]
+}

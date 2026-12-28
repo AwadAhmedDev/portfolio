@@ -17,7 +17,7 @@ Lire `CLAUDE.md`, puis les documents utiles à la demande. Chacun fait foi sur s
 | Exigences et critères d'acceptation | `docs/requirements.md` | EF-1–EF-11, ENF-1–ENF-9, A1–A11 |
 | Pages, adresses, navigation | `docs/sitemap.md` | S1–S7 |
 | Parcours des visiteurs | `docs/user-flows.md` | P1–P8 |
-| **Textes exacts** | `docs/contenus.md` | T1–T12 |
+| **Règles des textes**, textes des fiches (§3) | `docs/contenus.md` ; textes exacts des pages : `content/pages.ts` | T1–T12 |
 | Présentation | `docs/design.md` | C1–C19 |
 | Technique | `docs/architecture.md` | R1–R10 |
 | Avancement, dépendances, décisions récentes | `docs/roadmap.md` | RM1–RM6 |
@@ -46,7 +46,7 @@ Ordre de priorité en cas d'écart : `contenus.md` pour les textes, maquettes et
 ## Règles
 
 - **Aucun fait inventé** : chaque chiffre, lien, date ou fonctionnalité vient d'un document ou d'une source vérifiée (dépôt, CI, site en ligne). Sinon : le marquer « à vérifier » et poser la question.
-- Une modification de texte passe par `contenus.md` **et** `content/` dans le même commit (R8).
+- Un texte de page se modifie dans `content/pages.ts`, en respectant les règles de `contenus.md` ; un texte de fiche, dans `content/projets.ts` **et** `contenus.md` §3, dans le même commit (R8).
 - Ne jamais modifier une spécification validée sans l'autorisation explicite d'Awad : proposer, puis attendre.
 - Signaler une contradiction entre documents au lieu de la trancher.
 

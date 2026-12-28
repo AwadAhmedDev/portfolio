@@ -16,7 +16,7 @@ description: Développe ou modifie l'interface du portfolio d'Awad Ahmed (pages 
 | Dossier | Rôle | Règle |
 |---|---|---|
 | `app/` | Routes, métadonnées, assemblage | **Aucun texte écrit en dur** : tout vient de `content/` |
-| `content/` | `projets.ts`, `site.ts`, `pages.ts` : seule source des textes et chiffres | Recopié **mot pour mot** de `contenus.md` (R8) |
+| `content/` | `projets.ts`, `site.ts`, `pages.ts` : seule source des textes et chiffres | Règles dans `contenus.md`, « Mise à jour du 28/12/2026 » ; fiches recopiées **mot pour mot** dans `contenus.md` §3 (R8) |
 | `lib/` | `stats.ts` (nombre de projets clients), `seo.ts` (`SITE_URL`), `validation.ts`, `texte.tsx` (`riche()` pour le gras), `theme-script.ts` | Calculs, pas d'affichage |
 | `components/ui/` | `styles.ts` (bouton, lienTexte, badge, puce), `icones.tsx`, `Provisoire.tsx` | Styles partagés : réutiliser `styles.ts` avant d'écrire des classes |
 | `components/layout/` | `Header`, `Footer`, `NavLiens`*, `MobileMenu`*, `ThemeToggle`* | * = composant client |

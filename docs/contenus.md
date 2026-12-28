@@ -231,7 +231,7 @@ Les « Choix techniques » décrivent ce qui est **dans le code** ; la raison do
   2. Les images déposées par les membres doivent être conservées hors du serveur du site.
   3. Une API ouverte sur Internet est exposée aux abus et aux attaques courantes.
 - **Choix techniques** *(corrigés le 28/12/2026 d'après le code du projet : le JWT identifie le compte, les droits viennent du contrôle du rôle ; les images sont servies sans connexion, donc jamais dites « privées »)* :
-  - **Droits contrôlés par l'API** : le serveur vérifie le rôle du compte et le propriétaire du contenu avant une action réservée.
+  - **Droits contrôlés par l'API** : selon l'action, le serveur vérifie le rôle du compte ou le propriétaire du contenu.
   - **Images stockées sur Cloudflare R2**, vérifiées puis servies par l'API.
   - **Protection de l'API** : limite de demandes et en-têtes de sécurité.
 - **Qualité** : 45 tests d'intégration (Vitest et Supertest) · TypeScript strict · intégration continue · Lighthouse ordinateur 99 / 96 / 100 / 100, mobile 94 / 96 / 100 / 100 *(mesuré le 28 novembre 2026)*.

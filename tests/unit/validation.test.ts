@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contact } from "@/content/pages";
 import { DUREE_MIN_MS, retirerErreurCorrigee, valider, type Saisie } from "@/lib/validation";
+import emails from "../emails.json";
 import telephones from "../telephones.json";
 
 const ok: Saisie = {
@@ -29,6 +30,19 @@ describe("validation du formulaire (contenus.md §5.2, architecture.md §6.1)", 
   it("e-mail invalide ou trop long", () => {
     expect(valider({ ...ok, email: "camille@" }).email).toBe(m.emailInvalide);
     expect(valider({ ...ok, email: `${"a".repeat(250)}@b.fr` }).email).toBe(m.emailInvalide);
+  });
+  // Mêmes adresses vérifiées par tests/php/contact-handler.test.php.
+  it.each(emails.acceptes)("e-mail accepté : %j", (email) => {
+    expect(valider({ ...ok, email }).email).toBeUndefined();
+  });
+  it.each(emails.refuses)("e-mail refusé : %j", (email) => {
+    expect(valider({ ...ok, email }).email).toBe(m.emailInvalide);
+  });
+  it("caractères invisibles : jamais comptés comme du texte, gardés dans un vrai nom", () => {
+    expect(valider({ ...ok, nom: "\u200B\u2060" }).nom).toBe(m.vide);
+    expect(valider({ ...ok, message: "\u200B".repeat(30) }).message).toBe(m.vide);
+    expect(valider({ ...ok, message: "a" + "\u200B".repeat(30) }).message).toBe(m.tropCourt);
+    expect(valider({ ...ok, nom: "Ca\u200Bmille" }).nom).toBeUndefined();
   });
   it("message de 20 à 3 000 caractères, comptés en caractères et non en octets", () => {
     expect(valider({ ...ok, message: "é".repeat(19) }).message).toBe(m.tropCourt);

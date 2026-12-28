@@ -33,7 +33,8 @@ const demandeDeLAdresse = () => {
 };
 const auBuild = () => "";
 // Durée de remplissage, lue seulement au moment de l'envoi (dans le gestionnaire, jamais au rendu).
-const depuis = (debut: number) => Date.now() - debut;
+// performance.now() ne dépend pas de l'heure de l'ordinateur ; arrondi, car le serveur attend un entier.
+const depuis = (debut: number) => Math.round(performance.now() - debut);
 // Champ refusé par le serveur alors que le navigateur l'avait accepté.
 const refus: Erreurs = { email: m.emailInvalide, telephone: m.telephoneInvalide, accord: m.accord };
 
@@ -59,9 +60,10 @@ export function ContactForm() {
   const saisie: Saisie = { ...champs, demande: demandeChoisie ?? demandeAdresse };
 
   useEffect(() => {
-    ouverture.current = Date.now(); // temps minimum de remplissage contrôlé par le serveur
+    ouverture.current = performance.now(); // temps minimum de remplissage contrôlé par le serveur
     // Un lien vers /contact/ suivi depuis cette page (« Cadrer une mission ») efface le besoin coché, pas la saisie.
     const effacerBesoin = (ev: MouseEvent) => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // ouvert ailleurs : cette page ne change pas
       if ((ev.target as Element).closest('a[href="/contact/"]')) setDemandeChoisie("");
     };
     document.addEventListener("click", effacerBesoin);
@@ -101,17 +103,17 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...saisie, site_web: piege, duree: depuis(ouverture.current) }),
       });
-      if (rep.ok && piege)
-        setEtat("echec"); // champ caché rempli (extension du navigateur) : rien n'a été envoyé
+      const corps = (await rep.json().catch(() => null)) as { ok?: boolean; champs?: Champ[] } | null;
+      // Champ caché rempli (extension du navigateur) ou réponse qui ne vient pas du script : rien n'a été envoyé.
+      if (rep.ok && (piege || corps?.ok !== true)) setEtat("echec");
       else if (rep.ok) {
         setChamps(VIDE);
         setDemandeChoisie("");
         setEtat("succes");
       } else if (rep.status === 429) setEtat("trop");
       else if (rep.status === 422) {
-        const corps = (await rep.json().catch(() => ({}))) as { champs?: Champ[] };
         const serveur: Erreurs = {};
-        for (const k of ORDRE) if (corps.champs?.includes(k)) serveur[k] = refus[k] ?? m.refuse;
+        for (const k of ORDRE) if (corps?.champs?.includes(k)) serveur[k] = refus[k] ?? m.refuse;
         // Rendu immédiat : les champs doivent être réactivés avant de recevoir le focus.
         flushSync(() => {
           setErreurs(serveur);

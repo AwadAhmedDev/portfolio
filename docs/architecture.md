@@ -88,7 +88,7 @@ portfolio/
 
 - **`app/`** : routes, métadonnées et assemblage ; aucun texte écrit en dur.
 - **`components/`** : affichage, sans données propres. Le gabarit de fiche lit un projet et affiche ses variantes d'après les données (pas de site, pas de code, mention d'équipe, tableau Lighthouse partiel ou absent, schéma du template).
-- **`content/`** : seule source des textes et des chiffres **dans le code**, recopiée mot pour mot de `contenus.md` (R8).
+- **`content/`** : seule source des textes et des chiffres **dans le code**, selon la règle R8 (ci-dessous).
 - **`lib/`** : calculs et outils.
 - **`public/`** : fichiers servis tels quels.
 - **`public/_app/`** : code serveur PHP, inclus par `contact.php`, jamais accessible directement (§8.1).
@@ -110,7 +110,7 @@ lighthouse: { date: "2026-11-22", ordinateur: { … }, mobile: { performance: 98
 - `lib/stats.ts` calcule le nombre de projets clients (stage non compté). Le total des tests n'est plus affiché ni calculé depuis le 28/12/2026.
 - Un test unitaire bloque la CI si le nombre de tests d'un projet change : 17, 45, 16, 63, 24 et 20.
 - Tests de contenu : aucun « junior », « senior » ni « @ » dans les textes ; pas de lien « code » pour I Make My World ; pas de lien « site » pour le template ; mention d'équipe de Solidays présente ; aucun paiement en ligne annoncé pour RepaTek et I Make My World.
-- **Règle (R8)** : toute modification de texte se fait dans `contenus.md` **et** dans `content/`, dans le même commit.
+- **Règle (R8, précisée le 28/12/2026)** : les textes exacts des pages sont dans `content/pages.ts` et respectent les règles de `contenus.md`, « Mise à jour du 28/12/2026 » ; une règle qui change est modifiée dans le même commit. Les textes des fiches (`content/projets.ts`) restent recopiés mot pour mot dans `contenus.md` §3, des deux côtés dans le même commit.
 
 ### 4.1 Routes des fiches : `generateStaticParams()`
 
@@ -385,6 +385,6 @@ Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont gén�
 | R5 | Formulaire : PHP + Resend, vers l'adresse du compte Resend d'Awad ; adresse de réception et clé API placées par Awad |
 | R6 | Nouveau site Hostinger pour le portfolio, créé au moment du déploiement, avec accord |
 | R7 | Développement sur l'ordinateur d'Awad, dépendances installées au début du développement (estimation 400 à 500 Mo, à mesurer) ; cache npm vidé le 22/11/2026 (3,78 Go libres) ; Playwright, traitement des images et Lighthouse en CI uniquement |
-| R8 | Textes dans `content/`, modifiés dans le même commit que `contenus.md` |
+| R8 | Textes des pages dans `content/pages.ts`, règles dans `contenus.md` ; fiches recopiées dans `contenus.md` §3, dans le même commit (précisée le 28/12/2026, §4) |
 | R9 | Ordre du détail des tests (C14) enregistré à part |
 | R10 | Revue technique du 22/11/2026 validée : requêtes sans `Origin` refusées (403) ; limites de 3 demandes par 10 minutes et 10 par 24 heures par adresse IP, 50 par 24 heures au total ; journal des erreurs techniques gardé 30 jours au plus (1 Mo maximum) |
