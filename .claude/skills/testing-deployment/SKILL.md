@@ -22,7 +22,7 @@ Références : `docs/architecture.md` §7 (tests, budget) et §8 (déploiement),
 | `npm run typecheck` | `tsc --noEmit` | Oui |
 | `npm run format:check` | Prettier ; en local, il signale aussi les fichiers de `.omc/`, non suivis par Git | Oui |
 | `npm test` | Vitest : `tests/unit/` (données, validation, scripts) | Oui |
-| `npm run test:php` | `tests/php/contact-handler.test.php`, SQLite en mémoire, faux envoi. En local : `C:/xampp/php/php.exe` (PHP 8.2) | Oui |
+| `npm run test:php` | `tests/php/contact-handler.test.php`, SQLite en mémoire, faux envoi ; puis `tests/php/contact-concurrence.test.php`, 20 processus simultanés sur une base temporaire. En local : `C:/xampp/php/php.exe` (PHP 8.2) | Oui |
 | `npm run build` | `next build` puis `postbuild` : `segments-plats.mjs` → `csp-hashes.mjs` → `js-budget.mjs` (échoue au-delà du budget) | Oui, avec accord ; réseau nécessaire (polices) |
 | `node scripts/serve-out.mjs 3101` | Sert `out/` comme Hostinger : 404 avec code 404, `_app/` et `.php` refusés | Oui |
 

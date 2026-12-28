@@ -47,10 +47,15 @@ for (const chemin of PAGES) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(chemin);
     for (const theme of ["clair", "sombre"]) {
-      // Change le thème puis attend deux images affichées : les couleurs du thème sont alors appliquées partout.
+      // Change le thème puis attend la fin de toutes les transitions, sur trois images de suite. En mode « animations
+      // réduites », chaque élément a une transition de 0,01 ms : une couleur héritée descend d'un parent à son enfant
+      // image après image (le logo ne change qu'à la 5e). Un nombre d'images fixe ne suffit donc pas.
       await page.evaluate(async (t) => {
         document.documentElement.classList.toggle("dark", t === "sombre");
-        await new Promise((fin) => requestAnimationFrame(() => requestAnimationFrame(fin)));
+        for (let calmes = 0; calmes < 3;) {
+          await new Promise(requestAnimationFrame);
+          calmes = document.getAnimations().length === 0 ? calmes + 1 : 0;
+        }
       }, theme);
       const r = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

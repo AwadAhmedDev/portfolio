@@ -6,7 +6,7 @@
 
 ---
 
-> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Le navigateur attend 3 secondes avant l'envoi, et n'affiche un succès que si le script le confirme et si le champ piège est vide. Côté serveur, le champ piège doit être un texte vide, et les caractères invisibles ne comptent pas comme du texte ; les limites d'envoi ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Un jeton signé à usage unique remplace la durée déclarée par le navigateur : le serveur mesure lui-même les 3 secondes, et les places des limites d'envoi sont réservées avant l'appel à Resend. Le navigateur attend ces 3 secondes, et n'affiche un succès que si le script le confirme et si le champ piège est vide. Côté serveur, le champ piège doit être un texte vide, et les caractères invisibles ne comptent pas comme du texte ; les valeurs des limites d'envoi ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
 
 ## 1. Choix généraux
 
@@ -201,18 +201,25 @@ Le formulaire envoie les données avec `fetch` (JSON) vers `/contact.php`, sur l
 - Champs inattendus : ignorés. Erreur de validation : **422**, avec la liste des champs en erreur, sans renvoyer leur contenu.
 
 **Anti-robots**
-- Champ piège autre qu'un texte vide (rempli, absent ou d'un autre type), ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré. Le formulaire attend lui-même ces 3 secondes : un visiteur rapide ne perd pas son message.
-- Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`.
+- Champ piège autre qu'un texte vide (rempli, absent ou d'un autre type) : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré.
+- **Jeton obligatoire.** À la première interaction, le formulaire envoie `{"action":"jeton"}` et reçoit `v1.<heure du serveur en ms>.<128 bits de random_bytes>.<signature HMAC-SHA256>`. La clé de signature est dérivée de `cle_hmac` (HKDF) : aucun réglage à ajouter. La signature est comparée avec `hash_equals`.
+- Le jeton est accepté entre **3 secondes et 2 heures** après sa création, selon la seule horloge du serveur ; toute durée envoyée par le navigateur est ignorée. Jeton absent, falsifié, trop récent, expiré ou déjà utilisé pour un autre message : **403** `jeton`, jamais un faux succès. Le formulaire attend lui-même les 3 secondes et, après un refus, redemande un jeton **une seule fois**.
+- **Un jeton = un message.** La même requête rejouée après un envoi réussi répond 200 sans second e-mail. Une erreur de saisie (422) ne consomme pas le jeton.
+- Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`. Le quota par adresse compte tout message présenté à Resend, échecs compris ; le quota global ne compte pas les refus de Resend (4xx), qui n'ont rien envoyé.
+- **Réservation atomique** : contrôle du jeton, contrôle des limites et réservation de la place se font dans une seule transaction SQLite (`BEGIN IMMEDIATE`), validée **avant** l'appel à Resend. Vérifié avec 20 processus simultanés (`tests/php/contact-concurrence.test.php`). Base verrouillée plus de 5 secondes ou inutilisable : 500, rien n'est envoyé.
 
 **Empreinte de l'adresse IP (HMAC)**
-- L'adresse IP n'est **jamais enregistrée en clair**. On garde seulement `hash_hmac('sha256', $ip, $cle)`, où `$cle` est une clé aléatoire de 32 octets, stockée dans la configuration privée. Sans cette clé, l'empreinte ne permet pas de retrouver l'adresse IP (un simple `sha256` pourrait être inversé en essayant toutes les adresses).
+- L'adresse IP n'est **jamais enregistrée en clair**. On garde seulement `hash_hmac('sha256', $ip, $cle)` (pour IPv6, `$ip` est le réseau **/64**, car un seul abonné dispose de tout un /64), où `$cle` est une clé aléatoire de 32 octets, stockée dans la configuration privée. Sans cette clé, l'empreinte ne permet pas de retrouver l'adresse IP (un simple `sha256` pourrait être inversé en essayant toutes les adresses).
 - Adresse utilisée : `REMOTE_ADDR` uniquement. Les en-têtes `X-Forwarded-For` ne sont pas pris en compte, car n'importe qui peut les écrire. Contrôle du 28/11/2026, fait par Awad : l'adresse IP publique du visiteur (relevée sur ifconfig.me) apparaît à l'identique dans les journaux d'accès Hostinger, sur la ligne de la requête `/a-propos/?test-ip=1`. La documentation de Hostinger (« Hostinger CDN: Visitor IP addresses in logs and analytics ») indique que PHP reçoit normalement cette adresse dans `REMOTE_ADDR`, le serveur faisant confiance au CDN placé devant le site (`Server: hcdn`). `$_SERVER['REMOTE_ADDR']` n'a toutefois **pas été mesuré directement** dans PHP : ce n'est pas une preuve expérimentale. Le code garde `REMOTE_ADDR` ; `X-Forwarded-For` n'est pas utilisé.
-- Les lignes de plus de 24 heures sont effacées de la base SQLite à chaque requête.
+- Table `envois` : identifiant du jeton, empreinte de l'adresse, empreinte HMAC du message, état, nombre d'essais, heure. Les lignes de plus de 24 heures, et les empreintes de message de plus de 2 heures, sont effacées à chaque jeton demandé et à chaque message : sans visite du formulaire, elles restent jusqu'à la suivante.
 
 **Envoi**
 - Appel de l'API Resend en HTTPS avec curl : vérification du certificat activée, délai de 10 secondes au plus.
 - E-mail en texte brut ; l'objet, le nom et « Répondre à » sont nettoyés (aucun retour à la ligne) ; « Répondre à » = e-mail du visiteur, seulement s'il est valide.
-- Échec de Resend : **502**, réponse générique au visiteur (« envoi impossible »), saisie conservée côté navigateur.
+- **Refus de Resend** (4xx, sauf 408 et 409) : rien n'est parti ; **502** `envoi`, message « envoi impossible ». Si un essai précédent du même message était incertain, la réponse reste `incertain` : il est peut-être parti.
+- **Réponse incertaine** (aucune réponse, 408, 409, 5xx) : l'e-mail est peut-être parti ; **502** `incertain`, message « envoi non confirmé ». Même message si un envoi identique est encore en cours (**409** `incertain`). Saisie et jeton conservés : le nouvel essai porte la même clé.
+- **En-tête `Idempotency-Key`** (`contact-<identifiant du jeton>`) : selon la documentation de Resend, une même clé avec le même contenu n'est pas renvoyée pendant 24 heures. C'est une seconde barrière ; la première est la base SQLite. Un même jeton est présenté 3 fois au plus ; une réservation sans résultat depuis 30 secondes (PHP arrêté) peut être reprise.
+- Limite restante : après une réponse incertaine, un visiteur qui recharge la page ou modifie son message obtient un autre jeton ; deux e-mails proches peuvent alors arriver.
 - Le serveur ne conserve **aucun message**.
 
 **Journaux**
@@ -311,7 +318,7 @@ Sur ton compte, chaque site a un dossier `/home/u707298094/domains/<domaine>/`, 
 │       └── ContactHandler.php            logique, jamais appelable directement
 └── private/                             ← JAMAIS servi, JAMAIS touché par le déploiement
     ├── config.php                        clé Resend, adresses de réception et d'expédition, origine du site, clé HMAC
-    ├── contact.sqlite                    limites de demandes (empreintes d'IP, 24 h)
+    ├── contact.sqlite                    jetons utilisés et limites de demandes (empreintes, 24 h)
     └── contact-errors.log                erreurs techniques seulement (§6.1)
 ```
 
@@ -368,6 +375,7 @@ Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont gén�
 | CSP par empreintes sensible aux scripts de Next.js | Empreintes recalculées à chaque build ; meta en premier dans `<head>` ; test E2E sans violation de CSP |
 | Déploiement Git de Hostinger : récupération parfois en retard (suppression des anciens fichiers constatée une fois, PR n° 34, `a242ba9`) | Sans risque pour les secrets (ils sont dans `private/`) ; le job `deployer` attend la bonne `version.txt` et échoue sinon (deux cas rencontrés, corrigés par un nouveau déploiement) |
 | `REMOTE_ADDR` derrière le CDN de Hostinger | Adresse du visiteur visible dans les journaux d'accès (contrôle d'Awad du 28/11/2026) ; selon Hostinger, PHP la reçoit dans `REMOTE_ADDR` ; non mesuré directement dans PHP (§6.1) |
+| Robot patient ou réparti sur beaucoup d'adresses | Le jeton et les limites ralentissent, sans distinguer un humain : jusqu'à 50 e-mails par jour, puis formulaire fermé pour tous (429). Turnstile en réserve si du spam arrive (A6) |
 | Resend sans domaine vérifié | Accepté pour le lancement ; P8 après achat d'un domaine |
 | Textes à deux endroits | Règle R8 et tests de contenu |
 | Ressources absentes (photo, CV) | Emplacements provisoires (C6) ; captures faites par Claude Code |

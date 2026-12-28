@@ -341,6 +341,7 @@ export const contact = {
     tropDeDemandes:
       "Votre message n'est pas parti : trop d'envois ont été reçus récemment. Réessayez plus tard, ou écrivez-moi sur LinkedIn.",
     echec: "Le message n'a pas pu être envoyé. Réessayez, ou écrivez-moi sur LinkedIn.",
+    incertain: "L'envoi de votre message n'est pas confirmé. Réessayez dans une minute, ou écrivez-moi sur LinkedIn.",
   },
   sansJs: "Le formulaire a besoin de JavaScript. Vous pouvez aussi m'écrire sur LinkedIn.",
 };

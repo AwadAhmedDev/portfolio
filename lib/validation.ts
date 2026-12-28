@@ -28,7 +28,7 @@ const visible = (s: string) => s.replace(INVISIBLES, "").trim();
 // liants U+200C et U+200D, utiles à certaines écritures, et le tiret conditionnel U+00AD. Même liste dans ContactHandler.php.
 const INVISIBLES_EMAIL = /[\u200B\u200E\u202A\u202C\u2060\u2066\u2068\u2069\uFEFF]/gu;
 export const nettoyerEmail = (s: string) => s.replace(INVISIBLES_EMAIL, "").trim();
-// Durée minimale de remplissage exigée par le serveur (anti-robots) : même valeur dans ContactHandler.php.
+// Âge minimal du jeton exigé par le serveur, qui le mesure lui-même (anti-robots) : même valeur dans ContactHandler.php.
 export const DUREE_MIN_MS = 3000;
 // Numéro copié d'une page ou d'un carnet d'adresses : caractères invisibles retirés, toute espace ou tout tiret ramené
 // à sa forme simple. Un retour à la ligne reste refusé. Même nettoyage dans ContactHandler.php.

@@ -17,6 +17,7 @@ Décision d'Awad. **Cette section remplace** les textes plus bas quand ils diff�
 - Zones : « Interventions à Paris / Île-de-France · Full remote partout en France · Mobilité nationale ». Jamais présentées comme un lieu de résidence.
 - Délai : « Réponse sous 24 à 48 h ». Aucun autre engagement ; la promesse d'un mois de corrections est retirée et non remplacée.
 - Aucun SIRET, aucune mention d'entreprise immatriculée, aucun prix.
+- Formulaire, envoi non confirmé (réponse perdue ou panne de Resend) : « L'envoi de votre message n'est pas confirmé. Réessayez dans une minute, ou écrivez-moi sur LinkedIn. »
 - Le total des tests n'est plus affiché : les preuves sont données projet par projet.
 - Métier affiché partout (titre, aperçu des réseaux, données structurées, pied de page) : **Développeur FullStack TypeScript freelance**. L'IA reste une expertise complémentaire, dans le sous-titre et dans sa section, jamais dans le titre.
 - Aucune promesse de suivi (« points réguliers », « versions régulières », « informé à chaque étape »).

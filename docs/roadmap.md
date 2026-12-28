@@ -5,7 +5,7 @@
 > Rôle : suivre le développement **réel** du portfolio, lot par lot : ce qui est fait, ce qui reste, ce qui bloque, et quand un lot peut être déclaré terminé.
 > Ce document ne remplace aucun document validé : en cas d'écart, font foi : `content/pages.ts` pour les textes des pages, `contenus.md` pour leurs règles et pour les textes des cartes et des fiches (R8), les maquettes et `design.md` pour la présentation, `architecture.md` pour la technique.
 
-> **Mise à jour du 28/12/2026 (décision d'Awad)** : le site vise uniquement les missions freelance. Les lots ci-dessous décrivent la V1 et restent comme historique : `components/ui/LiensCV.tsx` est supprimé, `?demande=freelance` ne coche plus rien, le total de 185 tests n'est plus affiché et les textes des pages ne sont plus recopiés de `contenus.md`. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le site vise uniquement les missions freelance. Les lots ci-dessous décrivent la V1 et restent comme historique : `components/ui/LiensCV.tsx` est supprimé, `?demande=freelance` ne coche plus rien, le délai de 3 s du formulaire est mesuré par le serveur avec un jeton à usage unique (`architecture.md` §6.1), le total de 185 tests n'est plus affiché et les textes des pages ne sont plus recopiés de `contenus.md`. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
 
 ---
 

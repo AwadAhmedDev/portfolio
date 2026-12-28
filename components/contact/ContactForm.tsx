@@ -15,7 +15,8 @@ import {
   type Saisie,
 } from "@/lib/validation";
 
-type Etat = "normal" | "envoi" | "succes" | "trop" | "echec";
+type Etat = "normal" | "envoi" | "succes" | "trop" | "echec" | "incertain";
+type Reponse = { ok?: boolean; erreur?: string; champs?: Champ[]; jeton?: string } | null;
 const VIDE: Saisie = { nom: "", email: "", telephone: "", demande: "", message: "", accord: false };
 const ORDRE: Champ[] = ["nom", "email", "telephone", "demande", "message", "accord"];
 const c = contact.champs;
@@ -32,9 +33,23 @@ const demandeDeLAdresse = () => {
   return DEMANDES.find((d) => d.toLowerCase() === voulue) ?? "";
 };
 const auBuild = () => "";
-// Durée de remplissage, lue seulement au moment de l'envoi (dans le gestionnaire, jamais au rendu).
-// performance.now() ne dépend pas de l'heure de l'ordinateur ; arrondi, car le serveur attend un entier.
-const depuis = (debut: number) => Math.round(performance.now() - debut);
+async function appeler(donnees: object): Promise<{ statut: number; corps: Reponse }> {
+  const rep = await fetch("/contact.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(donnees),
+  });
+  return { statut: rep.status, corps: (await rep.json().catch(() => null)) as Reponse };
+}
+// Jeton daté et signé par le serveur, seul juge du délai minimal. « recu » sert seulement à attendre avant d'envoyer ;
+// performance.now() ne dépend pas de l'heure de l'ordinateur.
+const demanderJeton = () =>
+  appeler({ action: "jeton" }).then(
+    ({ corps }) => (typeof corps?.jeton === "string" ? { valeur: corps.jeton, recu: performance.now() } : null),
+    () => null,
+  );
+const delaiEcoule = (recu: number) =>
+  new Promise((fin) => setTimeout(fin, DUREE_MIN_MS + 50 - (performance.now() - recu)));
 // Champ refusé par le serveur alors que le navigateur l'avait accepté.
 const refus: Erreurs = { email: m.emailInvalide, telephone: m.telephoneInvalide, accord: m.accord };
 
@@ -48,19 +63,18 @@ function Erreur({ id, message }: { id: string; message?: string }) {
   );
 }
 
-// Formulaire de contact : 6 états (design.md §5.3), envoi en JSON vers /contact.php (architecture.md §6.1).
+// Formulaire de contact : 7 états (design.md §5.3), envoi en JSON vers /contact.php (architecture.md §6.1).
 export function ContactForm() {
   const [champs, setChamps] = useState<Saisie>(VIDE);
   const [demandeChoisie, setDemandeChoisie] = useState<string | null>(null);
   const [erreurs, setErreurs] = useState<Erreurs>({});
   const [etat, setEtat] = useState<Etat>("normal");
-  const ouverture = useRef(0);
+  const jeton = useRef<ReturnType<typeof demanderJeton> | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const demandeAdresse = useSyncExternalStore(sansAbonnement, demandeDeLAdresse, auBuild);
   const saisie: Saisie = { ...champs, demande: demandeChoisie ?? demandeAdresse };
 
   useEffect(() => {
-    ouverture.current = performance.now(); // temps minimum de remplissage contrôlé par le serveur
     // Un lien vers /contact/ suivi depuis cette page (« Cadrer une mission ») efface le besoin coché, pas la saisie.
     const effacerBesoin = (ev: MouseEvent) => {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // ouvert ailleurs : cette page ne change pas
@@ -87,6 +101,20 @@ export function ContactForm() {
     return !!premier;
   }
 
+  /** Envoie la saisie avec un jeton assez ancien. Jeton refusé (expiré, déjà utilisé) : un seul nouvel essai, avec un autre. */
+  async function transmettre(piege: string, dernierEssai = false): Promise<{ statut: number; corps: Reponse } | null> {
+    const recu = (await (jeton.current ??= demanderJeton())) ?? (await (jeton.current = demanderJeton()));
+    if (!recu) {
+      jeton.current = null;
+      return null; // aucun jeton : rien n'a été envoyé
+    }
+    await delaiEcoule(recu.recu);
+    const rep = await appeler({ ...saisie, site_web: piege, jeton: recu.valeur });
+    if (rep.statut !== 403 || rep.corps?.erreur !== "jeton") return rep;
+    jeton.current = null;
+    return dernierEssai ? rep : transmettre(piege, true);
+  }
+
   async function envoyer(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const e = valider(saisie);
@@ -94,24 +122,21 @@ export function ContactForm() {
     if (allerALaPremiere(e)) return setEtat("normal");
     setEtat("envoi");
     const piege = (formRef.current?.elements.namedItem("site_web") as HTMLInputElement | null)?.value ?? "";
-    // Le serveur écarte sans le dire un envoi trop rapide (robots) : on attend, pour ne perdre aucun vrai message.
-    const attente = DUREE_MIN_MS - depuis(ouverture.current);
-    if (attente > 0) await new Promise((fin) => setTimeout(fin, attente + 50));
     try {
-      const rep = await fetch("/contact.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...saisie, site_web: piege, duree: depuis(ouverture.current) }),
-      });
-      const corps = (await rep.json().catch(() => null)) as { ok?: boolean; champs?: Champ[] } | null;
+      const rep = await transmettre(piege);
+      if (!rep) return setEtat("echec");
+      const { statut, corps } = rep;
       // Champ caché rempli (extension du navigateur) ou réponse qui ne vient pas du script : rien n'a été envoyé.
-      if (rep.ok && (piege || corps?.ok !== true)) setEtat("echec");
-      else if (rep.ok) {
+      if (statut === 200 && (piege || corps?.ok !== true)) setEtat("echec");
+      else if (statut === 200) {
+        jeton.current = null; // un jeton par message
         setChamps(VIDE);
         setDemandeChoisie("");
         setEtat("succes");
-      } else if (rep.status === 429) setEtat("trop");
-      else if (rep.status === 422) {
+      } else if (statut === 429) setEtat("trop");
+      // Envoi non confirmé, ou serveur coupé avant sa réponse. Le jeton est gardé : réessayer ne crée pas de doublon.
+      else if (corps?.erreur === "incertain" || (statut >= 500 && !corps)) setEtat("incertain");
+      else if (statut === 422) {
         const serveur: Erreurs = {};
         for (const k of ORDRE) if (corps?.champs?.includes(k)) serveur[k] = refus[k] ?? m.refuse;
         // Rendu immédiat : les champs doivent être réactivés avant de recevoir le focus.
@@ -122,7 +147,7 @@ export function ContactForm() {
         if (!allerALaPremiere(serveur)) setEtat("echec");
       } else setEtat("echec");
     } catch {
-      setEtat("echec");
+      setEtat("incertain"); // réseau coupé pendant l'envoi : le message est peut-être arrivé
     }
   }
 
@@ -132,7 +157,14 @@ export function ContactForm() {
   };
 
   return (
-    <form ref={formRef} onSubmit={envoyer} noValidate aria-busy={envoiEnCours} className="flex flex-col gap-6">
+    <form
+      ref={formRef}
+      onSubmit={envoyer}
+      onFocus={() => void (jeton.current ??= demanderJeton())}
+      noValidate
+      aria-busy={envoiEnCours}
+      className="flex flex-col gap-6"
+    >
       <div>
         <label htmlFor="nom" className="font-semibold">
           {c.nom} {c.obligatoire}
@@ -282,9 +314,9 @@ export function ContactForm() {
           {m.succes}
         </p>
       )}
-      {(etat === "trop" || etat === "echec") && (
+      {(etat === "trop" || etat === "echec" || etat === "incertain") && (
         <p role="alert" className="rounded-[10px] bg-error-bg p-4 font-medium text-error-fg">
-          {(etat === "trop" ? m.tropDeDemandes : m.echec).replace("LinkedIn.", "")}
+          {{ trop: m.tropDeDemandes, echec: m.echec, incertain: m.incertain }[etat].replace("LinkedIn.", "")}
           <a href={liens.linkedin} className="underline underline-offset-4">
             LinkedIn
           </a>

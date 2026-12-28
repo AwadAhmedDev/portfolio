@@ -174,7 +174,9 @@ Fond `--sf` ; navigation (Projets, À propos, Contact, CV, Mentions légales), p
 | Solidays | Encadré d'équipe tout en haut ; pas de tableau Lighthouse |
 | eMatériel | « en mode test » en gras ; tableau avec 3 scores mobile « Non relevé », à compléter après la nouvelle mesure (A3) |
 
-### 5.3 Formulaire de contact — les 6 états
+### 5.3 Formulaire de contact — les 7 états
+
+*28/12/2026 : 7e état « Envoi non confirmé » ajouté dans le code, sans maquette ; il reprend l'alerte d'« Envoi impossible ».*
 
 Textes : `content/pages.ts`.
 
@@ -186,6 +188,7 @@ Textes : `content/pages.ts`.
 | Confirmation | Alerte de succès (`role="status"`) au-dessus du formulaire, formulaire vidé |
 | Trop de demandes | Alerte d'erreur (`role="alert"`), saisie conservée |
 | Envoi impossible | Alerte d'erreur avec lien LinkedIn, saisie conservée |
+| Envoi non confirmé | Même alerte, autre texte : le message est peut-être parti |
 
 - « Votre demande » est **facultatif**, en 3 boutons radio (C16). Les autres champs portent « (obligatoire) » dans leur libellé.
 - Le lien « En savoir plus » est hors du libellé de la case d'accord, avec une zone cliquable de 44 px.
