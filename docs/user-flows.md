@@ -7,6 +7,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : les parcours « recruteur » ne sont plus servis ; le parcours principal est accueil → offre ou étude de cas → « Cadrer une mission » → formulaire. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## Parcours 1 — Un recruteur découvre le profil et consulte les réalisations
 
 **Visiteur** : recruteur ou RH, souvent depuis LinkedIn ou une candidature, 30 secondes à 2 minutes.

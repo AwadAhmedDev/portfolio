@@ -3,7 +3,9 @@
 > Statut : **V1 terminée et déployée le 29/11/2026** (commit en production `01312e7`, PR n° 48 ; clôture validée par Awad). Mise à jour du 29/11/2026. Les vérifications non faites ne sont **pas** déclarées faites : elles sont reportées après la V1 et listées au §4 bis.
 > Historique : proposition du 23/11/2026, auditée et corrigée le 23/11/2026 (décisions RM1 à RM6 intégrées) ; mise à jour du 28/11/2026 d'après l'audit final du 27/11/2026.
 > Rôle : suivre le développement **réel** du portfolio, lot par lot : ce qui est fait, ce qui reste, ce qui bloque, et quand un lot peut être déclaré terminé.
-> Ce document ne remplace aucun document validé : en cas d'écart, `contenus.md` fait foi pour les textes, les maquettes et `design.md` pour la présentation, `architecture.md` pour la technique.
+> Ce document ne remplace aucun document validé : en cas d'écart, font foi : `content/pages.ts` pour les textes des pages, `contenus.md` pour leurs règles et pour les textes des cartes et des fiches (R8), les maquettes et `design.md` pour la présentation, `architecture.md` pour la technique.
+
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le site vise uniquement les missions freelance. Les lots ci-dessous décrivent la V1 et restent comme historique : `components/ui/LiensCV.tsx` est supprimé, `?demande=freelance` ne coche plus rien, le délai de 3 s du formulaire est mesuré par le serveur avec un jeton à usage unique (`architecture.md` §6.1), le total de 185 tests n'est plus affiché et les textes des pages ne sont plus recopiés de `contenus.md`. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
 
 ---
 
@@ -41,7 +43,7 @@
 1. **Un lot n'est « terminé » qu'après une vérification réelle** (commande, test, affichage dans le navigateur, mesure), jamais parce que ses fichiers existent.
 2. **Chaque lot terminé est validé par Awad** avant de commencer le lot suivant. Les lots déjà avancés ne sont pas recommencés : on termine ce qui manque.
 3. **Aucune fonctionnalité en plus** de ce que décrivent les documents validés ; aucune décision métier modifiée ; les **6 projets validés** sont conservés tels quels.
-4. **Aucune information inventée** : chaque texte vient de `contenus.md`, chaque chiffre de `content/projets.ts`, lui-même recopié des documents (R8).
+4. **Aucune information inventée** : les textes suivent la règle R8 (`architecture.md` §4), chaque chiffre vient de `content/projets.ts`, lui-même recopié des documents.
 5. **Budget JavaScript : 150 Ko = 153 600 octets par page**, mesurés en gzip niveau 9, chunks partagés compris (`architecture.md` §7.1). Il ne change pas sans l'autorisation d'Awad. Chaque nouvelle page ou fonctionnalité est mesurée.
 6. **Aucun commit, push, déploiement, installation ou modification de document sans l'accord d'Awad.**
 7. **Aucune opération sur Hostinger** (création de site, envoi de fichiers, réglage) **sans l'accord explicite d'Awad** (RM6). Déploiement autorisé par Awad le 23/11/2026 : chaque mise en ligne passe par une fusion dans `main` qu'il valide.

@@ -20,8 +20,9 @@ return [
     // Adresse exacte du site (protocole + domaine, sans « / » final) : seules ses pages peuvent envoyer le formulaire.
     'origine' => 'https://awadahmed.fr',
 
-    // Clé aléatoire de 64 caractères hexadécimaux (32 octets), pour l'empreinte des adresses IP.
-    // À générer une fois, par exemple dans PowerShell :
-    //   -join ((1..32) | ForEach-Object { '{0:x2}' -f (Get-Random -Maximum 256) })
+    // Clé aléatoire de 64 caractères hexadécimaux (32 octets) : empreinte des adresses IP et signature des jetons.
+    // À générer une fois avec un générateur cryptographique (jamais Get-Random). Dans PowerShell :
+    //   $o = [byte[]]::new(32); [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($o); -join ($o | ForEach-Object { '{0:x2}' -f $_ })
+    // Clé de moins de 32 caractères, ou valeur ci-dessous laissée telle quelle : le formulaire répond 503.
     'cle_hmac' => 'REMPLACER_PAR_64_CARACTERES_HEXADECIMAUX',
 ];

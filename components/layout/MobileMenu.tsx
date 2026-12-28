@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { estCourante } from "./NavLiens";
-import { nav } from "@/content/site";
+import { CTA, nav } from "@/content/site";
 import { IconeCroix, IconeMenu } from "@/components/ui/icones";
 import { bouton } from "@/components/ui/styles";
 import { ThemeToggle } from "./ThemeToggle";
@@ -67,7 +67,10 @@ export function MobileMenu() {
               {l.label}
             </Link>
           ))}
-          <div className="pt-2">
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link href="/contact/" onClick={() => setOuvert(false)} className={bouton.principal}>
+              {CTA}
+            </Link>
             <ThemeToggle avecLibelle />
           </div>
         </nav>

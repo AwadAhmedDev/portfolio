@@ -7,6 +7,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le site vise uniquement les missions freelance ; les adresses des pages ne changent pas, mais l'accueil (§3.1), À propos (§3.4) et Contact (§3.5) ont de nouveaux contenus et boutons. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## 1. Vue d'ensemble
 
 ```

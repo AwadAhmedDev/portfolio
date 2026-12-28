@@ -12,20 +12,14 @@ export const nav = [
   { href: "/contact/", label: "Contact" },
 ] as const;
 
+// Bouton principal du site, ici et non dans pages.ts : le menu mobile l'importe sans charger tous les textes (budget JS).
+export const CTA = "Cadrer une mission";
+
 export const liens = {
   linkedin: "https://www.linkedin.com/in/awad-dev",
   github: "https://github.com/AwadAhmedDev",
   codePortfolio: "https://github.com/AwadAhmedDev/portfolio",
 } as const;
-
-// Un CV non fourni n'a pas de lien (EF-7). Mettre `taille` (ex. « 150 Ko ») quand le PDF est ajouté dans public/cv/.
-export type CV = { langue: "fr" | "en"; nom: string; fichier: string; taille: string | null };
-export const cvs: CV[] = [
-  { langue: "fr", nom: "CV en français", fichier: "/cv/awad-cv-fr.pdf", taille: "130 Ko" },
-  { langue: "en", nom: "CV en anglais", fichier: "/cv/awad-cv-en.pdf", taille: "127 Ko" },
-];
-export const cvsDisponibles = () => cvs.filter((c) => c.taille !== null);
-export const cvFrancais = () => cvsDisponibles().find((c) => c.langue === "fr");
 
 // Pied de page (design.md §4.2, refait à la demande d'Awad le 23/11/2026) : intitulés des colonnes et lien de retour.
 export const piedDePage = {

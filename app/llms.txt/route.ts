@@ -23,11 +23,19 @@ ${accueil.presentation}
 
 ## Projets
 
-${projets.map((p) => `- [${p.nom}](${SITE_URL}/projets/${p.slug}/) (${p.badge}): ${p.phrase}`).join("\n")}
+${projets.map((p) => `- [${p.nom}](${SITE_URL}/projets/${p.slug}/) (${[p.badge, p.equipe].filter(Boolean).join(", ")}): ${p.phrase}`).join("\n")}
 
-## ${accueil.freelance.realisationsTitre}
+## Missions freelance
 
-${accueil.freelance.realisations.map((r) => `- ${r}`).join("\n")}
+${accueil.lieu}
+
+${accueil.offres.liste.map((o) => `- ${o.titre}: ${o.solution} (${o.format})`).join("\n")}
+
+## ${accueil.ia.titre}
+
+${accueil.ia.niveaux.map((n) => `- ${n.niveau}, ${n.titre}: ${n.texte}`).join("\n")}
+
+${accueil.ia.transparence}
 
 ## Ailleurs
 

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { aPropos, contact } from "@/content/pages";
+import { contact } from "@/content/pages";
 import { liens } from "@/content/site";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { LiensCV } from "@/components/ui/LiensCV";
 import { IconeGitHub, IconeLinkedIn } from "@/components/ui/icones";
 import { bouton } from "@/components/ui/styles";
 
@@ -61,7 +60,6 @@ export default function Contact() {
                 GitHub
               </a>
             </div>
-            <LiensCV texte={aPropos.cvTexte} />
           </div>
         </div>
 

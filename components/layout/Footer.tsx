@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { accueil } from "@/content/pages";
-import { cvFrancais, liens, nav, piedDePage, SITE_NOM } from "@/content/site";
+import { liens, nav, piedDePage, SITE_NOM } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { IconeGitHub, IconeHaut, IconeLinkedIn } from "@/components/ui/icones";
 import { bouton } from "@/components/ui/styles";
@@ -11,7 +11,6 @@ const titre = "mono text-[12px] font-medium uppercase tracking-[0.08em] text-mut
 
 // Pied de page (design.md §4.2) : identité et disponibilité, puis navigation et réseaux, puis mentions.
 export function Footer() {
-  const cv = cvFrancais();
   return (
     <footer className="mt-auto border-t border-border bg-muted">
       <div className="conteneur grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -26,7 +25,7 @@ export function Footer() {
             {accueil.disponibilite}
           </p>
           <Link href="/contact/" className={bouton.principal}>
-            Me contacter
+            {accueil.cta}
           </Link>
         </div>
 
@@ -40,13 +39,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            {cv && (
-              <li>
-                <a href={cv.fichier} download className={lien}>
-                  CV
-                </a>
-              </li>
-            )}
             <li>
               <Link href="/mentions-legales/" className={lien}>
                 Mentions légales

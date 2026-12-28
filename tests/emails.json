@@ -1,0 +1,84 @@
+{
+  "acceptes": [
+    "camille@example.org",
+    "camille.martin+devis@sous-domaine.example.co.uk",
+    "o'neil_1@example.fr",
+    "A@B.FR"
+  ],
+  "nettoyes": [
+    {
+      "saisi": "ca\u200bmille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u200emille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u202amille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u202cmille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u2060mille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u2066mille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u2068mille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\u2069mille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "ca\ufeffmille@example.org",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": "\u202acamille@example.org\u202c",
+      "attendu": "camille@example.org"
+    },
+    {
+      "saisi": " \u200b camille@exam\u2060ple.org \ufeff\u00a0",
+      "attendu": "camille@example.org"
+    }
+  ],
+  "refuses": [
+    "camille",
+    "camille@example",
+    "a..b@example.fr",
+    ".a@example.fr",
+    "a.@example.fr",
+    "é@example.fr",
+    "a@exämple.fr",
+    "a@b..fr",
+    "a@-b.fr",
+    "a@b-.fr",
+    "a b@example.fr",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.fr",
+    "a\u200cb@example.fr",
+    "a\u200db@example.fr",
+    "a\u00adb@example.fr",
+    "a\u200fb@example.fr",
+    "a\u202bb@example.fr",
+    "a\u202db@example.fr",
+    "a\u202eb@example.fr",
+    "a\u2067b@example.fr",
+    "a.\u200b.b@example.fr",
+    "a.\u200b@example.fr",
+    "a\u200b b@example.fr",
+    "a\u200b@b@example.fr",
+    "a@\u200b.fr",
+    "a\u200b@example",
+    "a@example.fr\u200b\nBcc: x@example.org",
+    "a@example.fr\u200b,b@example.fr"
+  ]
+}

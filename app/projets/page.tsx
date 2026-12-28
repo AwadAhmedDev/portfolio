@@ -3,6 +3,7 @@ import { metaPage } from "@/lib/seo";
 import Link from "next/link";
 import { pageProjets } from "@/content/pages";
 import { projets } from "@/content/projets";
+import { CTA } from "@/content/site";
 import { ProjectCard } from "@/components/projet/ProjectCard";
 import { bouton } from "@/components/ui/styles";
 
@@ -27,7 +28,7 @@ export default function Projets() {
         <div className="conteneur flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <p className="text-[clamp(22px,3vw,28px)] font-bold tracking-tight">{pageProjets.bas}</p>
           <Link href="/contact/" className={bouton.principal}>
-            Me contacter
+            {CTA}
           </Link>
         </div>
       </section>

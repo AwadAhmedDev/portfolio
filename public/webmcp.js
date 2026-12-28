@@ -7,7 +7,7 @@
     Promise.resolve(
       m.registerTool({
         name: "lister_projets",
-        description: "Projets, pages et liens d'Awad Dev, développeur Full Stack, en Markdown. Sans paramètre.",
+        description: "Projets, pages et liens d'Awad Dev, développeur FullStack TypeScript, en Markdown. Sans paramètre.",
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
         annotations: { readOnlyHint: true },
         // Entrée ignorée : l'outil n'a aucun paramètre et ne lit que ce fichier public.

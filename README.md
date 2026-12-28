@@ -1,6 +1,6 @@
 # Portfolio — Awad Dev
 
-Portfolio d'Awad (« Awad Dev »), développeur Full Stack JavaScript / TypeScript : six projets réels (trois projets clients en ligne, un projet personnel, deux projets de formation), compétences, parcours et formulaire de contact. Site entièrement en français.
+Portfolio d'Awad (« Awad Dev »), développeur FullStack TypeScript freelance : offres, six projets réels (deux projets clients, une plateforme réalisée en stage, un projet personnel, deux projets de formation), compétences, parcours et formulaire de contact. Site entièrement en français.
 
 > En ligne : https://awadahmed.fr — développement par pull request sur `main` ; chaque fusion dans `main` est mise en ligne automatiquement après une CI verte. Avancement détaillé : [`docs/roadmap.md`](docs/roadmap.md).
 
@@ -18,7 +18,7 @@ Portfolio d'Awad (« Awad Dev »), développeur Full Stack JavaScript / TypeScri
 - **Budget de 150 Ko de JavaScript compressé par page**, contrôlé après chaque build ; le build échoue au-delà.
 - **CSP stricte sans `unsafe-inline` ni `unsafe-eval`** : empreinte SHA-256 de chaque script intégré, ajoutée dans chaque page après le build.
 - **Formulaire protégé** : origine contrôlée, limites d'envoi, champ piège, adresse IP jamais gardée en clair (empreinte HMAC). Les clés restent sur le serveur, hors du dossier publié et hors du dépôt.
-- **Textes et chiffres dans `content/`**, recopiés des documents validés ; les chiffres (dont le total des tests des projets) sont calculés, jamais écrits dans les pages.
+- **Textes et chiffres dans `content/`**, selon les règles de `docs/contenus.md` ; le nombre de projets clients est calculé sur l'accueil et À propos, et écrit en toutes lettres dans l'introduction de Projets.
 
 ## Organisation
 
@@ -27,7 +27,7 @@ app/          pages, métadonnées, plan du site
 components/   affichage (en-tête, cartes, formulaire, images)
 content/      textes, projets, images déclarées
 cv/           sources HTML des deux CV ; génération des PDF : cv/README.md
-lib/          calculs (total des tests, tri chronologique de la frise), SEO, validation du formulaire
+lib/          calculs (projets clients, tri chronologique de la frise), SEO, validation du formulaire
 public/       fichiers servis tels quels, dont contact.php et .htaccess
 scripts/      contrôles après le build (CSP, budget JS) et préparation des images
 tests/        unit/ (Vitest), php/, e2e/ (Playwright)

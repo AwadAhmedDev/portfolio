@@ -5,6 +5,8 @@
 
 ---
 
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : la décision D3 (emploi d'abord) est remplacée : le site vise uniquement les missions freelance. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+
 ## 1. Product Discovery
 
 ### Le problème

@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { cvFrancais, LOGO_NOM, SITE_NOM } from "@/content/site";
+import { accueil } from "@/content/pages";
+import { LOGO_NOM, SITE_NOM } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { bouton } from "@/components/ui/styles";
 import { MobileMenu } from "./MobileMenu";
 import { NavLiens } from "./NavLiens";
 import { ThemeToggle } from "./ThemeToggle";
 
-// En-tête fixe de 64 px (design.md §4.1). Le bouton « CV » n'apparaît que si le PDF est fourni (EF-7).
+// En-tête fixe de 64 px (design.md §4.1). Bouton masqué quand la place manque : sous 640 px (il est dans le menu mobile) et de 768 à 1 023 px.
 export function Header() {
-  const cv = cvFrancais();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card">
       <div className="conteneur relative flex h-16 items-center justify-between gap-4">
@@ -22,11 +22,11 @@ export function Header() {
         </Link>
         <NavLiens />
         <div className="flex items-center gap-2">
-          {cv && (
-            <a href={cv.fichier} download className={bouton.secondaire} aria-label="CV en français (PDF)">
-              CV
-            </a>
-          )}
+          <div className="hidden sm:block md:hidden lg:block">
+            <Link href="/contact/" className={bouton.principal}>
+              {accueil.cta}
+            </Link>
+          </div>
           <div className="hidden md:block">
             <ThemeToggle />
           </div>

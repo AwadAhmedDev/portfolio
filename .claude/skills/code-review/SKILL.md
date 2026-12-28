@@ -16,7 +16,8 @@ Ce Skill **lit et juge** ; il ne modifie aucun fichier, sauf demande explicite d
 ## Grille de lecture
 
 **Conformité aux documents**
-- Textes identiques à `contenus.md` (même ponctuation) ; texte modifié des deux côtés dans le même commit (R8).
+- Positionnement freelance uniquement et règles de `contenus.md`, « Mise à jour du 28/12/2026 ».
+- Textes des pages (`content/pages.ts`) conformes à ces règles ; textes des cartes et des fiches (`content/projets.ts`) identiques à `contenus.md` §2 et §3 et modifiés des deux côtés dans le même commit (R8).
 - Aucun texte ni chiffre en dur dans `app/` ou `components/` : ils viennent de `content/` ou `lib/stats.ts`.
 - Rien qui ne soit demandé par un document ou une décision : une fonctionnalité en plus est une remarque bloquante.
 
@@ -40,7 +41,7 @@ Ce Skill **lit et juge** ; il ne modifie aucun fichier, sauf demande explicite d
 - Images avec dimensions fixées ; aucun `style=` (refusé par la CSP).
 
 **Régressions**
-- Comportements déjà vérifiés : thème sans flash, menu mobile (clic, Échap, clic en dehors, focus rendu), focus sur le premier champ en erreur, `?demande=freelance`, 404 avec code 404, liens « site » et « code » absents quand ils n'existent pas.
+- Comportements déjà vérifiés : thème sans flash, menu mobile (clic, Échap, clic en dehors, focus rendu), focus sur le premier champ en erreur, `?demande=construire` qui pré-coche le besoin (les anciens `freelance` et `poste` ne cochent rien), 404 avec code 404, liens « site » et « code » absents quand ils n'existent pas.
 - Tests supprimés, affaiblis, `.skip` ou `.only` : bloquant.
 - Changement d'un script de `scripts/` : vérifier ses tests dans `tests/unit/scripts.test.ts`.
 
@@ -50,7 +51,7 @@ Ce Skill **lit et juge** ; il ne modifie aucun fichier, sauf demande explicite d
 
 | Niveau | Sens | Exemples |
 |---|---|---|
-| **Bloquant** | À corriger avant commit ou fusion | Test en échec, texte différent de `contenus.md`, budget dépassé, `style=` ou `unsafe-inline`, donnée inventée, adresse e-mail, régression |
+| **Bloquant** | À corriger avant commit ou fusion | Test en échec, texte contraire à la règle R8, budget dépassé, `style=` ou `unsafe-inline`, donnée inventée, adresse e-mail, régression |
 | **Important** | À corriger bientôt, ne casse rien aujourd'hui | Duplication de règles, composant client évitable, type trop large, test manquant pour une branche nouvelle |
 | **Facultatif** | Amélioration possible | Nom plus clair, petite simplification |
 

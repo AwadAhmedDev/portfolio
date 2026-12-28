@@ -11,15 +11,18 @@ Ce Skill ne modifie rien pendant la revue et ne lit jamais de secret réel (`pri
 
 ## 1. Formulaire et script PHP
 
-Fichiers : `public/contact.php`, `public/_app/ContactHandler.php`, `public/_app/.htaccess`, `components/contact/ContactForm.tsx`, `lib/validation.ts`, `tests/php/contact-handler.test.php`.
+Fichiers : `public/contact.php`, `public/_app/ContactHandler.php`, `public/_app/.htaccess`, `components/contact/ContactForm.tsx`, `lib/validation.ts`, `tests/php/contact-handler.test.php`, `tests/php/contact-concurrence.test.php`.
 
 Vérifier, règle par règle (§6.1) :
 - `POST` seul (405 + `Allow`), `application/json` (415), corps ≤ 16 384 octets contrôlé **avant** lecture (413), JSON invalide (400).
 - `Origin` **exactement égale** à l'origine configurée ; absente → 403 ; `Sec-Fetch-Site` présent ≠ `same-origin` → 403 ; aucun en-tête CORS.
-- Champs : nom 1–100 caractères (`mb_strlen`) sans caractère de contrôle ; e-mail ≤ 254 + `FILTER_VALIDATE_EMAIL` ; demande facultative parmi `DEMANDES` ; message 20–3 000 caractères ; accord strictement `true` ; champs inconnus ignorés ; 422 sans renvoyer le contenu.
-- Champ piège ou envoi en moins de 3 s → 200 neutre, rien envoyé ni enregistré.
-- Limites R10 : `LIMITES_IP` 3 / 10 min et 10 / 24 h, `LIMITE_GLOBALE` 50 / 24 h → 429 + `Retry-After` ; lignes de plus de 24 h effacées.
-- IP : `REMOTE_ADDR` seul (jamais `X-Forwarded-For`), stockée uniquement en `hash_hmac('sha256', …)` avec la clé privée.
+- Champs : nom 1–100 caractères (`mb_strlen`), dont au moins un visible, sans caractère de contrôle ; e-mail nettoyé des seuls `INVISIBLES_EMAIL`, puis ≤ 254 + `FILTER_VALIDATE_EMAIL` ; téléphone facultatif, 8 à 15 chiffres, 30 caractères au plus après nettoyage ; demande facultative parmi `DEMANDES` ; message 20–3 000 caractères, invisibles non comptés dans les 20 ; accord strictement `true` ; champs inconnus ignorés ; 422 sans renvoyer le contenu.
+- Champ piège autre qu'un texte vide (rempli, absent, autre type) → 200 neutre, rien envoyé ni enregistré.
+- Jeton : `random_bytes`, signature comparée avec `hash_equals`, âge de 3 s à 2 h mesuré par le serveur seul (aucune durée du navigateur) ; invalide ou déjà utilisé pour un autre message → 403 ; rejeu identique → aucun second e-mail.
+- Réservation (jeton + limites) dans un seul `BEGIN IMMEDIATE`, validée avant l'appel à Resend ; aucun appel réseau dans une transaction.
+- Réponse de Resend absente, 408, 409 ou 5xx → `incertain`, jamais un succès ; nouvel essai avec la même `Idempotency-Key`, 3 au plus.
+- Limites R10 : `LIMITES_IP` 3 / 10 min et 10 / 24 h, `LIMITE_GLOBALE` 50 / 24 h → 429 + `Retry-After` ; lignes de plus de 24 h et empreintes de message de plus de 2 h effacées.
+- IP : `REMOTE_ADDR` seul (jamais `X-Forwarded-For`), IPv6 regroupée par /64, stockée uniquement en `hash_hmac('sha256', …)` avec la clé privée.
 - E-mail : texte brut ; objet et `Reply-To` sans retour à la ligne (injection d'en-têtes) ; `Reply-To` seulement si l'e-mail est valide ; curl avec vérification TLS et délai de 10 s ; échec → 502 générique.
 - Journal `private/contact-errors.log` : codes d'erreur et statut HTTP de Resend **seulement** ; jamais nom, e-mail, message ni IP ; 1 Mo maximum, 30 jours.
 - `ContactHandler.php` s'arrête sans la constante `PORTFOLIO_ENTREE` ; `config.php` absent → 503 sans détail ; `display_errors` à 0 ; réponses JSON avec `no-store` et `nosniff`.

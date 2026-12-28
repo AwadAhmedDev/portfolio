@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/segments-plats.mjs out && node scripts/csp-hashes.mjs out && node scripts/js-budget.mjs out",
-    "test:php": "php tests/php/contact-handler.test.php",
+    "test:php": "php tests/php/contact-handler.test.php && php tests/php/contact-concurrence.test.php",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",

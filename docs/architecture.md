@@ -2,9 +2,11 @@
 
 > Statut : **architecture validée par Awad le 22/11/2026** (décisions R1 à R9 ci-dessous).
 > Mise à jour du 28/11/2026 : le code existe et le site est en ligne depuis le 23/11/2026. Les écarts entre ce document et le code sont signalés là où ils comptent (§1, §2, §8) et suivis dans `roadmap.md` §10.
-> Sources : `requirements.md`, `sitemap.md`, `contenus.md`, `design.md`. En cas d'écart : `contenus.md` pour les textes, les maquettes et `design.md` pour la présentation, ce document pour la technique.
+> Sources : `requirements.md`, `sitemap.md`, `contenus.md`, `design.md`. En cas d'écart : `content/pages.ts` pour les textes des pages, `contenus.md` pour leurs règles et pour les textes des cartes et des fiches (R8), les maquettes et `design.md` pour la présentation, ce document pour la technique.
 
 ---
+
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Un jeton signé à usage unique remplace la durée déclarée par le navigateur : le serveur mesure lui-même les 3 secondes, et les places des limites d'envoi sont réservées avant l'appel à Resend. Le navigateur attend ces 3 secondes, et n'affiche un succès que si le script le confirme et si le champ piège est vide. Côté serveur, le champ piège doit être un texte vide, et les caractères invisibles ne comptent pas comme du texte ; les valeurs des limites d'envoi ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
 
 ## 1. Choix généraux
 
@@ -54,7 +56,7 @@ portfolio/
 │   ├── site.ts                   métadonnées, liens LinkedIn/GitHub, CV, textes communs
 │   └── pages.ts                  textes de l'accueil, d'À propos, de Contact, des mentions
 ├── lib/
-│   ├── stats.ts                  total des tests distincts et son détail
+│   ├── stats.ts                  nombre de projets clients (stage non compté)
 │   ├── seo.ts                    adresse du site (SITE_URL), métadonnées et Open Graph de chaque page
 │   ├── frise.ts                  frise d'À propos, triée par date de début (dateDebut)
 │   ├── validation.ts             règles du formulaire, identiques à celles du script PHP
@@ -86,7 +88,7 @@ portfolio/
 
 - **`app/`** : routes, métadonnées et assemblage ; aucun texte écrit en dur.
 - **`components/`** : affichage, sans données propres. Le gabarit de fiche lit un projet et affiche ses variantes d'après les données (pas de site, pas de code, mention d'équipe, tableau Lighthouse partiel ou absent, schéma du template).
-- **`content/`** : seule source des textes et des chiffres **dans le code**, recopiée mot pour mot de `contenus.md` (R8).
+- **`content/`** : seule source des textes et des chiffres **dans le code**, selon la règle R8 (ci-dessous).
 - **`lib/`** : calculs et outils.
 - **`public/`** : fichiers servis tels quels.
 - **`public/_app/`** : code serveur PHP, inclus par `contact.php`, jamais accessible directement (§8.1).
@@ -105,10 +107,10 @@ lighthouse: { date: "2026-11-22", ordinateur: { … }, mobile: { performance: 98
 // null = « Non relevé »
 ```
 
-- `lib/stats.ts` calcule le total des tests distincts (**185**) et son détail dans l'ordre validé **17 + 45 + 16 + 63 + 24 + 20** (C14). Cet ordre diffère de l'ordre d'affichage des projets (A2) : il est enregistré dans une petite liste à part (R9).
-- Un test unitaire bloque la CI si le total n'est plus 185.
+- `lib/stats.ts` calcule le nombre de projets clients (stage non compté). Le total des tests n'est plus affiché ni calculé depuis le 28/12/2026.
+- Un test unitaire bloque la CI si le nombre de tests d'un projet change : 17, 45, 16, 63, 24 et 20.
 - Tests de contenu : aucun « junior », « senior » ni « @ » dans les textes ; pas de lien « code » pour I Make My World ; pas de lien « site » pour le template ; mention d'équipe de Solidays présente ; aucun paiement en ligne annoncé pour RepaTek et I Make My World.
-- **Règle (R8)** : toute modification de texte se fait dans `contenus.md` **et** dans `content/`, dans le même commit.
+- **Règle (R8, précisée le 28/12/2026)** : les textes exacts des pages sont dans `content/pages.ts` et respectent les règles de `contenus.md`, « Mise à jour du 28/12/2026 » ; une règle qui change est modifiée dans le même commit. Les textes des cartes et des fiches (`content/projets.ts`) restent identiques à `contenus.md` §2 (cartes) et §3 (fiches), et se modifient des deux côtés dans le même commit.
 
 ### 4.1 Routes des fiches : `generateStaticParams()`
 
@@ -140,14 +142,14 @@ export async function generateMetadata({ params }) {
 
 ### Images (R2) : préparées une fois, puis commitées
 - Les originaux (PNG ou JPEG) sont déposés dans `images-source/`, **hors de `public/`** : ils ne sont jamais publiés.
-- Un workflow GitHub **manuel** (`images.yml`, `workflow_dispatch`) transforme les originaux en **AVIF + WebP**, en 3 largeurs, dans `public/images/`. `sharp` est installé **seulement sur la machine GitHub**.
+- Un workflow GitHub (`images.yml`), lancé au push de `images-source/**` ou `content/images.ts` hors `main`, ou à la main, transforme les originaux en **AVIF + WebP**, en 3 largeurs, dans `public/images/`. `sharp` est installé **seulement sur la machine GitHub**.
 - **Contrôles du workflow** (il échoue si l'un d'eux ne passe pas) :
   - formats d'entrée acceptés : PNG et JPEG ; noms de fichiers en minuscules, sans espace ni accent ;
   - **suppression de toutes les métadonnées** (EXIF, GPS, appareil), en particulier pour la photo d'Awad ;
   - largeurs produites : 640, 960 et 1 440 px pour les captures ; 200, 320 et 640 px pour la photo (format carré, affichée en rond) ; jamais d'agrandissement d'une image plus petite ;
   - qualité fixe (AVIF ≈ 50, WebP ≈ 75) et **poids maximal de 200 Ko par fichier produit** ;
   - chaque image produite correspond à une image déclarée dans `content/` (avec son texte alternatif), et inversement ;
-  - résultat proposé dans une **pull request** (pas de push direct sur `main`), pour qu'Awad voie les images avant de les fusionner.
+  - résultat : commit sur la branche de travail, ou **pull request** si le workflow est lancé sur `main` (jamais de push direct sur `main`), pour qu'Awad voie les images avant de les fusionner.
 - Rien à installer sur l'ordinateur d'Awad ; builds rapides.
 - Affichage : composant `<Picture>` (`<picture>` + `srcset`, dimensions fixées, chargement différé hors du premier écran) ; `next/image` n'optimise pas les images en export statique.
 - Limite : relancer le workflow quand une capture change.
@@ -190,26 +192,34 @@ Le formulaire envoie les données avec `fetch` (JSON) vers `/contact.php`, sur l
 - Pas d'en-têtes CORS dans la réponse : aucun autre site ne peut lire les réponses.
 
 **Champs**
-- Nom : 1 à 100 caractères (`mb_strlen`), sans caractère de contrôle.
-- E-mail : obligatoire, 254 caractères au plus, `filter_var(…, FILTER_VALIDATE_EMAIL)`.
-- « Votre demande » : facultatif (C16) ; si présent, une des 3 valeurs autorisées exactement.
-- Message : 20 à 3 000 caractères.
+- Nom : 1 à 100 caractères (`mb_strlen`), dont au moins un visible, sans caractère de contrôle.
+- E-mail : obligatoire, 254 caractères au plus, `filter_var(…, FILTER_VALIDATE_EMAIL)`. Avant ce contrôle, neuf caractères invisibles sans effet sur la lecture d'une adresse sont retirés (U+200B, U+200E, U+202A, U+202C, U+2060, U+2066, U+2068, U+2069, U+FEFF). Les autres, placés dans l'adresse, la font refuser, surtout ceux qui peuvent changer l'ordre affiché (U+202E…). Même liste dans `lib/validation.ts` ; cas communs dans `tests/emails.json`.
+- « Votre besoin » : facultatif (C16) ; si présent, une des 7 valeurs autorisées exactement, ou un ancien choix, reçu comme « Autre ».
+- Téléphone : facultatif, 8 à 15 chiffres, 30 caractères au plus après nettoyage.
+- Message : 20 à 3 000 caractères ; les caractères invisibles ne comptent pas dans les 20.
 - Case d'accord : doit valoir `true`.
 - Champs inattendus : ignorés. Erreur de validation : **422**, avec la liste des champs en erreur, sans renvoyer leur contenu.
 
 **Anti-robots**
-- Champ piège rempli, ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré.
-- Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`.
+- Champ piège autre qu'un texte vide (rempli, absent ou d'un autre type) : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré.
+- **Jeton obligatoire.** À la première interaction, le formulaire envoie `{"action":"jeton"}` et reçoit `v1.<heure du serveur en ms>.<128 bits de random_bytes>.<signature HMAC-SHA256>`. La clé de signature est dérivée de `cle_hmac` (HKDF) : aucun réglage à ajouter. La signature est comparée avec `hash_equals`.
+- Le jeton est accepté entre **3 secondes et 2 heures** après sa création, selon la seule horloge du serveur ; toute durée envoyée par le navigateur est ignorée. Jeton absent, falsifié, trop récent, expiré ou déjà utilisé pour un autre message : **403** `jeton`, jamais un faux succès. Le formulaire attend lui-même les 3 secondes et, après un refus, redemande un jeton **une seule fois**.
+- **Un jeton = un message.** La même requête rejouée après un envoi réussi répond 200 sans second e-mail. Une erreur de saisie (422) ne consomme pas le jeton.
+- Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`. Le quota par adresse compte tout message présenté à Resend, échecs compris ; le quota global ne compte pas les refus de Resend (4xx), qui n'ont rien envoyé.
+- **Réservation atomique** : contrôle du jeton, contrôle des limites et réservation de la place se font dans une seule transaction SQLite (`BEGIN IMMEDIATE`), validée **avant** l'appel à Resend. Vérifié avec 20 processus simultanés (`tests/php/contact-concurrence.test.php`). Base verrouillée plus de 5 secondes ou inutilisable : 500, rien n'est envoyé.
 
 **Empreinte de l'adresse IP (HMAC)**
-- L'adresse IP n'est **jamais enregistrée en clair**. On garde seulement `hash_hmac('sha256', $ip, $cle)`, où `$cle` est une clé aléatoire de 32 octets, stockée dans la configuration privée. Sans cette clé, l'empreinte ne permet pas de retrouver l'adresse IP (un simple `sha256` pourrait être inversé en essayant toutes les adresses).
+- L'adresse IP n'est **jamais enregistrée en clair**. On garde seulement `hash_hmac('sha256', $ip, $cle)` (pour IPv6, `$ip` est le réseau **/64**, car un seul abonné dispose de tout un /64), où `$cle` est une clé aléatoire de 32 octets, stockée dans la configuration privée. Sans cette clé, l'empreinte ne permet pas de retrouver l'adresse IP (un simple `sha256` pourrait être inversé en essayant toutes les adresses).
 - Adresse utilisée : `REMOTE_ADDR` uniquement. Les en-têtes `X-Forwarded-For` ne sont pas pris en compte, car n'importe qui peut les écrire. Contrôle du 28/11/2026, fait par Awad : l'adresse IP publique du visiteur (relevée sur ifconfig.me) apparaît à l'identique dans les journaux d'accès Hostinger, sur la ligne de la requête `/a-propos/?test-ip=1`. La documentation de Hostinger (« Hostinger CDN: Visitor IP addresses in logs and analytics ») indique que PHP reçoit normalement cette adresse dans `REMOTE_ADDR`, le serveur faisant confiance au CDN placé devant le site (`Server: hcdn`). `$_SERVER['REMOTE_ADDR']` n'a toutefois **pas été mesuré directement** dans PHP : ce n'est pas une preuve expérimentale. Le code garde `REMOTE_ADDR` ; `X-Forwarded-For` n'est pas utilisé.
-- Les lignes de plus de 24 heures sont effacées de la base SQLite à chaque requête.
+- Table `envois` : identifiant du jeton, empreinte de l'adresse, empreinte HMAC du message, état, nombre d'essais, heure. Les lignes de plus de 24 heures, et les empreintes de message de plus de 2 heures, sont effacées à chaque jeton demandé et à chaque message : sans visite du formulaire, elles restent jusqu'à la suivante.
 
 **Envoi**
 - Appel de l'API Resend en HTTPS avec curl : vérification du certificat activée, délai de 10 secondes au plus.
-- E-mail en texte brut ; l'objet et « Répondre à » sont nettoyés (aucun retour à la ligne) ; « Répondre à » = e-mail du visiteur, seulement s'il est valide.
-- Échec de Resend : **502**, réponse générique au visiteur (« envoi impossible »), saisie conservée côté navigateur.
+- E-mail en texte brut ; l'objet, le nom et « Répondre à » sont nettoyés (aucun retour à la ligne) ; « Répondre à » = e-mail du visiteur, seulement s'il est valide.
+- **Refus de Resend** (4xx, sauf 408 et 409) : rien n'est parti ; **502** `envoi`, message « envoi impossible ». Si un essai précédent du même message était incertain, la réponse reste `incertain` : il est peut-être parti.
+- **Réponse incertaine** (aucune réponse, 408, 409, 5xx) : l'e-mail est peut-être parti ; **502** `incertain`, message « envoi non confirmé ». Même message si un envoi identique est encore en cours (**409** `incertain`). Saisie et jeton conservés : le nouvel essai porte la même clé.
+- **En-tête `Idempotency-Key`** (`contact-<identifiant du jeton>`) : selon la documentation de Resend, une même clé avec le même contenu n'est pas renvoyée pendant 24 heures. C'est une seconde barrière ; la première est la base SQLite. Un même jeton est présenté 3 fois au plus ; une réservation sans résultat depuis 30 secondes (PHP arrêté) peut être reprise.
+- Limite restante : après une réponse incertaine, un visiteur qui recharge la page ou modifie son message obtient un autre jeton ; deux e-mails proches peuvent alors arriver.
 - Le serveur ne conserve **aucun message**.
 
 **Journaux**
@@ -268,7 +278,7 @@ Ce qui aide les agents à lire le site sans changer ce que voit un visiteur. Tou
 | Étape | Outil | En local ? |
 |---|---|---|
 | Lint, format, types | ESLint, Prettier, `tsc` | Oui |
-| Tests unitaires (données, total de 185, règles de contenu, validation, scripts, images) | Vitest | Oui |
+| Tests unitaires (données, tests par projet, règles de contenu, validation, scripts, images) | Vitest | Oui |
 | Tests du script PHP | PHP en ligne de commande | Non (CI) |
 | Build et export | `next build` | Oui |
 | Empreintes CSP, budget JavaScript (§7.1) | `scripts/*.mjs` | Oui |
@@ -308,7 +318,7 @@ Sur ton compte, chaque site a un dossier `/home/u707298094/domains/<domaine>/`, 
 │       └── ContactHandler.php            logique, jamais appelable directement
 └── private/                             ← JAMAIS servi, JAMAIS touché par le déploiement
     ├── config.php                        clé Resend, adresses de réception et d'expédition, origine du site, clé HMAC
-    ├── contact.sqlite                    limites de demandes (empreintes d'IP, 24 h)
+    ├── contact.sqlite                    jetons utilisés et limites de demandes (empreintes, 24 h)
     └── contact-errors.log                erreurs techniques seulement (§6.1)
 ```
 
@@ -365,6 +375,7 @@ Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont gén�
 | CSP par empreintes sensible aux scripts de Next.js | Empreintes recalculées à chaque build ; meta en premier dans `<head>` ; test E2E sans violation de CSP |
 | Déploiement Git de Hostinger : récupération parfois en retard (suppression des anciens fichiers constatée une fois, PR n° 34, `a242ba9`) | Sans risque pour les secrets (ils sont dans `private/`) ; le job `deployer` attend la bonne `version.txt` et échoue sinon (deux cas rencontrés, corrigés par un nouveau déploiement) |
 | `REMOTE_ADDR` derrière le CDN de Hostinger | Adresse du visiteur visible dans les journaux d'accès (contrôle d'Awad du 28/11/2026) ; selon Hostinger, PHP la reçoit dans `REMOTE_ADDR` ; non mesuré directement dans PHP (§6.1) |
+| Robot patient ou réparti sur beaucoup d'adresses | Le jeton et les limites ralentissent, sans distinguer un humain : jusqu'à 50 e-mails par jour, puis formulaire fermé pour tous (429). Turnstile en réserve si du spam arrive (A6) |
 | Resend sans domaine vérifié | Accepté pour le lancement ; P8 après achat d'un domaine |
 | Textes à deux endroits | Règle R8 et tests de contenu |
 | Ressources absentes (photo, CV) | Emplacements provisoires (C6) ; captures faites par Claude Code |
@@ -382,6 +393,6 @@ Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont gén�
 | R5 | Formulaire : PHP + Resend, vers l'adresse du compte Resend d'Awad ; adresse de réception et clé API placées par Awad |
 | R6 | Nouveau site Hostinger pour le portfolio, créé au moment du déploiement, avec accord |
 | R7 | Développement sur l'ordinateur d'Awad, dépendances installées au début du développement (estimation 400 à 500 Mo, à mesurer) ; cache npm vidé le 22/11/2026 (3,78 Go libres) ; Playwright, traitement des images et Lighthouse en CI uniquement |
-| R8 | Textes dans `content/`, modifiés dans le même commit que `contenus.md` |
+| R8 | Textes des pages dans `content/pages.ts`, règles dans `contenus.md` ; cartes et fiches identiques à `contenus.md` §2 et §3, dans le même commit (précisée le 28/12/2026, §4) |
 | R9 | Ordre du détail des tests (C14) enregistré à part |
 | R10 | Revue technique du 22/11/2026 validée : requêtes sans `Origin` refusées (403) ; limites de 3 demandes par 10 minutes et 10 par 24 heures par adresse IP, 50 par 24 heures au total ; journal des erreurs techniques gardé 30 jours au plus (1 Mo maximum) |

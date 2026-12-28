@@ -7,7 +7,7 @@ import { LOGO_NOM, SITE_NOM } from "@/content/site";
 export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 // Image d'aperçu des réseaux sociaux (roadmap RM4) : PNG fixe, version sombre de la piste A : logo d'Awad, « AWAD » et le titre.
-// shortcut: image figée (générée une fois avec next/og le 23/11/2026, sans métadonnées) ; à refaire si le nom ou le titre change.
+// shortcut: image figée (titre refait le 28/12/2026, sans métadonnées) ; à refaire si le nom ou le titre change.
 // Une génération automatique au build ajoutait environ 1,1 Ko de JavaScript à chaque page.
 export const IMAGE_APERCU = {
   url: "/apercu.png",
