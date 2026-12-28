@@ -2,11 +2,11 @@
 
 > Statut : **architecture validée par Awad le 22/11/2026** (décisions R1 à R9 ci-dessous).
 > Mise à jour du 28/11/2026 : le code existe et le site est en ligne depuis le 23/11/2026. Les écarts entre ce document et le code sont signalés là où ils comptent (§1, §2, §8) et suivis dans `roadmap.md` §10.
-> Sources : `requirements.md`, `sitemap.md`, `contenus.md`, `design.md`. En cas d'écart : `contenus.md` pour les textes, les maquettes et `design.md` pour la présentation, ce document pour la technique.
+> Sources : `requirements.md`, `sitemap.md`, `contenus.md`, `design.md`. En cas d'écart : `content/pages.ts` pour les textes des pages, `contenus.md` pour leurs règles et pour les textes des cartes et des fiches (R8), les maquettes et `design.md` pour la présentation, ce document pour la technique.
 
 ---
 
-> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Le navigateur attend 3 secondes avant l'envoi, et n'affiche jamais de succès si le champ piège est rempli ; les contrôles du serveur ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
+> **Mise à jour du 28/12/2026 (décision d'Awad)** : le formulaire (§6.1) accepte un téléphone facultatif (espaces insécables et caractères invisibles nettoyés) et sept types de besoin, avec les mêmes règles dans `lib/validation.ts` et `ContactHandler.php`. Les anciens choix (« Projet freelance », « Offre d'emploi ») sont reçus comme « Autre ». Le navigateur attend 3 secondes avant l'envoi, et n'affiche un succès que si le script le confirme et si le champ piège est vide. Côté serveur, le champ piège doit être un texte vide, et les caractères invisibles ne comptent pas comme du texte ; les limites d'envoi ne changent pas. `lib/stats.ts` ne calcule plus que le nombre de projets clients. Les liens vers les CV sont retirés des pages ; les PDF restent en place. Textes et règles : `contenus.md`, section « Mise à jour du 28/12/2026 ».
 
 ## 1. Choix généraux
 
@@ -56,7 +56,7 @@ portfolio/
 │   ├── site.ts                   métadonnées, liens LinkedIn/GitHub, CV, textes communs
 │   └── pages.ts                  textes de l'accueil, d'À propos, de Contact, des mentions
 ├── lib/
-│   ├── stats.ts                  total des tests distincts et son détail
+│   ├── stats.ts                  nombre de projets clients (stage non compté)
 │   ├── seo.ts                    adresse du site (SITE_URL), métadonnées et Open Graph de chaque page
 │   ├── frise.ts                  frise d'À propos, triée par date de début (dateDebut)
 │   ├── validation.ts             règles du formulaire, identiques à celles du script PHP
@@ -110,7 +110,7 @@ lighthouse: { date: "2026-11-22", ordinateur: { … }, mobile: { performance: 98
 - `lib/stats.ts` calcule le nombre de projets clients (stage non compté). Le total des tests n'est plus affiché ni calculé depuis le 28/12/2026.
 - Un test unitaire bloque la CI si le nombre de tests d'un projet change : 17, 45, 16, 63, 24 et 20.
 - Tests de contenu : aucun « junior », « senior » ni « @ » dans les textes ; pas de lien « code » pour I Make My World ; pas de lien « site » pour le template ; mention d'équipe de Solidays présente ; aucun paiement en ligne annoncé pour RepaTek et I Make My World.
-- **Règle (R8, précisée le 28/12/2026)** : les textes exacts des pages sont dans `content/pages.ts` et respectent les règles de `contenus.md`, « Mise à jour du 28/12/2026 » ; une règle qui change est modifiée dans le même commit. Les textes des fiches (`content/projets.ts`) restent recopiés mot pour mot dans `contenus.md` §3, des deux côtés dans le même commit.
+- **Règle (R8, précisée le 28/12/2026)** : les textes exacts des pages sont dans `content/pages.ts` et respectent les règles de `contenus.md`, « Mise à jour du 28/12/2026 » ; une règle qui change est modifiée dans le même commit. Les textes des cartes et des fiches (`content/projets.ts`) restent identiques à `contenus.md` §2 (cartes) et §3 (fiches), et se modifient des deux côtés dans le même commit.
 
 ### 4.1 Routes des fiches : `generateStaticParams()`
 
@@ -142,14 +142,14 @@ export async function generateMetadata({ params }) {
 
 ### Images (R2) : préparées une fois, puis commitées
 - Les originaux (PNG ou JPEG) sont déposés dans `images-source/`, **hors de `public/`** : ils ne sont jamais publiés.
-- Un workflow GitHub **manuel** (`images.yml`, `workflow_dispatch`) transforme les originaux en **AVIF + WebP**, en 3 largeurs, dans `public/images/`. `sharp` est installé **seulement sur la machine GitHub**.
+- Un workflow GitHub (`images.yml`), lancé au push de `images-source/**` ou `content/images.ts` hors `main`, ou à la main, transforme les originaux en **AVIF + WebP**, en 3 largeurs, dans `public/images/`. `sharp` est installé **seulement sur la machine GitHub**.
 - **Contrôles du workflow** (il échoue si l'un d'eux ne passe pas) :
   - formats d'entrée acceptés : PNG et JPEG ; noms de fichiers en minuscules, sans espace ni accent ;
   - **suppression de toutes les métadonnées** (EXIF, GPS, appareil), en particulier pour la photo d'Awad ;
   - largeurs produites : 640, 960 et 1 440 px pour les captures ; 200, 320 et 640 px pour la photo (format carré, affichée en rond) ; jamais d'agrandissement d'une image plus petite ;
   - qualité fixe (AVIF ≈ 50, WebP ≈ 75) et **poids maximal de 200 Ko par fichier produit** ;
   - chaque image produite correspond à une image déclarée dans `content/` (avec son texte alternatif), et inversement ;
-  - résultat proposé dans une **pull request** (pas de push direct sur `main`), pour qu'Awad voie les images avant de les fusionner.
+  - résultat : commit sur la branche de travail, ou **pull request** si le workflow est lancé sur `main` (jamais de push direct sur `main`), pour qu'Awad voie les images avant de les fusionner.
 - Rien à installer sur l'ordinateur d'Awad ; builds rapides.
 - Affichage : composant `<Picture>` (`<picture>` + `srcset`, dimensions fixées, chargement différé hors du premier écran) ; `next/image` n'optimise pas les images en export statique.
 - Limite : relancer le workflow quand une capture change.
@@ -192,16 +192,16 @@ Le formulaire envoie les données avec `fetch` (JSON) vers `/contact.php`, sur l
 - Pas d'en-têtes CORS dans la réponse : aucun autre site ne peut lire les réponses.
 
 **Champs**
-- Nom : 1 à 100 caractères (`mb_strlen`), sans caractère de contrôle.
-- E-mail : obligatoire, 254 caractères au plus, `filter_var(…, FILTER_VALIDATE_EMAIL)`.
+- Nom : 1 à 100 caractères (`mb_strlen`), dont au moins un visible, sans caractère de contrôle.
+- E-mail : obligatoire, 254 caractères au plus, `filter_var(…, FILTER_VALIDATE_EMAIL)`. Avant ce contrôle, neuf caractères invisibles sans effet sur la lecture d'une adresse sont retirés (U+200B, U+200E, U+202A, U+202C, U+2060, U+2066, U+2068, U+2069, U+FEFF). Les autres, placés dans l'adresse, la font refuser, surtout ceux qui peuvent changer l'ordre affiché (U+202E…). Même liste dans `lib/validation.ts` ; cas communs dans `tests/emails.json`.
 - « Votre besoin » : facultatif (C16) ; si présent, une des 7 valeurs autorisées exactement, ou un ancien choix, reçu comme « Autre ».
 - Téléphone : facultatif, 8 à 15 chiffres, 30 caractères au plus après nettoyage.
-- Message : 20 à 3 000 caractères.
+- Message : 20 à 3 000 caractères ; les caractères invisibles ne comptent pas dans les 20.
 - Case d'accord : doit valoir `true`.
 - Champs inattendus : ignorés. Erreur de validation : **422**, avec la liste des champs en erreur, sans renvoyer leur contenu.
 
 **Anti-robots**
-- Champ piège rempli, ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré. Le formulaire attend lui-même ces 3 secondes : un visiteur rapide ne perd pas son message.
+- Champ piège autre qu'un texte vide (rempli, absent ou d'un autre type), ou formulaire envoyé moins de 3 secondes après l'affichage de la page : **réponse 200 neutre**, aucun e-mail envoyé, rien d'enregistré. Le formulaire attend lui-même ces 3 secondes : un visiteur rapide ne perd pas son message.
 - Limites de demandes : **3 par 10 minutes et 10 par 24 heures pour une même adresse IP**, **50 par 24 heures au total**. Au-delà : **429**, avec `Retry-After`.
 
 **Empreinte de l'adresse IP (HMAC)**
@@ -385,6 +385,6 @@ Les deux CV publiés (`public/cv/awad-cv-fr.pdf` et `awad-cv-en.pdf`) sont gén�
 | R5 | Formulaire : PHP + Resend, vers l'adresse du compte Resend d'Awad ; adresse de réception et clé API placées par Awad |
 | R6 | Nouveau site Hostinger pour le portfolio, créé au moment du déploiement, avec accord |
 | R7 | Développement sur l'ordinateur d'Awad, dépendances installées au début du développement (estimation 400 à 500 Mo, à mesurer) ; cache npm vidé le 22/11/2026 (3,78 Go libres) ; Playwright, traitement des images et Lighthouse en CI uniquement |
-| R8 | Textes des pages dans `content/pages.ts`, règles dans `contenus.md` ; fiches recopiées dans `contenus.md` §3, dans le même commit (précisée le 28/12/2026, §4) |
+| R8 | Textes des pages dans `content/pages.ts`, règles dans `contenus.md` ; cartes et fiches identiques à `contenus.md` §2 et §3, dans le même commit (précisée le 28/12/2026, §4) |
 | R9 | Ordre du détail des tests (C14) enregistré à part |
 | R10 | Revue technique du 22/11/2026 validée : requêtes sans `Origin` refusées (403) ; limites de 3 demandes par 10 minutes et 10 par 24 heures par adresse IP, 50 par 24 heures au total ; journal des erreurs techniques gardé 30 jours au plus (1 Mo maximum) |

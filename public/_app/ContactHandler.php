@@ -18,6 +18,8 @@ final class ContactHandler
     public const TELEPHONE = '/^\(?\+?(?:[ .()-]*[0-9]){8,15}[ .()-]*$/D';
     // Caractères invisibles : ils ne comptent pas comme du texte. Même liste dans lib/validation.ts.
     public const INVISIBLES = '/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]/u';
+    // Seuls caractères retirés d'un e-mail collé ; les autres invisibles le font refuser. Raisons et même liste dans lib/validation.ts.
+    public const INVISIBLES_EMAIL = '/[\x{200B}\x{200E}\x{202A}\x{202C}\x{2060}\x{2066}\x{2068}\x{2069}\x{FEFF}]/u';
     public const DUREE_MIN_MS = 3000; // même valeur dans lib/validation.ts : le navigateur attend ce délai
     // Limites validées (décision R10) : [fenêtre en secondes, maximum].
     public const LIMITES_IP = [[600, 3], [86400, 10]];
@@ -112,7 +114,7 @@ final class ContactHandler
         $texte = static fn ($v): string => is_string($v) ? (string) preg_replace('/^[\s\p{Z}\x{FEFF}]+|[\s\p{Z}\x{FEFF}]+$/uD', '', $v) : '';
         $visible = static fn (string $s): string => $texte(preg_replace(self::INVISIBLES, '', $s));
         $nom = $texte($d['nom'] ?? null);
-        $email = $texte($d['email'] ?? null);
+        $email = $texte(preg_replace(self::INVISIBLES_EMAIL, '', $texte($d['email'] ?? null)));
         $telephone = self::nettoyerTelephone($texte($d['telephone'] ?? null));
         $demande = $texte($d['demande'] ?? null);
         if (in_array($demande, self::ANCIENNES_DEMANDES, true)) $demande = 'Autre';

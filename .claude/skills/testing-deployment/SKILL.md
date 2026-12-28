@@ -18,7 +18,7 @@ Références : `docs/architecture.md` §7 (tests, budget) et §8 (déploiement),
 
 | Commande | Contenu | Local ? |
 |---|---|---|
-| `npm run lint` | ESLint 9, `eslint-config-next` | Oui |
+| `npm run lint` | ESLint 10, `eslint-config-next` | Oui |
 | `npm run typecheck` | `tsc --noEmit` | Oui |
 | `npm run format:check` | Prettier ; en local, il signale aussi les fichiers de `.omc/`, non suivis par Git | Oui |
 | `npm test` | Vitest : `tests/unit/` (données, validation, scripts) | Oui |
@@ -46,7 +46,7 @@ Un test vérifie un comportement réel et observable ; un nouveau cas de bord d�
 
 À chaque push et pull request : Node.js 22, `npm ci`, lint, format, types, Vitest, PHP **8.3** (version de Hostinger), build avec `SITE_URL`, budget et CSP (via `postbuild`), lychee (LinkedIn exclu : il répond 999), E2E Playwright + axe sur l'export servi par `serve-out.mjs` (menu, thème sans flash, clavier, formulaire avec envoi simulé, **aucune violation de CSP ni erreur de console sur chaque page**), contrôle des failles des dépendances. Cache de `.next/cache` pour les polices.
 
-`images.yml` (lot 11) : manuel (`workflow_dispatch`), contrôles de `architecture.md` §5, résultat en pull request.
+`images.yml` (lot 11) : au push de `images-source/**` ou `content/images.ts` hors `main`, ou à la main (`workflow_dispatch`) ; contrôles de `architecture.md` §5. Résultat : commit sur la branche de travail, ou pull request si le workflow est lancé sur `main`.
 Déploiement (lot 14) : dans `ci.yml`, il n'y a pas de `deploy.yml`. Sur `main` et si la CI est verte, `out/` est publié sur la branche `site`, que Hostinger récupère par Git. **Fusionner dans `main` met donc le site en ligne** : seulement après accord d'Awad.
 
 ## Vérifier qu'une tâche est terminée

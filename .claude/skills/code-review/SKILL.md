@@ -17,7 +17,7 @@ Ce Skill **lit et juge** ; il ne modifie aucun fichier, sauf demande explicite d
 
 **Conformité aux documents**
 - Positionnement freelance uniquement et règles de `contenus.md`, « Mise à jour du 28/12/2026 ».
-- Textes des pages (`content/pages.ts`) conformes à ces règles ; textes des fiches (`content/projets.ts`) identiques à `contenus.md` §3 et modifiés des deux côtés dans le même commit (R8).
+- Textes des pages (`content/pages.ts`) conformes à ces règles ; textes des cartes et des fiches (`content/projets.ts`) identiques à `contenus.md` §2 et §3 et modifiés des deux côtés dans le même commit (R8).
 - Aucun texte ni chiffre en dur dans `app/` ou `components/` : ils viennent de `content/` ou `lib/stats.ts`.
 - Rien qui ne soit demandé par un document ou une décision : une fonctionnalité en plus est une remarque bloquante.
 

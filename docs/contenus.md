@@ -10,7 +10,7 @@
 
 ## Mise à jour du 28/12/2026 : portfolio exclusivement freelance
 
-Décision d'Awad. **Cette section remplace** les textes plus bas quand ils diffèrent : en-tête et pied de page (§0), tout l'accueil (§1), introductions de Projets (§2), À propos (§4), Contact (§5) et données collectées (§6). Les anciens textes restent comme historique. Les textes exacts des pages sont dans `content/pages.ts` et ceux des fiches restent recopiés plus bas (§3) ; les règles ci-dessous sont contrôlées par `tests/unit/donnees.test.ts`.
+Décision d'Awad. **Cette section remplace** les textes plus bas quand ils diffèrent : en-tête et pied de page (§0), tout l'accueil (§1), introductions de Projets (§2), À propos (§4), Contact (§5) et données collectées (§6). Les anciens textes restent comme historique. Les textes exacts des pages sont dans `content/pages.ts` et ceux des cartes et des fiches restent identiques plus bas (§2 et §3) ; les règles ci-dessous sont contrôlées par `tests/unit/donnees.test.ts`.
 
 **Règles**
 - Aucune communication CDI, CDD, poste ou recruteur.

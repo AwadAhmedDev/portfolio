@@ -22,6 +22,12 @@ const EMAIL =
 // Caractères invisibles : ils ne comptent pas comme du texte. Même liste dans ContactHandler.php.
 const INVISIBLES = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/gu;
 const visible = (s: string) => s.replace(INVISIBLES, "").trim();
+// E-mail copié d'une page ou d'un carnet d'adresses : seuls sont retirés les caractères qui ne s'affichent pas et ne
+// changent rien à la lecture d'une adresse : espace sans largeur, gauche-à-droite, isolat neutre et leurs fins, liant, BOM.
+// Restent, donc refusés : ceux qui peuvent changer l'ordre affiché (U+200F, U+202B, U+202D, U+202E, U+2067), les
+// liants U+200C et U+200D, utiles à certaines écritures, et le tiret conditionnel U+00AD. Même liste dans ContactHandler.php.
+const INVISIBLES_EMAIL = /[\u200B\u200E\u202A\u202C\u2060\u2066\u2068\u2069\uFEFF]/gu;
+export const nettoyerEmail = (s: string) => s.replace(INVISIBLES_EMAIL, "").trim();
 // Durée minimale de remplissage exigée par le serveur (anti-robots) : même valeur dans ContactHandler.php.
 export const DUREE_MIN_MS = 3000;
 // Numéro copié d'une page ou d'un carnet d'adresses : caractères invisibles retirés, toute espace ou tout tiret ramené
@@ -42,7 +48,7 @@ export function valider(s: Saisie): Erreurs {
   if (!visible(nom)) e.nom = m.vide;
   else if (longueur(nom) > 100 || CONTROLE.test(nom)) e.nom = m.vide;
 
-  const email = s.email.trim();
+  const email = nettoyerEmail(s.email);
   if (!email) e.email = m.vide;
   else if (longueur(email) > 254 || !EMAIL.test(email)) e.email = m.emailInvalide;
 

@@ -145,6 +145,19 @@ test("« Votre besoin » : boutons de 20 px et texte dans le cadre, de 320 à 1 
   }
 });
 
+test("e-mail collé avec des caractères invisibles : accepté, une adresse malformée reste refusée", async ({ page }) => {
+  await simuler(page, 200, { ok: true });
+  await ouvrir(page);
+  await remplir(page);
+  const email = page.getByLabel(/Votre adresse e-mail/);
+  await email.fill("camille.\u200B@example.org");
+  await envoyer(page);
+  await expect(page.locator("#email-erreur")).toContainText(m.emailInvalide);
+  await email.fill("\u200Bcamille\u2060@example.org\u200E");
+  await envoyer(page);
+  await expect(page.locator("form").getByRole("status")).toHaveText(m.succes);
+});
+
 test("trop de demandes : alerte et saisie conservée", async ({ page }) => {
   await simuler(page, 429, { erreur: "trop" });
   await ouvrir(page);

@@ -16,7 +16,7 @@ description: Développe ou modifie l'interface du portfolio d'Awad Ahmed (pages 
 | Dossier | Rôle | Règle |
 |---|---|---|
 | `app/` | Routes, métadonnées, assemblage | **Aucun texte écrit en dur** : tout vient de `content/` |
-| `content/` | `projets.ts`, `site.ts`, `pages.ts` : seule source des textes et chiffres | Règles dans `contenus.md`, « Mise à jour du 28/12/2026 » ; fiches recopiées **mot pour mot** dans `contenus.md` §3 (R8) |
+| `content/` | `projets.ts`, `site.ts`, `pages.ts` : seule source des textes et chiffres | Règles dans `contenus.md`, « Mise à jour du 28/12/2026 » ; cartes et fiches **identiques** à `contenus.md` §2 et §3 (R8) |
 | `lib/` | `stats.ts` (nombre de projets clients), `seo.ts` (`SITE_URL`), `validation.ts`, `texte.tsx` (`riche()` pour le gras), `theme-script.ts` | Calculs, pas d'affichage |
 | `components/ui/` | `styles.ts` (bouton, lienTexte, badge, puce), `icones.tsx`, `Provisoire.tsx` | Styles partagés : réutiliser `styles.ts` avant d'écrire des classes |
 | `components/layout/` | `Header`, `Footer`, `NavLiens`*, `MobileMenu`*, `ThemeToggle`* | * = composant client |
@@ -64,7 +64,7 @@ Les scripts intégrés sont autorisés par empreinte, calculée après le build 
 
 ## SEO
 
-Chaque page exporte `metadata` (ou `generateMetadata`) avec le titre et la description de `contenus.md`, et `alternates.canonical` en adresse relative avec `/` final. `metadataBase` vient de `SITE_URL` (`app/layout.tsx`). Toute nouvelle page est ajoutée à `app/sitemap.ts`.
+Chaque page exporte `metadata` (ou `generateMetadata`) avec le titre et la description de `content/` (`pages.ts` ou `projets.ts`), et `alternates.canonical` en adresse relative avec `/` final. `metadataBase` vient de `SITE_URL` (`app/layout.tsx`). Toute nouvelle page est ajoutée à `app/sitemap.ts`.
 
 ## Budget JavaScript
 

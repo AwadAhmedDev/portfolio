@@ -86,6 +86,14 @@ foreach ($emails['acceptes'] as $x) {
 foreach ($emails['refuses'] as $x) {
     verifier('e-mail refusé : ' . json_encode($x), in_array('email', ContactHandler::valider(['email' => $x])[0], true));
 }
+foreach ($emails['nettoyes'] as ['saisi' => $x, 'attendu' => $attendu]) {
+    [$champs, $valeurs] = ContactHandler::valider(['email' => $x]);
+    verifier('e-mail collé nettoyé : ' . json_encode($x), !in_array('email', $champs, true) && $valeurs['email'] === $attendu);
+}
+verifier('e-mail fait seulement de caractères invisibles refusé', in_array('email', ContactHandler::valider(['email' => " \u{200B}\u{2060} "])[0], true));
+$h = nouveau($config, 200, $envois);
+$h->traiter(serveur(), corps(['email' => "\u{200B}camille@exam\u{2060}ple.org\u{FEFF}"]));
+verifier('adresse nettoyée dans « Répondre à » et dans le texte', $envois[0]['reply_to'] === 'camille@example.org' && str_contains($envois[0]['text'], "\nE-mail : camille@example.org\n"));
 $invisibles = str_repeat("\u{200B}", 30);
 verifier('nom et message invisibles refusés', !array_diff(['nom', 'message'], ContactHandler::valider(['nom' => "\u{200B}\u{2060}", 'message' => $invisibles])[0]));
 verifier('caractères invisibles non comptés dans les 20 du message', in_array('message', ContactHandler::valider(['message' => 'a' . $invisibles])[0], true));

@@ -12,7 +12,7 @@
 ## 1. Synthèse
 
 - **Sources à lire ensemble** : ce document, les maquettes du canevas et les documents de référence (`product-discovery.md`, `requirements.md`, `sitemap.md`, `user-flows.md`, `contenus.md`, `architecture.md`).
-- **Ordre de priorité en cas d'écart** : `contenus.md` pour les textes, les maquettes pour la présentation, ce document pour les règles et les décisions.
+- **Ordre de priorité en cas d'écart** : `content/pages.ts` pour les textes des pages, `contenus.md` pour leurs règles et pour les textes des cartes et des fiches (R8), les maquettes pour la présentation, ce document pour les règles et les décisions.
 - **Périmètre** : 11 pages et la page 404, chacune en version ordinateur (1 440 px), mobile clair et mobile sombre (360 px), plus une planche « Design system » et une planche des 6 états du formulaire.
 - **Le site est 100 % en français.** Les trois versions de chaque planche sont trois affichages (ordinateur, mobile clair, mobile sombre), pas des langues.
 - **Hors périmètre** : les fichiers `.dc.html` du canevas sont des maquettes ; ils ne servent pas de code de production.
@@ -149,7 +149,7 @@ Fond `--sf` ; navigation (Projets, À propos, Contact, CV, Mentions légales), p
 
 ## 5. Gabarits de pages
 
-### 5.1 Accueil (`/`) — textes : `contenus.md` §1
+### 5.1 Accueil (`/`) — textes : `content/pages.ts`
 
 1. **Premier écran** : texte à gauche, photo à droite (320 px au plus, format carré, affichée en rond). Ordre : petit titre (mono, texte secondaire), `h1`, 3 puces React · Next.js · Node.js, phrase de présentation, ligne lieu et disponibilité (point `--ac` décoratif), deux boutons. **Sur mobile, la photo (200 px de large au plus) passe sous les boutons** (C7).
 2. **Projets clients** : fond `--sf` ; `h2` et sous-titre à gauche, « Voir les 6 projets » à droite (dessous sur mobile) ; 3 cartes issues des données.
@@ -176,7 +176,7 @@ Fond `--sf` ; navigation (Projets, À propos, Contact, CV, Mentions légales), p
 
 ### 5.3 Formulaire de contact — les 6 états
 
-Textes : `contenus.md` §5.2.
+Textes : `content/pages.ts`.
 
 | État | Présentation |
 |---|---|
@@ -231,7 +231,7 @@ Complète les §3 et §4 de `requirements.md`.
 
 ## 7. Contenus et chiffres de référence
 
-`contenus.md` reste la seule source des textes. Tous les chiffres viennent du fichier de données des projets, jamais écrits dans les composants (EF-3, ENF-2).
+Les textes suivent la règle R8 (`architecture.md` §4). Tous les chiffres viennent du fichier de données des projets, jamais écrits dans les composants (EF-3, ENF-2).
 
 ### 7.1 Total des tests
 

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contact } from "@/content/pages";
-import { DUREE_MIN_MS, retirerErreurCorrigee, valider, type Saisie } from "@/lib/validation";
+import { DUREE_MIN_MS, nettoyerEmail, retirerErreurCorrigee, valider, type Saisie } from "@/lib/validation";
 import emails from "../emails.json";
 import telephones from "../telephones.json";
 
@@ -38,6 +38,13 @@ describe("validation du formulaire (contenus.md §5.2, architecture.md §6.1)", 
   it.each(emails.refuses)("e-mail refusé : %j", (email) => {
     expect(valider({ ...ok, email }).email).toBe(m.emailInvalide);
   });
+  it.each(emails.nettoyes)("e-mail collé nettoyé : %j", ({ saisi, attendu }) => {
+    expect(nettoyerEmail(saisi)).toBe(attendu);
+    expect(valider({ ...ok, email: saisi }).email).toBeUndefined();
+  });
+  it("e-mail fait seulement de caractères invisibles : champ vide", () => {
+    expect(valider({ ...ok, email: " \u200B\u2060 " }).email).toBe(m.vide);
+  });
   it("caractères invisibles : jamais comptés comme du texte, gardés dans un vrai nom", () => {
     expect(valider({ ...ok, nom: "\u200B\u2060" }).nom).toBe(m.vide);
     expect(valider({ ...ok, message: "\u200B".repeat(30) }).message).toBe(m.vide);
@@ -64,13 +71,16 @@ describe("validation du formulaire (contenus.md §5.2, architecture.md §6.1)", 
   it.each(telephones.refuses)("téléphone refusé : %j", (telephone) => {
     expect(valider({ ...ok, telephone }).telephone).toBe(m.telephoneInvalide);
   });
-  it("le script PHP a les mêmes choix, la même règle de téléphone et la même durée minimale que le navigateur", () => {
+  it("le script PHP a les mêmes choix, règles de téléphone, caractères retirés des e-mails et durée minimale que le navigateur", () => {
     const php = readFileSync("public/_app/ContactHandler.php", "utf8");
     const ts = readFileSync("lib/validation.ts", "utf8");
     expect(php).toContain(`DEMANDES = [${contact.champs.demandes.map((x) => `'${x}'`).join(", ")}]`);
     const regle = ts.match(/const TELEPHONE = \/(.+)\/;/)?.[1];
     expect(regle).toBeTruthy();
     expect(php).toContain(`TELEPHONE = '/${regle}/D'`);
+    const invisibles = ts.match(/const INVISIBLES_EMAIL = \/(.+)\/gu;/)?.[1]?.replace(/\\u(\w{4})/g, "\\x{$1}");
+    expect(invisibles).toBeTruthy();
+    expect(php).toContain(`INVISIBLES_EMAIL = '/${invisibles}/u'`);
     expect(php).toContain(`DUREE_MIN_MS = ${DUREE_MIN_MS};`);
   });
   it("case d'accord obligatoire", () => {
