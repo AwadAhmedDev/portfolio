@@ -497,6 +497,7 @@ Les champs obligatoires sont signalés par la mention **(obligatoire)** dans leu
   - Base : votre accord, donné en cochant la case du formulaire.
   - Destinataire : Awad Ahmed. Le message est transmis par le service d'envoi d'e-mails Resend.
   - Durée de conservation : **12 mois** après le dernier échange, puis suppression.
+  - Protection contre les abus : pour limiter les envois répétés et éviter les doublons, le serveur calcule, avec une clé secrète, une empreinte de votre adresse IP (ou de votre réseau en IPv6) et une empreinte de votre message. Ce mécanisme n'enregistre ni l'adresse IP ni le message en clair. L'empreinte de l'adresse IP est conservée 24 heures et celle du message 2 heures ; passé ces délais, elles sont supprimées automatiquement à la prochaine utilisation du formulaire. Base : intérêt légitime à protéger ce formulaire contre les abus.
   - Transfert hors de l'Union européenne : Resend est une société américaine ; les messages peuvent donc transiter par des serveurs situés hors de l'Union européenne.
   - Vos droits : accès, rectification, effacement et opposition, en écrivant par le formulaire de contact. Vous pouvez aussi déposer une réclamation auprès de la CNIL (cnil.fr).
 - **Cookies** : ce site n'utilise aucun cookie ni outil de mesure d'audience. Votre choix de thème clair ou sombre est gardé dans votre navigateur, uniquement sur votre appareil.
